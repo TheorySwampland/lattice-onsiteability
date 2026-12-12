@@ -12,6 +12,8 @@ Here $P$ grades the whole disk algebra used in the calculation, including its co
 
 One can compare different inside cutoffs a bounded distance apart. Take a common larger disk and common local matrix factors. For each factor $H$ that is present at one cutoff and absent at the other, adjoin a companion $K=\mathbb{C}[G_{f}]$ with grading $L_{p}$. On the side already using $H$, tensor the old restriction with the regular action on $K$. On the other side put an honest onsite action on $H\widehat{\otimes}K$. Each parity sector of this space has dimension $(\dim H)|G|$, so the action can be taken to be $\dim H$ graded regular copies. This applies to physical factors in the added strip as well as to auxiliary factors. The new onsite action on each side contributes precisely its own parity to the section law, leaving $\Omega$, the interval circuits and their subsequent endpoint expressions unchanged after tensoring by identities. All differences remain in a bounded collar. Simply replacing $P$ by $P P_{\mathrm{strip}}$ while leaving $U_{g}$ unchanged would instead insert $P_{\mathrm{strip}}^{\omega(g,h)}$ into the defect.
 
+A one-site check illustrates why this matters. Take $G_f=\mathbb{Z}_4$, $p=2$ and $G=\mathbb{Z}_2$, and lift its nonzero element $b$ to $1$. On a one-dimensional trivial space take the identity lifts. They give $\Omega_{b,b}=1$. If an additional complex mode is counted in the parity but the same identity lifts are used, then $\Omega_{b,b}=P_{\mathrm{extra}}$. Indeed $\omega(b,b)=1$. On that mode the lift $\operatorname{diag}(1,\mathrm{i})$ instead squares to $P_{\mathrm{extra}}$ and preserves the initial defect. The companion construction gives a uniform version for an arbitrary finite extension.
+
 Associativity in \eqref{cmp:disklaw} gives
 \begin{equation}\label{cmp:boundary}
     \Omega_{g,h}\Omega_{gh,k}=A_{g}(\Omega_{h,k})\Omega_{g,hk}.
@@ -215,6 +217,8 @@ Now tensor the first interval system with this auxiliary choice and the second w
 
 Finally, replacing $b_{g}$ by another even cut multiplies it on the left by an endpoint pair of degree $\theta(g)$. In \eqref{cmp:transportlaw} this changes the endpoint degree by $\theta(g)+\theta(h)-\theta(gh)$, a coboundary. Hence neither \eqref{cmp:nthree} nor \eqref{cmp:shift} changes.
 \end{proof}
+
+Bulmash and Barkeshli give this operation among the fourth-layer equivalences for fermionic symmetry-protected phases \cite[Sec.~IV.B.4, Eq.~(60)]{BB}. We derive its role here from the specified interval factors. We make no identification with the full equivalence group of phases in that setting.
 
 \begin{remark}\label{cmp:scope}
 Changing $s(g)$ to $p^{\eta(g)}s(g)$ replaces $U_{g}$ by $P^{\eta(g)}U_{g}$ and $\omega$ by $\omega+\delta\eta$. It leaves the defects, their even interval halves and \eqref{cmp:gamma} unchanged. It also leaves \eqref{cmp:pentagon} unchanged when $F$ is even. This is another use of the full disk grading.

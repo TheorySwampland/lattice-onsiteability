@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,line cap=round,line join=round]
+  \begin{scope}
+    \path[fill=Pale] (0,0) -- (2.27,0) arc[start angle=-11,end angle=11,radius=6.3] -- (0,2.404) -- cycle;
+    \draw[Accent,very thick] (2.27,0) arc[start angle=-11,end angle=11,radius=6.3];
+    \draw[Terra,dashed,thick] (2.386,0) -- (2.386,2.404);
+    \foreach \i in {0,...,7}{
+      \foreach \j in {0,...,4}{
+        \ifnum\i<5
+          \fill[Dark] (0.226+0.48*\i,0.242+0.48*\j) circle (1.26pt);
+        \else
+          \draw[Quiet,thin] (0.226+0.48*\i,0.242+0.48*\j) circle (1.26pt);
+        \fi
+      }
+    }
+    \draw[Dark] (1.22,0.55) rectangle (3.07,1.85);
+    \node at (1.86,-0.40) {\ifzh 同一切口窗口\else Identical cut window\fi};
+  \end{scope}
+  \draw[Line,thick,->] (3.98,1.2) -- (4.65,1.2);
+  \begin{scope}[shift={(5.03,0)}]
+    \fill[Pale] (0,0) rectangle (2.18,2.404);
+    \fill[Pale] (2.38,0) rectangle (4.56,2.404);
+    \draw[Quiet] (0,0) rectangle (2.18,2.404);
+    \draw[Quiet] (2.38,0) rectangle (4.56,2.404);
+    \draw[Accent,very thick,->] (0.36,0.28) -- (1.9,0.28) -- (1.9,1.65);
+    \draw[Accent,very thick] (1.9,1.68) -- (1.9,2.124) -- (0.36,2.124);
+    \draw[Accent,very thick,->] (4.2,2.124) -- (2.66,2.124) -- (2.66,0.75);
+    \draw[Accent,very thick] (2.66,0.72) -- (2.66,0.28) -- (4.2,0.28);
+    \draw[Terra,dashed] (1.54,1.2) -- (3.02,1.2);
+    \node at (0.98,1.2) {$r_g$};
+    \node at (3.57,1.2) {$r_g^{-1}$};
+    \node at (2.28,-0.40) {\ifzh 邻面反向输运\else Opposite transport\fi};
+  \end{scope}
+  \draw[Line,thick,->] (9.98,1.2) -- (10.65,1.2);
+  \begin{scope}[shift={(11.07,0)}]
+    \fill[Pale] (1.50,0) rectangle (2.40,2.404);
+    \draw[Quiet] (0,0.15) -- (3.9,0.15) (0,2.254) -- (3.9,2.254);
+    \draw[Accent,very thick] (1.95,0.15) -- (1.95,2.254);
+    \foreach \y in {0.15,2.254}{
+      \filldraw[fill=Terra!14,draw=Terra] (1.55,\y-0.32) rectangle (2.35,\y+0.32);
+      \fill[Terra] (1.95,\y) circle (1.7pt);
+    }
+    \draw[Accent,<->] (2.68,0.51) -- (2.68,1.89);
+    \node[anchor=west,text=Dark] at (2.77,1.20) {$I=1$};
+    \node[anchor=east] at (1.30,2.22) {$v$};
+    \node[anchor=east] at (1.30,0.18) {$w$};
+    \node at (1.95,-0.40) {\ifzh 保留顶点邻域\else Vertex neighborhoods\fi};
+  \end{scope}
+\end{tikzpicture}

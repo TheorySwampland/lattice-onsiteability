@@ -12,6 +12,8 @@
 
 两个盘内截断的位置可以相差有界距离。取一个共同的较大盘，并补齐两侧的局域矩阵因子。若因子 $H$ 只在一侧出现，就另配一个以 $L_{p}$ 为分次的 $K=\mathbb{C}[G_{f}]$。已用 $H$ 的一侧将原限制与 $K$ 上的正则作用作张量积。另一侧在 $H\widehat{\otimes}K$ 上赋予现场真表示。这个空间的两个宇称扇区维数均为 $(\dim H)|G|$，故可取 $\dim H$ 份分次正则表示的直和。此法既适用于新增边带中的物理因子，也适用于辅助因子。每侧新增的现场作用在截面乘法中恰好给出自身的宇称，原有的 $\Omega$、区间电路和后续端点表达式只需张量上恒等算符。两侧的差异仍限于有界宽度的边带。若保持 $U_{g}$ 不动而只将 $P$ 换成 $P P_{\mathrm{strip}}$，就会在缺陷中多出 $P_{\mathrm{strip}}^{\omega(g,h)}$。
 
+一个格点的检验可见这一步的必要性。取 $G_f=\mathbb{Z}_4$、$p=2$、$G=\mathbb{Z}_2$，将其非零元 $b$ 提升为 $1$。在一维平凡空间上取恒等提升，得 $\Omega_{b,b}=1$。若计入一个额外复费米模式的宇称而仍取恒等提升，因 $\omega(b,b)=1$，就有 $\Omega_{b,b}=P_{\mathrm{extra}}$。在该模式上改用提升 $\operatorname{diag}(1,\mathrm{i})$，其平方等于 $P_{\mathrm{extra}}$，便能保留原缺陷。伴随因子的构造把此做法统一推广到任意有限扩张。
+
 对式~\eqref{cmp:disklaw} 用结合律得到
 \begin{equation}\label{cmp:boundary}
     \Omega_{g,h}\Omega_{gh,k}=A_{g}(\Omega_{h,k})\Omega_{g,hk}.
@@ -215,6 +217,8 @@
 
 最后，换用另一组偶截断等于在 $b_{g}$ 左侧乘上一对次数为 $\theta(g)$ 的端点因子。由式~\eqref{cmp:transportlaw}，端点次数因此改变一个上边界 $\theta(g)+\theta(h)-\theta(gh)$。式~\eqref{cmp:nthree} 和式~\eqref{cmp:shift} 均不受影响。
 \end{proof}
+
+同一上同调运算也出现在费米对称保护相的第四层等价关系中 \cite[第 IV.B.4 节，式 (60)]{BB}。这里由指定的区间因子推导它在本问题中的作用，不把它与该背景下的全部相等价关系等同。
 
 \begin{remark}\label{cmp:scope}
 将 $s(g)$ 换成 $p^{\eta(g)}s(g)$ 时，$U_{g}$ 换成 $P^{\eta(g)}U_{g}$，$\omega$ 换成 $\omega+\delta\eta$。缺陷、区间的两个偶半电路及式~\eqref{cmp:gamma} 保持不变。若 $F$ 为偶，式~\eqref{cmp:pentagon} 也不变。此处再次用到了整个盘的分次。

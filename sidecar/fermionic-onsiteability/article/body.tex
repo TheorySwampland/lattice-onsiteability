@@ -1,0 +1,16 @@
+\newcommand{\chapterfile}[1]{\ifzh\input{#1-zh}\else\input{#1-en}\fi}
+\chapterfile{setting}
+\chapterfile{necessity}
+\chapterfile{density}
+\chapterfile{index}
+\chapterfile{comparison}
+\chapterfile{square}
+\chapterfile{sewing}
+\chapterfile{cutoff}
+\chapterfile{texture}
+\chapterfile{conclusion}
+\chapterfile{timing}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\input{reference}

@@ -1,0 +1,6 @@
+Bar example: integral boundary zero, phase 1/2 modulo one.
+Cyclic pullback: all 64 triples, carry primitive and valuation two.
+Wall on 3 x 3: 512 configurations, 36 slots, exact routing and inverse.
+Majorana pairs on 3 x 3: 729 generator pairs, 9 gradients.
+Majorana pairs on 4 x 4: 2304 generator pairs, 16 gradients.
+Majorana pairs on 5 x 5: 5625 generator pairs, 25 gradients.

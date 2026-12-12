@@ -86,30 +86,30 @@
     R_{\sigma}(s(g))\lvert c,\varepsilon\rangle
     =(-1)^{\varepsilon\omega(g,c)}\lvert gc,\varepsilon\rangle.
 \end{equation*}
-两类寄存器都具有偶的不变均匀叠加态，三角形上的叠加取在 $\varepsilon=0$ 扇区。以 $R$ 表示乘积作用。在分次张量积中，局域翻转 $\varepsilon$ 的奇算符即为 $\gamma_{\sigma}$。记玻色标签为 $x=(\boldsymbol{b},\boldsymbol{c})$，相应的联合投影为 $\Pi_x$。特别地，各 $c_{\sigma}$ 与顶点标签相互独立。
+两类寄存器都具有偶的不变均匀叠加态，三角形上的叠加取在 $\varepsilon=0$ 扇区。以 $R$ 表示乘积作用。在分次张量积中，局域翻转 $\varepsilon$ 的奇算符即为 $\gamma_{\sigma}$。记玻色标签为 $x=(\symbf{b},\symbf{c})$，相应的联合投影为 $\Pi_x$。特别地，各 $c_{\sigma}$ 与顶点标签相互独立。
 
 令
 \begin{align*}
-    \zeta_{ij}(\boldsymbol{b})&=\chi(b_i,b_i^{-1}b_j),
+    \zeta_{ij}(\symbf{b})&=\chi(b_i,b_i^{-1}b_j),
     & t_g(b)&=\chi(g,b),\\
-    z_{\sigma}(\boldsymbol{b})&=\chi(b_0^{-1}b_1,b_1^{-1}b_2),
+    z_{\sigma}(\symbf{b})&=\chi(b_0^{-1}b_1,b_1^{-1}b_2),
     & \eta_g(c)&=\omega(g,c).
 \end{align*}
 分别在 $(b_0,b_0^{-1}b_1,b_1^{-1}b_2)$ 和 $(g,b_i,b_i^{-1}b_j)$ 上应用 $\delta\chi=0$，得到下列前两个等式。第三个等式来自相对标签对同时左乘的不变性。
 \begin{equation*}
     \mathrm{d}\zeta=z,
     \qquad
-    \zeta(g\boldsymbol{b})=\zeta(\boldsymbol{b})+\mathrm{d}t_g(\boldsymbol{b}),
+    \zeta(g\symbf{b})=\zeta(\symbf{b})+\mathrm{d}t_g(\symbf{b}),
     \qquad
-    z(g\boldsymbol{b})=z(\boldsymbol{b}).
+    z(g\symbf{b})=z(\symbf{b}).
 \end{equation*}
-其中 $t_g(\boldsymbol{b})$ 是在顶点 $i$ 处取值 $t_g(b_i)$ 的场。取
+其中 $t_g(\symbf{b})$ 是在顶点 $i$ 处取值 $t_g(b_i)$ 的场。取
 \begin{equation*}
-    C=\sum_x\mathcal{C}(\zeta(\boldsymbol{b}))\Pi_x.
+    C=\sum_x\mathcal{C}(\zeta(\symbf{b}))\Pi_x.
 \end{equation*}
 式~\eqref{tex:pair-order} 用局域控制的偶 Majorana 对门实现此酉算符。同类边上的受控门彼此对易，故可用固定的周期着色将控制区域重叠的门安排在不同层，乘积保持不变。引理~\ref{tex:pair-law} 中用于计算局域符号的奇数边长环面与着色周期无关。
 
-在输入扇区 $\Pi_x$ 上，将 $R(s(g))$ 移过三角形 $\sigma$ 上的一个 Majorana 算符会产生符号 $(-1)^{\eta_g(c_{\sigma})}$。每个 Majorana 算符出现次数的奇偶性为 $z_{\sigma}$。余下的对门乘积为 $\mathcal{C}(\zeta(g\boldsymbol{b}))^{\dagger}\mathcal{C}(\zeta(\boldsymbol{b}))$，其符号由式~\eqref{tex:gradient} 给出。由于 $C$ 与总宇称对易，对 $g$ 的任一提升元 $a$ 都有精确等式
+在输入扇区 $\Pi_x$ 上，将 $R(s(g))$ 移过三角形 $\sigma$ 上的一个 Majorana 算符会产生符号 $(-1)^{\eta_g(c_{\sigma})}$。每个 Majorana 算符出现次数的奇偶性为 $z_{\sigma}$。余下的对门乘积为 $\mathcal{C}(\zeta(g\symbf{b}))^{\dagger}\mathcal{C}(\zeta(\symbf{b}))$，其符号由式~\eqref{tex:gradient} 给出。由于 $C$ 与总宇称对易，对 $g$ 的任一提升元 $a$ 都有精确等式
 \begin{align}
     C^{\dagger}R(a)C\Pi_x
     &=\exp\left(2\pi\mathrm{i}\sum_Q f_Q(g;x)\right)R(a)\Pi_x,
@@ -135,7 +135,7 @@
 \begin{align*}
     (\delta A_{ij})(g,h,k;x)
     &=\tfrac{1}{2}\lambda(g,h)
-    \bigl(\zeta_{ij}(k\boldsymbol{b})+\zeta_{ij}(\boldsymbol{b})\bigr)\\
+    \bigl(\zeta_{ij}(k\symbf{b})+\zeta_{ij}(\symbf{b})\bigr)\\
     &=F_j(g,h,k;x)-F_i(g,h,k;x),\\
     (\delta F_i)(g,h,k,l;x)
     &=\tfrac{1}{2}\lambda(g,h)

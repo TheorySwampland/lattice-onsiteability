@@ -86,30 +86,30 @@ The local parity is the action of $p$ with eigenvalue $(-1)^{\varepsilon}$, and
     R_{\sigma}(s(g))\lvert c,\varepsilon\rangle
     =(-1)^{\varepsilon\omega(g,c)}\lvert gc,\varepsilon\rangle.
 \end{equation*}
-Both kinds of registers have an even invariant uniform vector, using the $\varepsilon=0$ sector on each triangle. Let $R$ be the product action. The local odd flip of $\varepsilon$ is $\gamma_{\sigma}$ in the graded tensor product. Write $x=(\boldsymbol{b},\boldsymbol{c})$ for the bosonic labels and $\Pi_x$ for their joint projector. In particular the labels $c_{\sigma}$ are independent of the vertex labels.
+Both kinds of registers have an even invariant uniform vector, using the $\varepsilon=0$ sector on each triangle. Let $R$ be the product action. The local odd flip of $\varepsilon$ is $\gamma_{\sigma}$ in the graded tensor product. Write $x=(\symbf{b},\symbf{c})$ for the bosonic labels and $\Pi_x$ for their joint projector. In particular the labels $c_{\sigma}$ are independent of the vertex labels.
 
 Set
 \begin{align*}
-    \zeta_{ij}(\boldsymbol{b})&=\chi(b_i,b_i^{-1}b_j),
+    \zeta_{ij}(\symbf{b})&=\chi(b_i,b_i^{-1}b_j),
     & t_g(b)&=\chi(g,b),\\
-    z_{\sigma}(\boldsymbol{b})&=\chi(b_0^{-1}b_1,b_1^{-1}b_2),
+    z_{\sigma}(\symbf{b})&=\chi(b_0^{-1}b_1,b_1^{-1}b_2),
     & \eta_g(c)&=\omega(g,c).
 \end{align*}
 The cocycle identity for $\chi$ on $(b_0,b_0^{-1}b_1,b_1^{-1}b_2)$ and on $(g,b_i,b_i^{-1}b_j)$ gives the first two identities below. The third follows from the left invariance of the label differences.
 \begin{equation*}
     \mathrm{d}\zeta=z,
     \qquad
-    \zeta(g\boldsymbol{b})=\zeta(\boldsymbol{b})+\mathrm{d}t_g(\boldsymbol{b}),
+    \zeta(g\symbf{b})=\zeta(\symbf{b})+\mathrm{d}t_g(\symbf{b}),
     \qquad
-    z(g\boldsymbol{b})=z(\boldsymbol{b}).
+    z(g\symbf{b})=z(\symbf{b}).
 \end{equation*}
-Here $t_g(\boldsymbol{b})$ is the vertex field with value $t_g(b_i)$ at $i$. Take
+Here $t_g(\symbf{b})$ is the vertex field with value $t_g(b_i)$ at $i$. Take
 \begin{equation*}
-    C=\sum_x\mathcal{C}(\zeta(\boldsymbol{b}))\Pi_x.
+    C=\sum_x\mathcal{C}(\zeta(\symbf{b}))\Pi_x.
 \end{equation*}
 Equation \eqref{tex:pair-order} implements this unitary by even pair gates with local controls. Within each edge type the controlled gates commute, so a fixed periodic coloring separates overlapping controls without changing the product. The odd torus used to evaluate the local sign in Lemma~\ref{tex:pair-law} is independent of this scheduling period.
 
-On the input sector $\Pi_x$, moving $R(s(g))$ past a Majorana on $\sigma$ contributes $(-1)^{\eta_g(c_{\sigma})}$. Each Majorana occurs with multiplicity $z_{\sigma}$ modulo two. The remaining product of pair circuits is $\mathcal{C}(\zeta(g\boldsymbol{b}))^{\dagger}\mathcal{C}(\zeta(\boldsymbol{b}))$, whose sign is given by \eqref{tex:gradient}. As $C$ commutes with total parity, for either lift $a$ of $g$ one obtains the exact equality
+On the input sector $\Pi_x$, moving $R(s(g))$ past a Majorana on $\sigma$ contributes $(-1)^{\eta_g(c_{\sigma})}$. Each Majorana occurs with multiplicity $z_{\sigma}$ modulo two. The remaining product of pair circuits is $\mathcal{C}(\zeta(g\symbf{b}))^{\dagger}\mathcal{C}(\zeta(\symbf{b}))$, whose sign is given by \eqref{tex:gradient}. As $C$ commutes with total parity, for either lift $a$ of $g$ one obtains the exact equality
 \begin{align}
     C^{\dagger}R(a)C\Pi_x
     &=\exp\left(2\pi\mathrm{i}\sum_Q f_Q(g;x)\right)R(a)\Pi_x,
@@ -135,7 +135,7 @@ Using $\delta\lambda=0$ in the two successive coboundaries gives
 \begin{align*}
     (\delta A_{ij})(g,h,k;x)
     &=\tfrac{1}{2}\lambda(g,h)
-    \bigl(\zeta_{ij}(k\boldsymbol{b})+\zeta_{ij}(\boldsymbol{b})\bigr)\\
+    \bigl(\zeta_{ij}(k\symbf{b})+\zeta_{ij}(\symbf{b})\bigr)\\
     &=F_j(g,h,k;x)-F_i(g,h,k;x),\\
     (\delta F_i)(g,h,k,l;x)
     &=\tfrac{1}{2}\lambda(g,h)

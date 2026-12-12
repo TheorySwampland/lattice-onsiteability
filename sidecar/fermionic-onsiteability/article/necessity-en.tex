@@ -21,7 +21,7 @@ If \eqref{set:target} holds, every sufficiently large disk has a uniformly local
 \begin{proof}
 Use a common bound $r\geq 1$ as in Definition~\ref{set:stable}. Anchor each auxiliary space in its block. Increase $r$ once to include this placement. The dressed circuit $W_L^\dagger(\bigotimes_x u_x(h))W_L$ has propagation at most $d=2r^2+r$ in either direction. Fix the disk and take one multiple $L$ of $q'$ so large that its enlargement by $2d+4r$ lies in a fundamental box, and the input light cones on the disk agree with the plane for every $h$. The finite number of group elements makes this a single choice. The disk may be anywhere in the plane. We use the given torus witness in this volume for all of it.
 
-Keep exactly the blocks lying wholly in the disk. Their union $J$ contains all sites at distance greater than $r$ from its boundary on the inside of the disk. Truncate $W_L$ by retaining only gates supported on the enlarged sites of these blocks, and call the resulting circuit $W_J$. Then
+Keep exactly the blocks lying wholly in the disk. Their union $J$ contains every disk site at distance greater than $r$ from the disk boundary. Truncate $W_L$ by retaining only gates supported on the enlarged sites of these blocks, and call the resulting circuit $W_J$. Then
 \begin{equation}\label{nec:dressed}
      V(h)=W_J^\dagger\left(\prod_{x:\,x\text{ retained}}u_x(h)\right) W_J
 \end{equation}

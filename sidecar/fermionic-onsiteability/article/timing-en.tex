@@ -1,0 +1,89 @@
+\section{When must the collar matrices be available?}\label{time:section}
+
+We isolate the effect of a stricter reading of the stabilization clause. In the test $\mathsf{Z}_{\mathrm{late}}$, choose the disk lifts on the original factors alone. Compute their defects there. Only then may one append ordinary collar matrices, extending the lifts by honest onsite actions of the correct parity, so that the defects tensor with identities. From this point the boundary circuits and interval choices are as in Definition~\ref{set:zero}. The allowed stabilizations in the \emph{conclusion} \eqref{set:target} stay the same. We shall see that the two tests agree in the presence of a physical fermion in a period cell, but can differ on purely bosonic inputs.
+
+\subsection{A test using the original factors}
+
+Let $d$ be the physical Hilbert dimension of one period cell. Set $F_0=F$ if the cell contains a complex mode and $F_0=\mathbb{Q}_{>0}$ otherwise. Compute
+\begin{equation}\label{time:k}
+     k_D(g,h)=I(H_D(g,h))
+\end{equation}
+by \eqref{sq:raw} on the original disk, using the actual periodic gates. This is a two-cocycle in $F_0$. Indeed associativity gives \eqref{cmp:boundary} and conjugation preserves the index. A different cutoff on the original factors changes $k_D$ by a coboundary in $F_0$. For this index-only assertion one can extend the unitaries by identities on absent factors. The discrepancy of the two parity masks is itself onsite and has index one. Such an extension is insufficient for comparing the actual endpoint equations, as noted in Section~\ref{cmp:disk}.
+
+\begin{theorem}[Timing of stabilization]\label{time:theorem}
+For the periodic inputs of Section~\ref{set:system},
+\begin{equation}\label{time:result}
+    \mathsf{Z}_{\mathrm{late}}
+    \ \Longleftrightarrow\
+    \mathsf{Z}_{\mathrm{col}}\ \text{ and }\
+    [k_D]=0\text{ in }H^2(G,F_0)\text{ for every sufficiently large }D .
+\end{equation}
+The last condition is automatic under $\mathsf{Z}_{\mathrm{col}}$ if the original period cell contains a mode. It is also automatic for odd $d$.
+\end{theorem}
+
+\begin{proof}
+The forward implication is immediate from the index comparison just given. Conversely take the active physical sites of a given collar witness, and use the raw gates on these sites to compute $k_D$. Their class is unchanged. Comparing with the witness by the companion construction gives a cochain $r_g$ in $F$ with
+\begin{equation*}
+     r_g r_h r_{gh}^{-1}=k_D(g,h)^{-1}.
+\end{equation*}
+There is at most one solution in $F$, since the ratio of two is a homomorphism from the finite group to a torsion-free group. Thus the additional hypothesis says precisely that this solution belongs to $F_0$.
+
+In fact the transport needed to implement $r_g$ is already present in the physical cell. To see this let $m$ be the order of $g$. Since $r_1=1$ we have
+\begin{equation}\label{time:prime}
+    r_g^m=\prod_{j=0}^{m-1} k_D(g^j,g)^{-1}.
+\end{equation}
+By \eqref{idx:number} and the cut factorization, the numerator and denominator of the raw indices have no prime divisors outside those of $d$, allowing half-integral valuation at $2$ in the graded case. Indeed the two support sizes multiply to the Hilbert dimension of the entire cut window, with both sizes integral or both $\sqrt{2}$ times integers. On a purely bosonic input both are integers. The same prime restriction on $r_g$ follows from \eqref{time:prime}. Its valuations are bounded uniformly over the disks by the raw cut bound. For $d$ odd there is no power of $2$, so $r_g$ is rational. For a cell with modes $F_0=F$ from the outset.
+
+For each odd prime dividing $d$ a bosonic factor of that dimension can be split off in a complete physical cell. The same holds for $2$ on a purely bosonic cell of even dimension. If a mode is present we may use integer powers of a signed one-Majorana shift to realize all required powers of $\sqrt{2}$. To arrange the registers around a disk, on a circle a fixed distance inside the nominal disk boundary mark points at arclength spacings between $10q$ and $20q$. Choose the inward offset to exceed the possible cutoff displacement plus $4q$. Each mark lies in a complete physical cell, distinct from the other marked cells, and successive ones have bounded separation. Order each lane of factors by these marks. Use the shifts and determinant correction of Lemma~\ref{sq:tile}, raised to the bounded powers just found. All required primes in one cell use separate tensor factors. Enlarging the collar by this fixed amount leaves the interior unchanged. The resulting \emph{physical} QCA of index $r_g$, multiplied into the raw lift, makes every defect have index one.
+
+Now append the collar matrices. On each previously used test pad $H$ with an additional companion $K$, put an honest onsite action on $H\widehat{\otimes}K$ on the newly constructed side and only the companion action on the old side. We have the same parity and two systems with index-one defects. Lemma~\ref{cmp:diskchange} transports the zero witness to the new disk lifts. In detail, choose a circuit for $B_g$ once on the ring and use the ring product $B_g A_g(B_h)\Omega_{g,h}B_{gh}^{-1}$ as the new boundary circuit. Each conjugated gate is local by propagation and one can color the enlarged supports as in Lemma~\ref{end:transport}. For each long interval, \eqref{cmp:transportlaw} agrees with the cut of this fixed product in the interior and exterior. Their quotient is an endpoint pair by the factorization following \eqref{cmp:gamma}. Its interval circuit splits by the rule of \eqref{cmp:delta}. The transport retains even associators and a scalar coboundary. This makes one boundary choice before the interval choices, as required. All newly used pads were added after the physical defects were fixed.
+\end{proof}
+
+\subsection{A bosonic input separating the tests}
+
+We give a square-lattice realization of the domain-wall shift of Shirley, Zhang, Ji and Levin \cite{SZJL}. Their bosonic transport obstruction is essential. We pull the action back along the quotient $C_4\to C_2$ and allow fermionic onsite ancillas in \eqref{set:target}. Here $C_m=\mathbb{Z}/m\mathbb{Z}$.
+
+\begin{theorem}[Separation]\label{time:separate}
+For $G_f=C_4\times\langle p\rangle$ there is a purely bosonic periodic exact input satisfying $\mathsf{S}(U)$ and $\mathsf{Z}_{\mathrm{col}}$ but failing $\mathsf{Z}_{\mathrm{late}}$. Its onsiteability can be proved without the general endpoint comparison theorem.
+\end{theorem}
+
+\begin{proof}
+\emph{The exact gates.}
+Give each square face a bit $b_f$ and each unoriented edge two qubits, one slot for each of the adjacent faces. Fix one preferred slot on every edge by translation. These registers can be put on a square lattice by storing at each site the face with that southwest corner and the two edges starting there in the positive coordinate directions. On the edges separating unlike bits orient the wall with bit one to its left. At a vertex with two wall edges join the unique incoming edge to the unique outgoing one. At a vertex with four wall edges pair north with east and south with west. Incoming and outgoing edges alternate there, and the pairing is independent of which color is one. Thus these rules give oriented cycles on the wall edges. Let $T(b)$ move each preferred wall qubit to the next preferred slot in its cycle and leave all other qubits fixed.
+
+Here is a finite-depth implementation, so no assumption about two-dimensional QCAs is needed.
+\begin{enumerate}
+    \item On a wall edge, exchange the two slots if needed to put the preferred qubit in the slot of the occupied face ($b_f=1$). We undo this relabeling at the end.
+    \item Cycle the four slots of each occupied face counterclockwise. The incoming slot of each oriented occupied face at a vertex has now arrived at its outgoing slot there.
+    \item Permute the outgoing occupied slots locally at each vertex. For an incoming edge internal to the occupied region, send its arriving qubit to the outgoing slot of the other face on that same edge. For an incoming wall edge send it to the outgoing slot selected by the pairing. This is a permutation. The first rule uses exactly the internal outgoing slots, and the pairing uses every remaining occupied outgoing slot once.
+    \item The two slots of every internal occupied edge have now been exchanged. Swap them back and undo step one.
+\end{enumerate}
+These bounded permutations have local bit controls. In step three each outgoing slot belongs to just one vertex at fixed bits. Gates in that step commute also as controlled gates since they do not change the bits. A periodic coloring handles all overlapping supports. The resulting circuit is exactly $T(b)$ as a permutation matrix, with no phases. Complementing all bits reverses the cycles, so $T(1-b)=T(b)^{-1}$. The operator $D$ that applies $T(b)$ and then complements every bit satisfies $D^2=1$ on each compatible torus. Initially use it as the generator of $C_2$ with a separate parity element acting trivially.
+
+\emph{Reading the disk index.}
+On a disk take the inner union $\mathcal D$ of squares used in Section~\ref{cut:section}. Set the exterior bits to zero in the controls and flip only the interior bits. Use all slots incident to the chosen faces, within a fixed collar. This gives a physical disk lift $D_{\mathcal D}$. Its square fixes the bits, is supported in the collar and is a controlled permutation of the edge qubits. For constant zero input bits the first permutation is trivial and the second is one positive shift of the preferred slots along the polygon boundary.
+
+The index on this fixed bit configuration equals the full index of $D_{\mathcal D}^2$. More generally suppose $V=\sum_b\lvert b\rangle\langle b\rvert\otimes V_b$ is a strip QCA controlled by local bits. Changing one bit from $b_i$ to $b_i'$ gives $V_{b'}V_b^{-1}$ as the corresponding block of the conjugate of the one-bit matrix unit. It is a unitary on a bounded neighborhood and depends only on the bits there. Starting from the all-zero configuration, set the bits to their desired values one color at a time, with same-color neighborhoods disjoint. At each step the ratios for simultaneous changes are the product of the individual ratios since none reads another changed bit. Their controls use the desired bits at previously assigned sites and zeros at the rest. This is a bounded-depth controlled circuit for $V(1\otimes V_0^{-1})$. The argument uses actual unitary ratios and hence also their phases. Applied to the disk square, it gives $I(D_{\mathcal D}^2)=2$.
+
+\emph{The purely bosonic obstruction.}
+Now put $\lambda\colon C_4\to C_2$, $\lambda(a)=a\bmod 2$, and let $U(a,p^j)=D^{\lambda(a)}$. This is the asserted periodic family. For the lifts $D_{\mathcal D}^{\lambda(a)}$ the indices are
+\begin{equation*}
+       k_D(a,b)=2^{\lambda(a)\lambda(b)},\qquad
+       \prod_{a=0}^{3} k_D(a,1)=4.
+\end{equation*}
+Here and below $1$ denotes the additive generator. A change on purely bosonic disk factors multiplies the last product by a rational fourth power. It cannot make it one, since the $2$-adic valuation of $4$ is two. Adding identity factors to the resulting defects does not change this. Thus the late test fails already at the index step.
+
+\emph{The fermionic conjugator.}
+First work with $C_2$. At its nonidentity element multiply the disk lift by an independent backward signed Majorana shift of index $1/\sqrt{2}$ on an inner collar. Use one complex mode per boundary edge with the partner fixed, as in Lemma~\ref{sq:tile}. The split extension allows the quotient generator to act trivially on these ancillary modes before the shift, with $p$ acting by their parity. The two factors commute. The resulting square has index $2(1/\sqrt{2})^2=1$, with even implementer. All other normalized defects are identities. This suffices for Theorem~\ref{sew:reduction}, which uses only the first two layers.
+
+Pull that vertex reduction back to $C_4$ and add a bosonic regular $C_4$ register to make the labels free. Every ancillary input remains honest with an even invariant vector. The degree pattern pulls back from $C_2$. By the lift formulas \eqref{den:lift}, its strong class is the inflation of a class in $H^3(C_2,\mathbb{Z}_2)$. This inflation is zero. Indeed a normalized three-cocycle on $C_2$ is a multiple of the product of the three bits. Write $u(a)=\lfloor a/2\rfloor\bmod 2$ on representatives $0,1,2,3$. The carry identity gives
+\begin{equation*}
+   \delta u(a,b)=\lambda(a)\lambda(b),\qquad
+   \delta(\lambda\smile u)(a,b,c)=\lambda(a)\lambda(b)\lambda(c).
+\end{equation*}
+Normalized cochains can be used in \eqref{den:lift} by choosing zero lifts on tuples containing the identity. The pullback also simply ignores the new free labels, so the same spatial lifts apply.
+
+Remove the weak classes by blocking, apply Lemma~\ref{den:parity} and use the even vertex primitive in Section~\ref{end:section}. The remaining scalar class is zero since $H^4(C_4,\mathbb{T})=0$. For completeness the cyclic resolution alternates $t-1$ and $1+t+t^2+t^3$ in $\mathbb{Z}[C_4]$, where $t$ generates $C_4$. Exactness follows because the kernel of the first map consists of constant coefficient vectors and the kernel of the second consists of vectors of sum zero. On trivial coefficients the even positive cohomology is therefore $\mathbb{T}/4\mathbb{T}=0$. Theorem~\ref{den:scalar} now proves $\mathsf{S}(U)$ directly. Theorem~\ref{nec:main} gives $\mathsf{Z}_{\mathrm{col}}$. This argument uses neither the comparison of fourth classes nor the general sufficiency implication.
+\end{proof}
+
+The example uses a nonfaithful action, as allowed by \eqref{set:input}. A regular bosonic $C_4$ register at each cell makes the quotient action faithful without changing any of the conclusions. The separation concerns the timing of stabilization in the restriction test. The physical stabilization in both statements is exactly the one in Definition~\ref{set:stable}.
