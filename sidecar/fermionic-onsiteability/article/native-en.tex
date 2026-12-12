@@ -1,0 +1,42 @@
+\subsection{Disk circuits on the original lattice}\label{native:section}
+
+One more distinction concerns the disk unitary itself. Let $\mathsf{Z}_{\mathrm{col}}^{\mathrm{circ}}$ require the disk lifts in the collar test to be bounded-depth even circuits on the active disk, with auxiliary registers only in its collar. A gate in such a circuit may lie deep in the disk. Let $\mathsf{Z}_{\mathrm{bare}}^{\mathrm{circ}}$ in addition forbid every new matrix factor throughout the test. The physical stabilization in \eqref{set:target} is unchanged.
+
+\begin{lemma}[Transport by a disk circuit]\label{native:flow}
+The physical transport corrections in the proof of Theorem~\ref{time:theorem} can be chosen to be even circuits on the original disk, with depth and gate diameter independent of its radius.
+\end{lemma}
+
+\begin{proof}
+For each required prime dimension $\ell$ available in the bosonic part, group a fixed number of period cells into a square large enough to supply four separate $\ell$-dimensional slots. These are the slots of the two outgoing edges per coarse site in the wall construction of Theorem~\ref{time:separate}. Choose the occupied faces to form an inner digital disk, far enough inside the cutoff to leave several complete layers of squares around it. Their bits are now fixed classical instructions, so no control registers are needed. Use the four permutation steps, without the final complement of bits. Every interior slot returns to its starting point. The resulting unitary advances the preferred slots by one along the polygon. A cut of the boundary crosses one net forward step, giving index $\ell$. Equivalently, project the polygon to the circle as in Section~\ref{cut:section}. Its order and winding are those of the circle. The circuit is two dimensional even though the final operator is supported in a collar.
+
+For the factor $\sqrt{2}$, group enough original cells to supply four complex modes per coarse site. Use one Majorana from each mode and leave its partner fixed. Replace each transposition of the permutation circuit by a signed transposition $\gamma_i\mapsto\gamma_j$, $\gamma_j\mapsto-\gamma_i$. This is a rotation implemented by an even bilinear exponential. The result has the correct permutation but can have unwanted signs, including in the interior. The desired signed permutation is positive in the interior and on the boundary except for the one possible determinant correction of Lemma~\ref{sq:tile}. Both have determinant one. Their quotient is a sign change at an even number of Majoranas.
+
+To implement these changes, take a connected bounded-degree graph of the slots used, with edges of bounded length. One can join the slots within each coarse cell by a path and connect neighboring cells by one edge. Take the cells in a slightly larger inner digital disk so that the graph is connected and still lies in the active disk. Pair the marked vertices arbitrarily, join each pair by a path, and add the paths modulo two. The resulting edge set has odd incidence precisely at the marked vertices. Conjugation by $\gamma_i\gamma_j$ reverses the signs at its two ends. Color the selected edges by disjoint physical supports. The depth is bounded by the local degree and the fixed number of slots per cell, regardless of path lengths. Products in different orders may differ by a scalar, which has no effect on this construction. The final signed shift fixes the interior on all generators, including the odd ones. Its boundary index is $\sqrt{2}$.
+
+Use inverses for negative powers and compose the bounded number of circuits specified by \eqref{time:prime}. Their widths need not coincide. All lie in a common bounded collar as final actions. Multiplying them into the raw gate cutoffs gives the desired disk circuits.
+\end{proof}
+
+\begin{theorem}[Strength of the circuit test]\label{native:theorem}
+For all the periodic families under consideration,
+\begin{equation}\label{native:chain}
+ \mathsf{Z}_{\mathrm{bare}}^{\mathrm{circ}}
+ \ \Longrightarrow\ \mathsf{Z}_{\mathrm{late}}
+ \ \Longleftrightarrow\ \mathsf{Z}_{\mathrm{col}}^{\mathrm{circ}}
+ \ \Longrightarrow\ \mathsf{Z}_{\mathrm{col}}.
+\end{equation}
+If one period cell contains a complex mode, every arrow is reversible. In this case $\mathsf{S}(U)$ implies $\mathsf{Z}_{\mathrm{bare}}^{\mathrm{circ}}$ without invoking general sufficiency.
+\end{theorem}
+
+\begin{proof}
+The outer implications are inclusions. If $\mathsf{Z}_{\mathrm{late}}$ holds, use \eqref{time:result} and repeat its construction with Lemma~\ref{native:flow}. The subsequently added onsite actions keep the disk lifts circuit-realizable, giving $\mathsf{Z}_{\mathrm{col}}^{\mathrm{circ}}$. Conversely, in a disk circuit delete all gates meeting test pads, including any bosonic ones. The remaining circuit acts on the original sites and still gives the input in the deep interior. Its quotient with the initial circuit is a collar circuit by the layer argument of Lemma~\ref{sew:seam}. The removed parity factor is onsite. Thus the defects of the reduced lifts have index one, giving the additional index condition in \eqref{time:result}. Since the original witness already gives $\mathsf{Z}_{\mathrm{col}}$, the late test follows. In particular the example of Theorem~\ref{time:separate} also excludes necessity for $\mathsf{Z}_{\mathrm{col}}^{\mathrm{circ}}$.
+
+Now assume a mode is present and $\mathsf{Z}_{\mathrm{col}}$ holds. Construct the physical disk circuits of index-one defects as above. Their defects act trivially sufficiently far inside. Widen the inner side of the collar by a fixed amount to include a ring of unused physical modes. For instance choose complete cells on a further inner circle at spacings between $16q$ and $32q$ as in the proof of Theorem~\ref{time:theorem}. Group the strip into bounded columns about these cells. The defects fix one full complex mode in each column. Use that mode as the balanced factor in Theorem~\ref{idx:circuit}, with the remaining factors as the initial chain. This gives actual even boundary circuits on original sites, with the correct phases, fixed once for all arcs. We use no claim that the disk lifts themselves fix those modes.
+
+For a long arc, truncate this physical representative to $Q^0_{g,h}$. In a temporary common comparison space, tensor the physical disk with the required complementary onsite actions. Transport the vanishing witness to this enlarged disk by Lemma~\ref{cmp:diskchange}, giving $Q^B_{g,h}$. Let $\theta(g,h)$ be the degree at the initial endpoint of the quotient of $Q^B_{g,h}$ by $Q^0_{g,h}\widehat{\otimes}1$. It need not be closed. Choose original Majoranas $\gamma_a,\gamma_b$ in the two caps from the unused ring. Replace the physical interval by
+\begin{equation}\label{native:adjust}
+      Q_{g,h}=(\gamma_a\gamma_b)^{\theta(g,h)}Q^0_{g,h}.
+\end{equation}
+This is an allowed endpoint change. Ordered nearest-neighbor pairs along the ring implement it with bounded depth after coloring and correcting a sign. The resulting even circuit has a half-interval split. After extension by identities, its quotient with the transported interval is even at each end. The even comparison of Section~\ref{cmp:transport} therefore gives even associators and the zero scalar class for \eqref{native:adjust}, with its own prescribed split.
+
+The interval operators, their two halves, the associator and its discrepancy are all original operators tensored with identities in the comparison space. Factor the physical associator at its two ends as after \eqref{cmp:gamma}. On extension this gives the same factors up to reciprocal phases, so the physical factors are even and the scalar is a coboundary. The comparison registers are absent from the resulting witness. The uniform bounds and the order of choices have been preserved. This proves the last assertion by Theorem~\ref{nec:main}.
+\end{proof}

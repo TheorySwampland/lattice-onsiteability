@@ -1,0 +1,2 @@
+Z, Q: exact integer 4-cycles, support sizes 165 48
+w cup w: 1, 0.  b cup b + omega cup b: b(z,z), b(z,z) identically.

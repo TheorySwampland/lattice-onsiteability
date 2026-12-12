@@ -69,6 +69,8 @@
 \end{equation}
 事实上，两端的商支撑不交而乘积为恒等算符，因而都是标量。这就得到了文献~\cite[式~(57)]{CK}。将 $F$ 换成 $e^{2\pi\mathrm{i}\phi}F$，并将 $F^{b}$ 换成 $e^{-2\pi\mathrm{i}\phi}F^{b}$，会给 $\nu_{4}$ 加上 $\delta\phi$。
 
+在式 \eqref{cmp:pentagon} 中，我们按文献 \cite[式 (49)]{CK} 的全区间恒等式解读该文式 (57) 的上标。分子第二项用 $A_g(Q_{h,k})$ 作共轭算符，分母末项用 $A_g A_h(Q_{k,l})$ 作共轭算符。若把接连写出的上标直接解作作用在端点因子上的复合映射，就得不到上述消去。
+
 \begin{lemma}\label{cmp:closed}
 若 $n_{3}=0$，则 $\delta\nu_{4}=0$。
 \end{lemma}
@@ -104,7 +106,24 @@
         \bigl([Q_{g,h}]d_{gh,k}(Q_{l,m})\bigr)\\
     &\qquad{}\cdot d(A_{k}(Q_{l,m}))\,\bigl([Z]R_{g,h,k,lm}\bigr).
 \end{align*}
-在 $S$ 中将 $L$ 换成 $wR$，先对 $(g,h,k,l)$ 施行，再对 $[H]$ 内的 $(g,h,kl,m)$ 施行。用式~\eqref{cmp:gamma} 将 $N(F_{k,l,m})$ 向左移过最后一个经共轭的因子，随即可以使用式~\eqref{cmp:first}，乘积的开头变成 $[Q_{g,h}]L_{gh,k,l,m}$。另一条消去途径先用式~\eqref{cmp:gamma} 将 $[HJ]F_{g,hkl,m}$ 向左移过 $A_{g}(F_{h,k,l})$。在 $A_{g}$ 内对 $(h,k,l,m)$ 作替换，然后在 $[A_{g}(Q_{h,k})]$ 内对 $(g,hk,l,m)$ 作替换。令式~\eqref{cmp:second} 中的 $X=Q_{l,m}$，乘积的末尾变成 $[Z]L_{g,h,k,lm}$。两条途径各作最后一次替换便得
+对左端点偶算符 $Y$，下面两式可将已共轭因子移过相邻因子。第一式中 $X$ 为偶区间电路，第二式中令 $J_0=A_g(Q_{h,k})Q_{g,hk}$。
+\begin{align*}
+ d(X)\,\bigl([N(X)]Y\bigr)&=\bigl([M(X)]Y\bigr)\,d(X),\\
+ F_{g,h,k}\,\bigl([J_0]Y\bigr)&=\bigl([Q_{g,h}Q_{gh,k}]Y\bigr)\,F_{g,h,k}.
+\end{align*}
+这两式分别来自式 \eqref{cmp:double} 与 \eqref{cmp:gamma}，因为未用到的右端因子与传播后的 $Y$ 交换。对两式施加本计算中的任一有界共轭后，它们仍然成立。
+
+先对 $(g,h,k,l)$，再在 $[H]$ 内对 $(g,h,kl,m)$ 将 $L$ 换成 $wR$。按第二式把 $N(F_{k,l,m})$ 向左移过最后一个已共轭因子，取 $X=Q_{k,l}$ 用第一式，再用式 \eqref{cmp:first}。令 $D=d(A_k(Q_{l,m}))$，结果为
+\begin{align*}
+ S&=w_{g,h,k,l}w_{g,h,kl,m}\,\bigl([Q_{g,h}]L_{gh,k,l,m}\bigr)\,D\\
+  &\quad{}\cdot[Z]\bigl(d(Q_{k,lm})\,([N(Q_{k,lm})]F_{g,h,klm})\bigr).
+\end{align*}
+另一条路径先把 $[HJ]F_{g,hkl,m}$ 向左移过 $A_g(F_{h,k,l})$。先在 $A_g$ 内对 $(h,k,l,m)$，再在 $[A_g(Q_{h,k})]$ 内对 $(g,hk,l,m)$ 替换 $L$。按第一式将 $A_g(d_{h,k}(Q_{l,m}))$ 移向左边，再用式 \eqref{cmp:second} 得
+\begin{align*}
+ S&=w_{h,k,l,m}w_{g,hk,l,m}\,\bigl([Q_{g,h}Q_{gh,k}]F_{ghk,l,m}\bigr)\\
+  &\quad{}\cdot\bigl([Q_{g,h}]d_{gh,k}(Q_{l,m})\bigr)\,D\,\bigl([Z]L_{g,h,k,lm}\bigr).
+\end{align*}
+最后把两式中余下的 $L$ 换成 $wR$。在第一条路径中再取 $X=A_k(Q_{l,m})$，用第一式将 $D$ 与已共轭的 $F_{gh,k,lm}$ 换位。于是
 \begin{equation*}
     S=w_{g,h,k,l}w_{g,h,kl,m}w_{gh,k,l,m}T
      =w_{h,k,l,m}w_{g,hk,l,m}w_{g,h,k,lm}T.

@@ -1,0 +1,32 @@
+\subsection{An independent theorem for prescribed scalar data}\label{fp:section}
+
+The last step works even for a resolution into sectors that is supplied separately at each size. The following version states the hypotheses on a single system of lifts. It neither assumes the existence of a conjugator nor uses any comparison of disk restrictions.
+
+\begin{theorem}[Prescribed density]\label{fp:main}
+Fix an input as in \eqref{set:input}, a cell size $Q$ divisible by $q$, a finite $G$-alphabet $X$ with an equivariant map to the left regular $G$-set, and one local density $d\in C^1(G,\mathcal{F}_{\mathbb{T}})$. Assume that for all large $m$ on a torus of side $Qm$ the following data exist with uniform bounds.
+\begin{enumerate}
+    \item There are allowed blocks and ancillary input representations as in Definition~\ref{set:stable}, giving the enlarged action $A$, and honest onsite target representations on these blocks with product $R$ and correct parity.
+    \item There is a finite resolution of the identity by even orthogonal projections $P_i$ with labels $x_i$ of period $m$ on the cell grid. If $x_i(z)\ne x_j(z)$, an even operator $Z$ within physical radius $r$ of $Qz$ satisfies $P_i Z=P_i$ and $ZP_j=0$.
+    \item For each $h\in G_f$ there is $c_m(h)\in\mathbb{T}$ such that for each $i$ some $j$ satisfies, with $g=\bar{h}$,
+    \begin{align*}
+        x_j&=gx_i,\qquad P_j R(h) P_i=R(h)P_i,\\
+        A(h)P_i&=\exp\!\left(2\pi\mathrm{i}\bigl(c_m(h)+S_m d(g;x_i)\bigr)\right)R(h)P_i .
+    \end{align*}
+\end{enumerate}
+Suppose there are finite-window lifts $a,b$ and constant cochains $c,v$ with
+\begin{equation}\label{fp:certificate}
+    \delta d=\partial_1 a,\qquad \delta a=\partial_2 b+c,\qquad
+    \delta b=\delta v .
+\end{equation}
+Then the original input satisfies $\mathsf{S}(U)$.
+\end{theorem}
+
+\begin{proof}
+The equivariant coordinate makes $X$ free. Lemma~\ref{den:block} gives a local $f$ after blocking by $N=|G|$. On every periodic input of side $m=Nn$, the sum of $d(g)$ equals the change of the sum of $f$ at the blocked origins under $x\mapsto gx$. Let $k$ bound the original label radius read by $f$. At each blocked origin $z\in N\mathbb{Z}^{2}$ use the spectral gate
+\begin{equation*}
+     C_z=\sum_i \exp\!\bigl(2\pi\mathrm{i}(t^z f)(x_i)\bigr)\,P_i .
+\end{equation*}
+This even gate is supported within radius $a_0=r+Qk$ of $Qz$. Indeed, whenever the two eigenvalues differ, some label in this window differs. For any exterior operator $Y$, the test in the hypothesis gives $P_i YP_j=P_i ZYP_j=P_i YZP_j=0$, also for odd $Y$. Hence $C_z$ commutes with the full exterior and is local by the graded commutant argument in Lemma~\ref{nec:cancel}.
+
+Color the physical centers by their two residues modulo $2a_0+1$ in the maximum metric. On multiples of $QN(2a_0+1)$ equal colors have disjoint windows also across the seams. The gates commute, with depth at most $(2a_0+1)^2$ and diameter at most $2a_0$. For their product $C$, the label equations give $C^{-1}A(h)C=\exp(2\pi\mathrm{i}c_m(h))R(h)$ on every sector. Lemma~\ref{nec:lift} finishes the proof. This argument uses only the prescribed lifts in \eqref{fp:certificate}, without extracting a density from a general action.
+\end{proof}

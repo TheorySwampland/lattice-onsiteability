@@ -69,6 +69,8 @@ Taking degrees at $a$ gives $\delta n_{3}=0$ for $n_{3}(g,h,k)=|F_{g,h,k}|$. Int
 \end{equation}
 Indeed, the product of the two quotients is the identity and their supports are disjoint. This recovers \cite[Eq.~(57)]{CK}. Replacing $F$ by $e^{2\pi\mathrm{i}\phi}F$ and $F^{b}$ by $e^{-2\pi\mathrm{i}\phi}F^{b}$ adds $\delta\phi$ to $\nu_{4}$.
 
+In \eqref{cmp:pentagon} we read the superscripts in \cite[Eq.~(57)]{CK} as in the whole-interval identity of Eq.~(49) there. The second conjugating operator in the numerator is $A_g(Q_{h,k})$. The last one in the denominator is $A_g A_h(Q_{k,l})$. Treating the successive superscripts as a composition acting directly on the endpoint factor would not give the cancellation above.
+
 \begin{lemma}\label{cmp:closed}
 If $n_{3}=0$, then $\delta\nu_{4}=0$.
 \end{lemma}
@@ -104,7 +106,24 @@ For the last cancellation put $H=N(Q_{k,l})$, $J=A_{g}(Q_{h,kl})$, $Z=NA_{k}(Q_{
         \bigl([Q_{g,h}]d_{gh,k}(Q_{l,m})\bigr)\\
     &\qquad{}\cdot d(A_{k}(Q_{l,m}))\,\bigl([Z]R_{g,h,k,lm}\bigr).
 \end{align*}
-In $S$ replace $L$ by $wR$ first on $(g,h,k,l)$, then inside $[H]$ on $(g,h,kl,m)$. Moving $N(F_{k,l,m})$ left through the last conjugated factor uses \eqref{cmp:gamma} and exposes \eqref{cmp:first}. This leaves $[Q_{g,h}]L_{gh,k,l,m}$ at the front. Alternatively, move $[HJ]F_{g,hkl,m}$ left past $A_{g}(F_{h,k,l})$ using \eqref{cmp:gamma}. Replace $L$ first on $(h,k,l,m)$ inside $A_{g}$, then on $(g,hk,l,m)$ inside $[A_{g}(Q_{h,k})]$. Equation \eqref{cmp:second} with $X=Q_{l,m}$ leaves $[Z]L_{g,h,k,lm}$ at the end. The two final replacements give
+For an even left endpoint operator $Y$ the following rules move a conjugated factor across the next one. In the first rule $X$ is an even interval circuit. In the second set $J_0=A_g(Q_{h,k})Q_{g,hk}$.
+\begin{align*}
+ d(X)\,\bigl([N(X)]Y\bigr)&=\bigl([M(X)]Y\bigr)\,d(X),\\
+ F_{g,h,k}\,\bigl([J_0]Y\bigr)&=\bigl([Q_{g,h}Q_{gh,k}]Y\bigr)\,F_{g,h,k}.
+\end{align*}
+These follow from \eqref{cmp:double} and \eqref{cmp:gamma}, since the unused right factor commutes with the propagated $Y$. The same rules hold after applying any of the bounded conjugations in this calculation.
+
+First replace $L$ by $wR$ on $(g,h,k,l)$, then inside $[H]$ on $(g,h,kl,m)$. Move $N(F_{k,l,m})$ to the left through the last conjugated factor by the second rule. Use the first rule with $X=Q_{k,l}$ and then \eqref{cmp:first}. For $D=d(A_k(Q_{l,m}))$ the result is
+\begin{align*}
+ S&=w_{g,h,k,l}w_{g,h,kl,m}\,\bigl([Q_{g,h}]L_{gh,k,l,m}\bigr)\,D\\
+  &\quad{}\cdot[Z]\bigl(d(Q_{k,lm})\,([N(Q_{k,lm})]F_{g,h,klm})\bigr).
+\end{align*}
+Alternatively, move $[HJ]F_{g,hkl,m}$ to the left past $A_g(F_{h,k,l})$. Replace $L$ first on $(h,k,l,m)$ inside $A_g$, then on $(g,hk,l,m)$ inside $[A_g(Q_{h,k})]$. Moving $A_g(d_{h,k}(Q_{l,m}))$ to the left by the first rule and using \eqref{cmp:second} gives
+\begin{align*}
+ S&=w_{h,k,l,m}w_{g,hk,l,m}\,\bigl([Q_{g,h}Q_{gh,k}]F_{ghk,l,m}\bigr)\\
+  &\quad{}\cdot\bigl([Q_{g,h}]d_{gh,k}(Q_{l,m})\bigr)\,D\,\bigl([Z]L_{g,h,k,lm}\bigr).
+\end{align*}
+Finally replace the remaining $L$ in each expression by $wR$. In the first expression use the first rule with $X=A_k(Q_{l,m})$ to move $D$ past the conjugated $F_{gh,k,lm}$. Hence
 \begin{equation*}
     S=w_{g,h,k,l}w_{g,h,kl,m}w_{gh,k,l,m}T
      =w_{h,k,l,m}w_{g,hk,l,m}w_{g,h,k,lm}T.

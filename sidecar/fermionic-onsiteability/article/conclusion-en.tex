@@ -35,10 +35,10 @@ $\sigma+T_\omega[\chi]=0$ since the image is killed by two. Theorem~\ref{den:sca
 
 \subsection{Completion of the general construction}
 
-\begin{proof}[Proof of Theorem~\ref{set:main}]
+\begin{proof}[Proof of \eqref{set:criterion} in Theorem~\ref{set:main}]
 Theorem~\ref{nec:main} proves necessity. Suppose now that a compatible witness is given. The first step of that witness permits Theorem~\ref{sew:reduction}. The original witness has not been replaced by a choice on a square. We only used its cut index to construct a periodic change of basis. By Lemma~\ref{end:transport} the resulting action on the plane still has a compatible witness on round disks.
 
-Apply Theorem~\ref{den:class} to the degree pattern \eqref{sew:degrees}, summing all vertex degrees in one period cell. After Lemma~\ref{den:block}, group those vertex algebras together, and let $\kappa_3$ be the constant last lift in \eqref{cut:paritylift}. The controlled residue itself has a fixed periodic circuit: strip the onsite reference and label shift from the already constructed periodic action. The hypotheses of Lemma~\ref{cut:parity} therefore hold. On a common large disk and long arc, compare its restriction with the transported witness. Both have full index one and the latter has even endpoint associators. By \eqref{cmp:nthree} and Theorem~\ref{cmp:comparison},
+Apply Theorem~\ref{den:class} to the degree pattern \eqref{sew:degrees}, summing all vertex degrees in one period cell. After Lemma~\ref{den:block}, group those vertex algebras together, and let $\kappa_3$ be the constant last lift in \eqref{cut:paritylift}. Removing the onsite reference and label shift from the constructed periodic action gives a fixed periodic circuit for the controlled residue itself. The hypotheses of Lemma~\ref{cut:parity} therefore hold. On a common large disk and long arc, compare its restriction with the transported witness. Both have full index one and the latter has even endpoint associators. By \eqref{cmp:nthree} and Theorem~\ref{cmp:comparison},
 \begin{equation}\label{end:parity}
      [\kappa_3]=[n_3]=0\qquad\text{in }H^3(G,\mathbb{Z}_2).
 \end{equation}
@@ -73,7 +73,7 @@ works for every group element. All ancillary inputs are products of bosonic regi
 
 Consider $G=\mathbb{Z}_2^2$ with coordinate characters $x,y$, and take $G_f=\mathbb{Z}_4\times\mathbb{Z}_2$ with $p=(2,0)$. The section lifting the first bit to $0,1$ gives $\omega=x\smile x$. Put $\chi=x\smile y$. The four-cochain computed in Theorem~\ref{tex:realization} is
 \begin{equation}\label{end:exampleclass}
-    \tfrac12\bigl(x\smile y\smile x\smile y+x\smile x\smile x\smile y\bigr).
+    \tfrac{1}{2}\bigl(x\smile y\smile x\smile y+x\smile x\smile x\smile y\bigr).
 \end{equation}
 It is nonzero in cohomology. To check this without a cohomology table let $u=(1,0)$ and $v=(0,1)$ in $G$. In the integral bar complex with trivial coefficients, $z=[u|u|u]+[u|0|u]$ is a cycle. Indeed the two boundaries are $-[0|u]+[u|0]$ and its negative. Send $[a|b|c]$ to the chain
 \begin{equation*}

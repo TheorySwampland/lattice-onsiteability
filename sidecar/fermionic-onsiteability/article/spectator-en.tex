@@ -1,0 +1,75 @@
+\subsection{A false positive with a physical mode at every site}\label{sp:section}
+
+The inert extension also fails in the other direction. In the following construction the physical parity is nontrivial. The only ungraded spectators, relative to that parity, are the modes added at the interval stage.
+
+\begin{theorem}\label{sp:main}
+For a nonsplit extension there is an exact periodic input with one complex mode per site that passes the inert test but is not stably onsiteable. All half-interval factors used in the test can be taken to be actual even circuits.
+\end{theorem}
+
+\begin{proof}
+\emph{A finite group and two different extensions.}
+We require a two-cocycle $w$ and a parity multiplier $\omega$ such that
+\begin{equation}\label{sp:obstruction}
+    \sigma=\tfrac{1}{2}[w\smile w]\notin\operatorname{im}T_\omega .
+\end{equation}
+The group construction is motivated by Benson's central-extension example for cup squares \cite{Benson}. We use three pairs of generators and give an integral cycle test. On $G=C_4^3\times C_4^3\times C_2$ as a set use the multiplication
+\begin{equation*}
+   (a,b,c)(a',b',c')
+       =(a+a',b+b',c+c'+a\cdot b'\bmod 2).
+\end{equation*}
+Bilinearity gives associativity. Let $x_i,y_i$ be the unit generators in the respective triples, and $z=(0,0,1)$. Then $x_i y_i=z y_i x_i$, distinct pairs commute and $z$ is central. Replacing the last coordinate by $C_4$ and computing the entire last sum modulo four gives a central double cover. The section with last coordinate $0$ or $1$ has the normalized cocycle $w$ below. We use a different cocycle for the physical extension,
+\begin{equation}\label{sp:cocycles}
+   w(g,h)=\left\lfloor\frac{c+c'+a\cdot b'}{2}\right\rfloor\bmod 2,
+   \qquad \omega(g,h)=a_2 a'_3\bmod 2.
+\end{equation}
+Here $g=(a,b,c)$ and $h=(a',b',c')$. Representatives of the first six coordinates are taken in $\{0,1,2,3\}$. In particular $w(z,z)=1$. The second expression is a cup product of characters. Put $G_f=C_2\times_\omega G$, with parity in the kernel. The lifts of the commuting elements $x_2,x_3$ do not commute, so this extension does not split.
+
+\emph{Detecting the obstruction.}
+Use the normalized integral bar complex with trivial coefficients. Its boundary deletes the first entry, then merges neighboring entries, then deletes the last entry, with alternating signs. A word with an identity entry vanishes. For chains on elementwise commuting subgroups write $\times$ for signed shuffling of the words into $G$. One has
+\begin{equation*}
+  \partial(A\times B)=\partial A\times B+(-1)^{\deg A} A\times\partial B.
+\end{equation*}
+Terms merging letters of different factors cancel in pairs by commutativity and the other terms are the shuffles of the indicated boundaries. Interchanging the factors contributes the usual degree sign.
+
+Put $L_j=[z|\cdots|z]$ with $j$ entries and
+\begin{equation*}
+  B_i=[y_i|x_i]-[x_i|y_i]+[z|y_i x_i].
+\end{equation*}
+Then $\partial B_i=L_1$, $\partial L_2=2L_1$, $\partial L_4=2L_3$ and $L_1\times L_2=L_3$. Define
+\begin{align*}
+ T&=B_1\times L_2-B_1\times B_2-B_1\times B_3+B_2\times B_3,\\
+ Z&=L_4-2T,\\
+ E&=[x_2|x_3]-[x_3|x_2],\qquad Q=(2B_1-L_2)\times E .
+\end{align*}
+In $\partial T$ the first term gives $L_3+2 B_1\times L_1$ and the other terms give $-2 B_1\times L_1$. Thus $Z$ is a cycle. The two factors of $Q$ are cycles on commuting subgroups, so $Q$ is also a cycle.
+
+One may always normalize a binary two-cocycle by subtracting the coboundary of a constant one-cochain. For such a normalized $d$ the pairings of interest, valued in $\mathbb{T}$, are
+\begin{equation}\label{sp:table}
+\begin{array}{c|cc}
+ &Z&Q\\ \hline
+ \tfrac{1}{2}[w\smile w] &1/2&0\\
+ T_\omega[d]& d(z,z)/2&d(z,z)/2
+\end{array}
+\end{equation}
+Indeed we may reduce the chains modulo two, leaving $L_4$ and $L_2\times E$. The latter consists of twelve distinct arrangements of $z,z,x_2,x_3$. Interchanging the first and last pairs has no fixed point, so any cup square evaluates to zero on it. Only $[x_2|x_3|z|z]$ can contribute to $\omega\smile d$. On $L_4$ use $\omega(z,z)=0$. Since coboundaries vanish on integral cycles, \eqref{sp:table} proves \eqref{sp:obstruction}.
+
+\emph{A periodic representation.}
+At every site take a bosonic label $b_i\in G$ and one complex mode. Let $R$ be the graded regular product for the physical extension $\omega$ as in \eqref{set:pad}. On the two triangles of each square $\tau$ of Section~\ref{tex:texture} set
+\begin{equation*}
+   z_\sigma=w(b_0^{-1}b_1,b_1^{-1}b_2),\qquad
+   f_{\tau}(g;b)=\tfrac{1}{2}\sum_{\sigma\subset\tau}z_\sigma\,w(g,b_2).
+\end{equation*}
+Multiply the action $R(h)$ on each input configuration by the phase of the sum of $f_{\tau}(\bar{h};b)$. These are even diagonal square gates followed by the onsite action. The phase calculation following \eqref{tex:phase} applies with $\chi=w$ and the term involving $\eta$ omitted. In detail, with $\zeta_{ij}=w(b_i,b_i^{-1}b_j)$ and $t_g(b_i)=w(g,b_i)$, the edge and corner lifts are
+\begin{equation*}
+   A_{ij}(g,h)=\tfrac{1}{2} w(g,h)\zeta_{ij},\qquad
+   F_i(g,h,k)=\tfrac{1}{2} w(g,h)t_k(b_i).
+\end{equation*}
+The coboundary of the square term sums $A$ around the square, that of $A$ is the endpoint difference of $F$, and $\delta F_i=\tfrac{1}{2} w\smile w$. Only the permutation of labels enters this calculation. The physical $\omega$ remains in the honest reference. The first coboundary telescopes on every torus, so the periodic circuit has the exact group law and correct parity. The last coboundary gives the strong class $\sigma$. By the necessary direction of Theorem~\ref{end:scalar} and \eqref{sp:obstruction} this action cannot be stably onsiteable.
+
+\emph{The inert witness.}
+Use the diagonal disk and interval restrictions in Lemma~\ref{cut:scalar}, with even associators and four-phase $(-1)^{w(g,h)w(k,l)}$. The full indices are already one. Only now add a ring of extra modes and let all disk lifts fix them. For each arc multiply its interval operator by $(\gamma_a\gamma_b)^{w(g,h)}$ on these modes. At the split $m$ multiply the two diagonal halves by $(\gamma_a\gamma_m)^{w(g,h)}$ and $(\gamma_m\gamma_b)^{w(g,h)}$. These are the actual bounded pair circuits of Section~\ref{cmp:oddchange}. They factor the same interval operator, and the full-circle circuit can remain the original circuit extended by the identity.
+
+The additional associator is only a scalar sign because $\delta w=0$ and the added Majoranas are fixed. Assign that sign to the terminal factor, leaving the initial one unchanged. Equation \eqref{cmp:delta} contributes the extra factor $(-1)^{w(g,h)w(k,l)}$ by the shared Majorana at $a$. It is exactly the sign needed to cancel the old four-phase in \eqref{cmp:pentagon}. All supports are as required and the rephasing cochain may be zero. This proves the inert test has a false positive. With the full active grading the missing term would be $\tfrac{1}{2}\omega\smile w$, and \eqref{sp:table} excludes every alternative compatible cancellation.
+\end{proof}
+
+Consequently the inert prescription and the late test with honest action do not imply one another. The two implications in \eqref{set:criterion} use the same full grading at the disk, interval and half-interval stages. The inert prescription lies outside that assertion.

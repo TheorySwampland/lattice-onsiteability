@@ -1,0 +1,32 @@
+\subsection{给定标量数据的独立定理}\label{fp:section}
+
+即使扇区分解是对每个体积单独给出的，最后一步仍然适用。下面的版本明确要求哪一组提升，不假定共轭电路存在，也不依赖两套盘限制的比较。
+
+\begin{theorem}[给定密度]\label{fp:main}
+固定满足式 \eqref{set:input} 的输入、能被 $q$ 整除的元胞边长 $Q$、具有到左正则 $G$ 集的等变映射的有限 $G$ 标签集 $X$，以及一个局域密度 $d\in C^1(G,\mathcal{F}_{\mathbb{T}})$。设对所有充分大的 $m$，在边长为 $Qm$ 的环面上有以下一致有界的数据。
+\begin{enumerate}
+    \item 有定义 \ref{set:stable} 所允许的分块和辅助输入表示，由此得到扩充作用 $A$。这些块上另有宇称正确的现场目标真表示，乘积记为 $R$。
+    \item 有有限个两两正交、和为恒等的偶投影 $P_i$，其标签 $x_i$ 在元胞格点上周期为 $m$。若 $x_i(z)\ne x_j(z)$，则在 $Qz$ 的物理半径 $r$ 内存在偶算符 $Z$ 满足 $P_i Z=P_i$ 及 $ZP_j=0$。
+    \item 对每个 $h\in G_f$，存在 $c_m(h)\in\mathbb{T}$，使得对每个 $i$，均存在 $j$ 满足下式，其中 $g=\bar{h}$，
+    \begin{align*}
+        x_j&=gx_i,\qquad P_j R(h) P_i=R(h)P_i,\\
+        A(h)P_i&=\exp\!\left(2\pi\mathrm{i}\bigl(c_m(h)+S_m d(g;x_i)\bigr)\right)R(h)P_i .
+    \end{align*}
+\end{enumerate}
+若存在有限窗口提升 $a,b$ 和常值上链 $c,v$，满足
+\begin{equation}\label{fp:certificate}
+    \delta d=\partial_1 a,\qquad \delta a=\partial_2 b+c,\qquad
+    \delta b=\delta v ,
+\end{equation}
+则原输入满足 $\mathsf{S}(U)$。
+\end{theorem}
+
+\begin{proof}
+等变坐标保证 $X$ 为自由集。由引理 \ref{den:block}，按 $N=|G|$ 分块后得到局域函数 $f$。对边长为 $m=Nn$ 的任意周期输入，$d(g)$ 的和等于 $x\mapsto gx$ 下 $f$ 在各分块原点处的和的变化量。取 $k$ 为 $f$ 所读取的原标签半径上界。在每个分块原点 $z\in N\mathbb{Z}^{2}$ 处使用谱分解给出的门
+\begin{equation*}
+     C_z=\sum_i \exp\!\bigl(2\pi\mathrm{i}(t^z f)(x_i)\bigr)\,P_i .
+\end{equation*}
+这一偶门的支撑位于 $Qz$ 的半径 $a_0=r+Qk$ 内。事实上，只要两个特征值不同，窗口内就有一处标签不同。对任意外部算符 $Y$，由假设中的检验得 $P_i YP_j=P_i ZYP_j=P_i YZP_j=0$，即使 $Y$ 为奇也成立。故 $C_z$ 与完整外部代数交换，由引理 \ref{nec:cancel} 的分次交换子代数论证知它局域。
+
+使用最大值度量，按物理中心的两个坐标模 $2a_0+1$ 的剩余类着色。若边长是 $QN(2a_0+1)$ 的倍数，同色窗口即使跨越接缝也不相交。各门相互交换，深度至多为 $(2a_0+1)^2$，直径至多为 $2a_0$。记乘积为 $C$，由标签等式在每个扇区上得到 $C^{-1}A(h)C=\exp(2\pi\mathrm{i}c_m(h))R(h)$。再用引理 \ref{nec:lift} 即得结论。本证明仅使用式 \eqref{fp:certificate} 中给定的提升，无须从一般作用中提取密度。
+\end{proof}

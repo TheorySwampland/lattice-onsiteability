@@ -1,0 +1,75 @@
+\subsection{每点都有物理模式时的误判}\label{sp:section}
+
+恒等延拓在另一个方向也会失效。下述构造的物理宇称非平凡。相对于该宇称，只有在区间阶段添入的旁观模式不受分次。
+
+\begin{theorem}\label{sp:main}
+存在非分裂扩张及其精确周期输入，每点有一个复费米模式，通过恒等延拓检验，却不能稳定现场化。检验所用的全部半区间因子均可取为实际偶电路。
+\end{theorem}
+
+\begin{proof}
+\emph{一个有限群和两个不同的扩张。}
+我们需要二上闭链 $w$ 与宇称乘子 $\omega$，满足
+\begin{equation}\label{sp:obstruction}
+    \sigma=\tfrac{1}{2}[w\smile w]\notin\operatorname{im}T_\omega .
+\end{equation}
+群的构造受 Benson 关于杯平方的中心扩张例 \cite{Benson} 启发。我们使用三对生成元，并给出整数循环检验。在集合 $G=C_4^3\times C_4^3\times C_2$ 上取乘法
+\begin{equation*}
+   (a,b,c)(a',b',c')
+       =(a+a',b+b',c+c'+a\cdot b'\bmod 2).
+\end{equation*}
+双线性给出结合律。以 $x_i,y_i$ 表示两个三元组中相应的单位生成元，令 $z=(0,0,1)$。于是 $x_i y_i=z y_i x_i$，不同编号的两对相互交换，$z$ 属于中心。把最后一个坐标换为 $C_4$，最后的整个和模四化约，就得到一个中心二重覆盖。末坐标取 $0$ 或 $1$ 的截面给出下面的规范化上闭链 $w$。物理扩张采用另一个上闭链，
+\begin{equation}\label{sp:cocycles}
+   w(g,h)=\left\lfloor\frac{c+c'+a\cdot b'}{2}\right\rfloor\bmod 2,
+   \qquad \omega(g,h)=a_2 a'_3\bmod 2.
+\end{equation}
+这里 $g=(a,b,c)$，$h=(a',b',c')$。前六个坐标的代表元取在 $\{0,1,2,3\}$ 中。特别地，$w(z,z)=1$。第二个表达式是特征标的杯积。取 $G_f=C_2\times_\omega G$，宇称元在核内。相互交换的元素 $x_2,x_3$ 的提升不交换，故此扩张不分裂。
+
+\emph{检测障碍。}
+采用平凡系数的规范化整数条形复形。边界依次删去首项、合并相邻两项、删去末项，各项符号交替。含单位元的字为零。若两条链所在的子群逐元素交换，用 $\times$ 表示将二者的字带符号交错洗牌后映入 $G$。有
+\begin{equation*}
+  \partial(A\times B)=\partial A\times B+(-1)^{\deg A} A\times\partial B.
+\end{equation*}
+合并来自不同因子的字母的项由交换性成对抵消，其余项即为相应边界的洗牌。交换因子带来通常的次数符号。
+
+记 $L_j=[z|\cdots|z]$，共 $j$ 项，并令
+\begin{equation*}
+  B_i=[y_i|x_i]-[x_i|y_i]+[z|y_i x_i].
+\end{equation*}
+则 $\partial B_i=L_1$，$\partial L_2=2L_1$，$\partial L_4=2L_3$，且 $L_1\times L_2=L_3$。定义
+\begin{align*}
+ T&=B_1\times L_2-B_1\times B_2-B_1\times B_3+B_2\times B_3,\\
+ Z&=L_4-2T,\\
+ E&=[x_2|x_3]-[x_3|x_2],\qquad Q=(2B_1-L_2)\times E .
+\end{align*}
+在 $\partial T$ 中，第一项给出 $L_3+2 B_1\times L_1$，其他项给出 $-2 B_1\times L_1$。故 $Z$ 是循环。$Q$ 的两个因子是相互交换的子群上的循环，故 $Q$ 也是循环。
+
+二值二上闭链总可以减去常值一上链的上边界而规范化。对规范化后的 $d$，所需的 $\mathbb{T}$ 值配对为
+\begin{equation}\label{sp:table}
+\begin{array}{c|cc}
+ &Z&Q\\ \hline
+ \tfrac{1}{2}[w\smile w] &1/2&0\\
+ T_\omega[d]& d(z,z)/2&d(z,z)/2
+\end{array}
+\end{equation}
+的确，链可先模二化约，只余 $L_4$ 与 $L_2\times E$。后者由 $z,z,x_2,x_3$ 的十二种不同排列组成。交换前后两对没有不动点，因此任何杯平方在其上取零。对 $\omega\smile d$，只有 $[x_2|x_3|z|z]$ 可能有贡献。在 $L_4$ 上用 $\omega(z,z)=0$。上边界在整数循环上取零，故式 \eqref{sp:table} 证明了式 \eqref{sp:obstruction}。
+
+\emph{周期表示。}
+在每个格点取玻色标签 $b_i\in G$ 和一个复费米模式。令 $R$ 为式 \eqref{set:pad} 给出的物理扩张 $\omega$ 的分次正则乘积。在第 \ref{tex:texture} 节每个正方形 $\tau$ 的两个三角形上令
+\begin{equation*}
+   z_\sigma=w(b_0^{-1}b_1,b_1^{-1}b_2),\qquad
+   f_{\tau}(g;b)=\tfrac{1}{2}\sum_{\sigma\subset\tau}z_\sigma\,w(g,b_2).
+\end{equation*}
+在每个输入构型上给 $R(h)$ 乘以 $f_{\tau}(\bar{h};b)$ 之和所给的相位。电路先施行正方形上的对角偶门，再施行现场作用。将式 \eqref{tex:phase} 后的相位计算取 $\chi=w$，略去含 $\eta$ 的项，即得所需计算。具体地，置 $\zeta_{ij}=w(b_i,b_i^{-1}b_j)$，$t_g(b_i)=w(g,b_i)$，则边和角点提升为
+\begin{equation*}
+   A_{ij}(g,h)=\tfrac{1}{2} w(g,h)\zeta_{ij},\qquad
+   F_i(g,h,k)=\tfrac{1}{2} w(g,h)t_k(b_i).
+\end{equation*}
+正方形项的上边界为 $A$ 沿四边的和，$A$ 的上边界为 $F$ 的端点差，且 $\delta F_i=\tfrac{1}{2} w\smile w$。此计算只用到标签置换。物理扩张的 $\omega$ 仍保留在参考真表示中。首个上边界在每个环面上逐项相消，故周期电路满足精确群律且宇称正确。最后一个上边界给出强类 $\sigma$。由定理 \ref{end:scalar} 的必要性与式 \eqref{sp:obstruction}，这一作用不能稳定现场化。
+
+\emph{恒等延拓的见证。}
+由引理 \ref{cut:scalar} 取对角限制。全部完整指标为一，结合子为偶，所得四次相位恰为 $(-1)^{w(g,h)w(k,l)}$。到此才添入一圈额外的模式，让全部盘提升固定它们。对每条弧，把区间算符乘以作用在这些模式上的 $(\gamma_a\gamma_b)^{w(g,h)}$。在分割点 $m$ 处，将两个对角半区间因子分别乘以 $(\gamma_a\gamma_m)^{w(g,h)}$ 和 $(\gamma_m\gamma_b)^{w(g,h)}$。它们是第 \ref{cmp:oddchange} 节给出的实际有界对门电路。两者分解的是同一个区间算符，整圈电路仍可沿用原电路张量恒等算符。
+
+因 $\delta w=0$ 且新增 Majorana 算符均被固定，额外的结合子只是一个标量符号。将此符号归入终点因子，起点因子不变。由 $a$ 处共用的 Majorana 算符，式 \eqref{cmp:delta} 贡献额外因子 $(-1)^{w(g,h)w(k,l)}$，恰好抵消式 \eqref{cmp:pentagon} 中原来的四次相位。全部支撑均符合要求，重定相三上链可取零。由此证明恒等延拓检验会错误放行这一作用。若用完整有效分次，就会出现缺少的 $\tfrac{1}{2}\omega\smile w$ 项，而式 \eqref{sp:table} 排除了改用其他相容选择来抵消的可能。
+\end{proof}
+
+因此，恒等延拓与采用真表示的晚扩充检验互不蕴涵。式 \eqref{set:criterion} 的两个方向在盘、区间与半区间各阶段都使用同一个完整分次。恒等延拓不在此结论的适用范围内。

@@ -1,0 +1,51 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifzh
+\zhfalse
+\newcommand{\doctitle}{Significance of compatible obstructions to stable onsiteability on fermionic lattices}
+\newcommand{\runningtitle}{Stable onsiteability on a fermionic lattice}
+\newcommand{\docsubject}{Statement of significance}
+\newcommand{\doclang}{en}
+\input{layout}
+\begin{document}
+\fronttitle{Compatible obstructions to stable\\onsiteability on fermionic lattices}
+\noindent{\large\bfseries\color{Accent}Statement of significance}\par
+\medskip
+
+An internal symmetry can be exact on every finite lattice yet resist a change of variables that makes it act independently at each site. Such a change would give a microscopic starting point for introducing local gauge transformations. The hard requirement is one local circuit for the whole group, with depth and range bounded as the lattice grows.
+
+\heading{The question.}
+Chavda and Kobayashi (\preprint{2608.12455v3}, Sec.~8) propose that four successive obstructions detect this property in two spatial dimensions. The paper studies the periodic version, Problem 96 of the \emph{Theoretical Physics Research Atlas}. The inputs are exact parity-even gate rules for a finite group $G_f$ with central fermion parity $p$. The output is an exact conjugacy on every sufficiently large compatible torus, including the phases. Only honest onsite ancillary representations with even invariant product vectors are supplied.
+
+\heading{Why compatibility matters.}
+A disk cuts the group law down to an operator on its boundary. That operator can transport a Majorana mode or an ordinary quantum register across a cut. The full transport must be canceled before cutting the boundary circuit to an arc. The next test reads the parity of an endpoint associator. Two choices giving even associators can yield different scalar classes. Four unrelated lists of vanishing numbers do not give a circuit.
+
+\heading{The proposed construction.}
+With ordinary graded matrix factors admitted in the disk collar at the time of choosing the lifts, the paper proves necessity on one finite torus per disk and presents a constructive argument for sufficiency. One straight window transfers the index from a round disk to the edge of a square. After a balanced onsite enlargement a depth-two even circuit represents an index-one action away from the ends of a long edge. Its range is bounded before fixing the size of the square. This leaves separated vertex operators, which can be treated by finite-window cohomology.
+
+\begin{center}
+\input{geometry}
+\end{center}
+\noindent{\small\color{Quiet}The circular and straight cuts see the same lattice sites in the marked window. Adjacent face corrections transport in opposite directions. The vertex neighborhoods are retained until the endpoint calculation.}
+
+\newpage
+\section*{What the criterion distinguishes}
+
+\heading{A scalar class that need not vanish.}
+Write $G=G_f/\langle p\rangle$ and let $\omega$ be the extension cocycle. For periodic actions that differ from an onsite permutation of local sectors by a scalar on each configuration, the paper gives a separate criterion. After adding free labels, the strong class $\sigma$ of the local phase density must satisfy
+\begin{equation*}
+    \sigma\ \in\ \operatorname{im}T_\omega,\qquad
+    T_\omega[\chi]=\left[\tfrac{1}{2}\bigl(\chi\smile\chi+\omega\smile\chi\bigr)\right],
+    \quad [\chi]\in H^2(G,\mathbb{Z}_2).
+\end{equation*}
+This condition also suffices. The operation is familiar from fermionic phase equivalences (\journaldoi{10.1103/PhysRevB.105.155126}{Bulmash and Barkeshli, 2022}). The paper computes it twice in the specified lattice problem, once from the prescribed half-interval factorization and once from the signs in a circuit of controlled Majorana pairs. For $G_f=C_4\times C_2$ with $p=(2,0)$, an explicit four-cycle evaluates to $1/2$ on an action obtained by conjugating an onsite one. Requiring its canonical scalar class to be zero would reject this action.
+
+\heading{The timing of stabilization can change the answer.}
+Shirley, Zhang, Ji and Levin (\journaldoi{10.1103/zrs1-j2xd}{2026}) identified rational boundary transport as an obstruction on bosonic systems. The paper gives an exact square-lattice domain-wall circuit and pulls its order-two action back to $C_4$. Here $G_f=C_4\times\langle p\rangle$ and the initial system is purely bosonic. If the disk lifts must be chosen before adding any fermionic factors, the product of the four cyclic indices is $4$, which cannot be canceled by a rational fourth power. A backward Majorana shift in the collar changes the first step. The remaining parity class dies under the pullback and the scalar group in degree four is zero. The resulting action is stably onsiteable with the allowed fermionic ancillas. This separates two readings of the test even without the general fourth-class comparison. With a complex mode in each period cell even the test using only original factors and disk circuits suffices in both directions.
+
+\heading{All active modes must count.}
+The late test still uses honest section actions on added modes. If the disk lifts fix these modes while the parity mask omits them, a nonsplit extension can lose its contribution to the fourth class. Two integral four-cycles detect an action passing this modified test even though no permitted conjugator exists.
+
+\heading{Scope of the evidence.}
+The general sufficiency argument is proposed for mathematical review. The accompanying Lean record proves necessity for the explicit disk convention and several conditional steps, including a bounded even conjugator for a supplied fixed density with locally distinguishable sectors, free labels, compatible lifts and a trivialized strong class. It does not certify general sufficiency or the separation example. There is no Comparator acceptance record for the equivalence. The claim concerns exact finite-depth gates and does not extend to symmetries with decaying tails, continuum anomaly matching or a classification of invertible phases.
+\end{document}

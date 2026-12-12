@@ -2,7 +2,9 @@
 
 一个有限内对称性可以由局域门精确表示，限制到盘内后，乘法律却可能在边界附近失效。修正边界的信息流只是第一步，尚未决定如何把修正后的算符截到一段弧上。即使弧端的结合子已经取为偶，不同选择也可能给出不同的标量类。这一差别在本来就有现场对称作用的格点上已能看到。
 
-我们研究文献 \cite[第 96 题]{Atlas} 提出的周期有限体积问题，其出发点是 Chavda 与 Kobayashi 的猜想 \cite[第 8 节，猜想 1]{CK}。目标是在明确边带矩阵约定后给出等价性的构造性论证。必要性、周期标量作用的判据以及一般作用的化归将分别证明。最后一项是本文提出的完备性论证。结论的确切范围取决于从哪一步起允许引入边带矩阵。
+周期有限体积问题 \cite[第 96 题]{Atlas} 问，这些障碍沿同一套选择相容平凡化，是否等价于可稳定现场化。题面明文允许使用通常矩阵稳定化的对象是边界电路代表。我们优先采用保守读法，即在允许使用新增费米矩阵时，盘缺陷已经算出。若允许原系统没有费米模式，则所问等价的必要性方向失败。另一种读法从选择盘提升时起就允许使用这些因子，我们在这一约定下给出等价性的构造性论证。每个周期元胞中至少有一个复费米模式时，两种读法的区别消失。
+
+这一问题源于 Chavda 与 Kobayashi 的猜想 \cite[第 8 节，猜想 1]{CK}。该文的现场模型每点有一个复费米模式，周期题面则规定模式数有限，且没有要求表示忠实。我们明确保留零模式情形。第 \ref{nec:section} 和 \ref{fp:section} 节分别给出关于必要性和给定标量数据的独立结果。一般充分性论证与反例的证明各自展开。
 
 \subsection{周期系统}\label{set:system}
 
@@ -11,7 +13,7 @@
   1\longrightarrow\langle p\rangle\longrightarrow G_f
     \xrightarrow{\ \pi\ } G\longrightarrow 1,\qquad |p|=2.
 \end{equation*}
-记 $\bar h=\pi(h)$，固定满足 $s(1)=1$ 的截面 $s$。于是
+记 $\bar{h}=\pi(h)$，固定满足 $s(1)=1$ 的截面 $s$。于是
 $s(g)s(h)=p^{\omega(g,h)}s(gh)$，其中 $\omega\in Z^2(G,\mathbb{Z}_2)$。
 相位取加法记号 $\mathbb{T}=\mathbb{R}/\mathbb{Z}$，若无说明系数作用均平凡。输入标签函数的群上边界按最后一个变元最先作用的次序书写，具体约定见第 \ref{den:section} 节。所得上同调即通常的群上同调。
 
@@ -36,6 +38,13 @@ $\mathbb{Z}^{2}$ 每点有有限个复费米模式和一个非零有限维玻色
 
 在式 \eqref{set:target} 中可以加入玻色正则 $G$ 寄存器。也可在 $K=\mathbb{C}[G_f]$ 上取 $G_f$ 的分次左正则表示，宇称为 $L_p$。均匀向量是偶不变向量，每个宇称扇区有 $|G|$ 个基向量，故一个复费米模式和一个玻色寄存器即可实现。对任意有限维分次空间 $H$，$H\widehat{\otimes}K$ 的两个扇区维数均为 $(\dim H)|G|$。经分次酉同构搬运 $\dim H$ 份正则表示，即得该扩充格点的现场参考表示。输入只需添入 $K$。这一做法适用于非分裂扩张，所有新增费米子上的 $p$ 都按宇称作用。
 
+还有一种有用的实现，只需对 $H$ 添入一个玻色 $G$ 寄存器。在 $H\widehat{\otimes}\mathbb{C}[G]$ 上定义
+\begin{equation}\label{set:pad}
+  R(p^j s(g))(\xi\otimes |b\rangle)
+     =P_H^{j+\omega(g,b)}\xi\otimes |gb\rangle .
+\end{equation}
+$(g,h,b)$ 处的上闭链恒等式给出精确群律，$H$ 的偶向量张量均匀标签即为不变向量。每个物理寄存器都有真空扇区，故有这样的向量。$H$ 为单个复费米模式时，这就是上述分次正则表示在宇称基下的形式。
+
 对原作用作\emph{检验}时，我们采用以下边带约定。盘是圆心和半径任意的大欧氏圆盘。有效格点集合与盘内格点之差限于一致有界宽度的边带。在边带内的有效格点上，从选择盘提升时起，就可使用由复费米模式和玻色寄存器构成的有界额外矩阵因子。它们计入有效盘宇称 $P_D$。检验不增加体内自由度。盘算符与后续限制中的门均支撑在有效代数内。以投影到圆周后的弧长作环向坐标，允许在有界范围内改变切口位置或边带宽度。这就是本文使用的通常稳定化费米限制数据的确切含义，也包括原来没有费米模式的格点。检验不附加独立的逆指标对称作用。
 
 \begin{definition}[相容消失]\label{set:zero}
@@ -54,19 +63,35 @@ $\mathbb{Z}^{2}$ 每点有有限个复费米模式和一个非零有限维玻色
 不假设不同圆盘上的选择具有平移协变性。
 \end{definition}
 
-\begin{theorem}[边带约定下的电路判据]\label{set:main}
-对满足式 \eqref{set:input} 的周期族，采用上述两种稳定化约定时，有
+上述障碍依次所在的群通常写为
+\begin{equation*}
+  H^2(G,\mathbb{Z}_2),\qquad H^2(G,\mathbb{Q}_{>0}),\qquad
+  H^3(G,\mathbb{Z}_2),\qquad H^4(G,\mathbb{T}).
+\end{equation*}
+第二和第四个代表元会随先前步骤的选择改变，见式 \eqref{time:bockstein} 和式 \eqref{cmp:shift}。我们要求在所述次序下相容地平凡化。
+
+晚扩充检验 $\mathsf{Z}_{\mathrm{late}}$ 在选盘提升并算出缺陷之前至多允许添入玻色因子。之后增添的模式带现场真表示，因而原缺陷仅张量恒等算符。上标 $\mathrm{circ}$ 表示额外要求盘提升本身为有效盘上一致有界深度的偶电路。下标 $\mathrm{bare}$ 表示检验全程不允许额外矩阵。无论采用哪种检验，物理结论中允许的辅助表示始终按定义 \ref{set:stable} 选取。
+
+\begin{theorem}[相容电路判据]\label{set:main}
+对满足式 \eqref{set:input} 的周期族，有
 \begin{equation}\label{set:criterion}
      \mathsf{Z}_{\mathrm{col}}(\alpha)\quad\Longleftrightarrow\quad\mathsf{S}(U).
 \end{equation}
-在从左到右的构造中，扩大周期后可使用固定的周期电路与周期辅助输入。目标的一个格点可带有随体积变化的特征标。在反方向，盘提升甚至可以取为局域真表示的截面限制。
+此外，
+\begin{equation}\label{set:range}
+    \mathsf{Z}_{\mathrm{bare}}^{\mathrm{circ}}
+       \ \Longrightarrow\ \mathsf{Z}_{\mathrm{late}}
+       \ \Longleftrightarrow\ \mathsf{Z}_{\mathrm{col}}^{\mathrm{circ}}
+       \ \Longrightarrow\ \mathsf{Z}_{\mathrm{col}}.
+\end{equation}
+这里 $C_m$ 表示 $m$ 阶循环群。若周期元胞含有至少一个复费米模式，则所有箭头均可反向。对纯玻色输入，即使 $G_f=C_4\times\langle p\rangle$，式 \eqref{set:range} 的最后一个箭头也未必可逆。
 \end{theorem}
 
-文献 \cite{Atlas} 的限制条款允许边界电路代表所用的通常稳定化。式 \eqref{set:criterion} 明定这些矩阵在盘阶段即可用于有效边带。若采用更严格的检验，只在原格点上算出缺陷后才允许扩充矩阵，那么只要它给出定义 \ref{set:zero} 的数据，本文从左到右的推论仍适用。反向论证会保留边带因子。第 \ref{time:section} 节给出更严格约定下恰好需要的额外指标条件，以及一个在该约定下使必要性失败的纯玻色输入。同样，跨越部分宇称边界的偶酉算符未必与该部分宇称交换。全文始终使用完整有效宇称。
+在式 \eqref{set:criterion} 从左到右的构造中，扩大周期后可使用固定的周期电路与周期辅助输入。目标的一个格点可带有随体积变化的特征标。在反方向，盘提升甚至可以取为局域真表示的截面限制。全部有效因子必须使用同一个分次。第 \ref{time:inert} 节说明，区间计算时若让盘提升在新增模式上作恒等作用，且不把它们计入盘分次，则必要性和充分性都可能失败。式 \eqref{set:range} 不包括这一约定。
 
 \subsection{证明所需的对应关系}\label{set:road}
 
-必要性为每个盘选一个环面（第 \ref{nec:section} 节）。标量问题本身有局域上同调解法（第 \ref{den:section} 节）。一般方向需要有限长边的指标演算（第 \ref{idx:sec} 节），还须比较更换提升前后同一对端点上的数据（第 \ref{cmp:section} 节）。第 \ref{sq:section}、\ref{sew:section} 节构造正方形限制并消去面与边上的算符。第 \ref{cut:section} 节通过实际截断识别余下的类。第 \ref{tex:texture} 节用偶电路实现标量的不确定量。第 \ref{end:section} 节合成证明，并给出该不确定量非零的例子。
+必要性为每个盘选一个环面（第 \ref{nec:section} 节）。标量问题本身有局域上同调解法（第 \ref{den:section} 节）。一般方向需要有限长边的指标演算（第 \ref{idx:sec} 节），还须比较更换提升前后同一对端点上的数据（第 \ref{cmp:section} 节）。第 \ref{sq:section}、\ref{sew:section} 节构造正方形限制并消去面与边上的算符。第 \ref{cut:section} 节通过实际截断识别余下的类。第 \ref{tex:texture} 节用偶电路实现标量的不确定量。第 \ref{end:section} 节合成式 \eqref{set:criterion} 的证明，并给出该不确定量非零的例子。第 \ref{time:section} 节证明式 \eqref{set:range}、分离例以及元胞含费米模式时的结论。
 
 Chavda 与 Kobayashi 给出了限制层级及一维分裂扩张的结果 \cite{CK}。Seifnashri 与 Shirley 的自旋链定理 \cite{SS} 也在一维。Shirley、Zhang、Ji 和 Levin \cite{SZJL} 说明有理输运不可省略。我们使用该文允许的限制自由度，不加入逆指标作用。下文的双端比较受 Kawagoe 与 Shirley 的玻色端点计算 \cite{KS} 启发。指标方法源于文献 \cite{GNVW,FPPV,KLH}。特别地，文献 \cite{KLH} 对单个二维费米 QCA 的分解本身并不给出全群共用的共轭电路。本文假设输入已有精确电路，无须用到该分解。
 
