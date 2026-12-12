@@ -1,0 +1,193 @@
+\section{从空间提升到区间端点}
+\label{cut:section}
+
+以下按 \cite[第~5~节]{CK} 的截断规则计算相继出现的两层障碍。第一步即使已知局部次数，也须构造实际的物理算符。第二步要在指定的一端读出标量，因而须固定边界取向和标签的读取时序。 本节采用式 \eqref{den:lift} 的空间映射和两种提升，弱项先用引理~\ref{den:block} 消去。
+
+\subsection{盘与标签的约定}
+
+将玻色标签与物理空间分开，环面上截面元的作用写成
+\begin{equation}
+    U(s(g))\lvert \xi,x\rangle
+    =\lvert W_g(x)R_g\xi,gx\rangle .
+    \label{cut:input}
+\end{equation}
+这里 $R_g=R(s(g))$ 是物理空间的现场参考作用，记号对 $\xi$ 线性。以下采用当前分块的尺度。以输入标签为自变量的上链，在输出端用作对角系数时记为
+\begin{equation}
+    \widetilde{u}(g_1,\ldots,g_j;y)
+    =u(g_1,\ldots,g_j;(g_1\cdots g_j)^{-1}y).
+    \label{cut:output}
+\end{equation}
+例如，对二上链，在 $y=ghkx$ 处展开 $\widetilde{\delta u}(g,h,k;y)$ 得到四项
+\begin{equation}
+    u(g,h;kx)-u(g,hk;x)+u(gh,k;x)-u(h,k;x).
+    \label{cut:order}
+\end{equation}
+只有最后一项以 $g^{-1}y$ 为该二上链的输出标签。
+
+给定大圆盘 $A$，将半径缩小一个固定的缓冲宽度，取中心落在这个同心小盘内的全部单位方格，连同其边与顶点组成方格复形 $D$。长度均以分块后的格距为单位。缓冲宽度须使 $D$ 所保留的门所用的物理格点和控制标签全在 $A$ 内，也要覆盖边界两侧空间提升所用的标签。包含标签平移在内的现场作用一直做到 $A$ 的边缘，每个格点保留完整的现场因子。局域规则只有有限多个作用半径，故所有圆盘可取同一缓冲宽度。
+
+如此得到的格点边界是一条简单闭折线。每个非空行都是包含最靠近圆心的列的区间，且各行区间随其到圆心的距离增加而逐渐缩小。对列也有同样的性质。因此不会出现孔洞或仅在对角顶点相接的情形。折线到内圆周的距离一致有界。沿逆时针方向走，右侧的竖边在圆心右方并指向上方，上侧的横边在圆心上方并指向左方，另两侧亦然。故径向投影保持循环次序。将圆弧的两端沿径向移到折线上，再取邻近的顶点，端点位移一致有界。折线上相距在固定范围内的两点，其投影间的短弧长有界，相应的那段折线就落在一个有界球内，所含的边数也有界。因此边界带内平面作用范围有界的电路，沿圆周的作用范围同样有界。以下区间 $I$ 及其补弧都取得足够长，使两端的邻域彼此分离。环面也取得足够大，避免构造绕过周期边界。
+
+用 $W_{D,g}$ 表示下文选取的门的乘积，$U_A(g)$ 表示盘上作用，$g_A$ 表示 $A$ 上的标签平移。在 $y=(gh)_A x$ 处，盘乘法缺陷的输出块严格等于
+\begin{equation}
+    \Omega(g,h;y)=W_{D,g}(h_Ax)
+    \bigl(R_{A,g}W_{D,h}(x)R_{A,g}^{\dagger}\bigr)
+    W_{D,gh}(x)^{\dagger}.
+    \label{cut:omega}
+\end{equation}
+事实上，$R_{A,g}R_{A,h}=P_A^{\omega(g,h)}R_{A,gh}$，且 $P_A$ 与保留的每个门对易。因此即使扩张不分裂，盘上的乘法也恰好产生规定的因子 $P_A^{\omega(g,h)}$。有了缓冲区，式 \eqref{cut:omega} 与 \eqref{cut:output} 中的平移作用在下文用到的每个系数上时，都与全局平移一致。保留的门之外多出的一圈现场作用自身满足群乘法。特别地，$P_A$ 与 $U_A(g)$ 和 $\Omega(g,h)$ 均对易，结合律给出整圈恒等式
+\begin{equation}
+    \Omega(g,h)\Omega(gh,k)
+    ={}^{g}\Omega(h,k)\,\Omega(g,hk),
+    \qquad {}^{g}B=U_A(g)B U_A(g)^{\dagger}.
+    \label{cut:circle}
+\end{equation}
+
+\subsection{结合子的奇偶性}
+
+将一个单元内的物理顶点因子合为顶点 $v$ 处的一块，未受作用的因子保留在原处。记此物理块的宇称为 $P_v$。若算符 $B$ 在控制标签上对角，且固定标签后在每个物理块上齐次，定义
+\begin{equation}
+    P_v B(y) P_v=(-1)^{q_v(B;y)}B(y).
+    \label{cut:degree}
+\end{equation}
+相乘时次数相加，取逆时次数不变。对上述盘作用 $U_A(g)$，只要 $W_{D,g}$ 逐块齐次，就有
+\begin{equation}
+    q_v({}^{g}B;y)=q_v(B;g_A^{-1}y).
+    \label{cut:conjugate}
+\end{equation}
+这是因为 $R_{A,g}$ 与 $P_v$ 对易，而 $W_{D,g}$ 及其逆产生的两个符号相消。这里允许现场作用将选定的 Majorana 算符变成另一个奇算符。
+
+\begin{lemma}
+\label{cut:parity}
+设对每个 $x$，式 \eqref{cut:input} 的物理余项 $W_g(x)$ 等于齐次顶点酉算符 $V_{g,v}(x)$ 的有序乘积乘以一个相位，各顶点因子仅依赖有界邻域内的标签。假设受控余项为周期电路，在完整代数上的传播范围有界。记 $V_{g,v}(x)$ 的次数为 $\epsilon_v(g;x)$。按空间提升所需的尺度分块后，取满足下式的局域 $\mathbb{Z}_2$ 值上链
+\begin{equation}
+    \epsilon=\partial_1 a,\qquad
+    \delta a=\partial_2 b,\qquad
+    \delta b=\kappa ,
+    \label{cut:paritylift}
+\end{equation}
+其中 $a$ 是边上的群一上链，$b$ 是面上的群二上链，$\kappa$ 与空间位置和标签无关。存在盘截断和区间截断，使边界的完整指标为一，且 \cite[式~(45)]{CK} 所定义的上链满足
+\begin{equation}
+    n_3(g,h,k)=\kappa(g,h,k).
+    \label{cut:n3}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+可以选取周期性的代表 $V_{g,v}$，将各自的相位并入整体相位。事实上，$W_g$ 在块 $v$ 的矩阵代数上的共轭作用等于 $V_{g,v}P_v^{\epsilon_v}$ 的共轭作用，因为 $W_g$ 为偶，其余因子的总次数正好是 $\epsilon_v$。因此，周期性的局部作用与 $\epsilon_v$ 将 $V_{g,v}$ 确定到相位。将 $a_{i,v}=t^v a_i$ 放在从 $v-e_i$ 指向 $v$ 的边上，将 $b_v=t^v b$ 放在右上角为 $v$ 的方格上。在 $\mathbb{Z}_2$ 上，$\partial_1$ 与 $\partial_2$ 恰是此约定下的两个胞腔边界映射。在每块选取奇自伴酉算符 $\gamma_v$，必要时添加带有真正现场表示的分次正则因子。对边上的系数场 $u$，固定电路
+\begin{equation}
+    M(u)=\prod_{e}^{\mathrm{ordered}}
+    \bigl(\gamma_{s(e)}\gamma_{t(e)}\bigr)^{u_e}.
+    \label{cut:pairs}
+\end{equation}
+式中 $s(e),t(e)$ 分别表示边的起点和终点。指数由标签基中的控制值给出。把控制标签计入支撑后，对这些有界支撑作有限周期着色，按颜色排定门的次序。此电路所用的环面边长取着色周期的倍数。每个门均为偶门，且 $q(M(u))=\partial_1u$。固定标签后，重排 Majorana 算符并用 $\gamma_v^2=1$ 约去成对的因子，得到具有这一次数分布的有序单项式乘以一个符号。
+
+令 $E_{g,v}=V_{g,v}\gamma_v^{\epsilon_v}$。每个 $E_{g,v}$ 在所在块上为偶。于是存在相位函数 $\Phi_g$ 使得严格等式
+\begin{equation}
+    W_g(x)=\exp(2\pi\mathrm{i}\Phi_g(x))
+    \left(\prod_v E_{g,v}(x)\right)M(a(g;x)).
+    \label{cut:physical}
+\end{equation}
+成立。这里的相位包含重排产生的所有符号。为证明相位具有局域性，从受控余项中除去式中的两个电路。商只作用在控制标签上，是传播范围有界的对角算符。用它共轭单个格点的矩阵单位，便得到改变该标签时的相位差。因此相距超过传播范围的两个格点的混合基准差分为零。对标签格点用展开式 \eqref{den:anchor}，就把 $\mathbb{T}$ 中的相位写成支撑直径有界的各项与一个常数之和。局部差分由固定的周期规则给出，故非常数项也来自固定的周期列表。依赖体积的常数不影响平面作用。特别地，式 \eqref{cut:physical} 的替换在物理算符和控制空间的非对角矩阵单位上都给出相同的作用。
+
+从每个非常数相位项的支撑中选取一个定位点，使选择与平移相容。保留定位点为 $D$ 的顶点的相位项、这些顶点处的 $E$ 门，以及 $D$ 的边上的Majorana 对门。保持原有顺序，并一致地选定整体标量，便得到 $W_{D,g}$。令 $R_E,R_F$ 分别投影到 $D$ 的边集与面集，边集包含边界边。$W_{D,g}$ 的次数为 $\partial_1 R_E a(g)$。由式 \eqref{cut:omega}，在 $y=(gh)_A x$ 处有
+\begin{align}
+    q(\Omega(g,h);y)
+    &=\partial_1 R_E(\delta a)(g,h;x)
+      =\partial_1 t_D(b(g,h;x)),\\
+    t_D(u)&=R_E\partial_2u-\partial_2R_Fu .
+    \label{cut:boundary}
+\end{align}
+这里用到了 $\partial_1\partial_2=0$。链 $t_D(u)$ 只可能在边界边上非零，每条边上的系数就是相邻外侧面的系数。缓冲区覆盖了这些系数用到的控制标签。
+
+接下来为整个缺陷构造电路。由平面乘法律，在远离边界带的盘内，缺陷的共轭作用是恒等作用。在远离边界带的盘外也一样。这两点都对完整分次代数成立。用齐次矩阵单位展开可知，逐点固定补集代数的偶酉算符属于边界带的局部偶代数。在 $\Omega(g,h)$ 右边乘以 $M(t_D(\widetilde{b}(g,h)))$ 的逆。所得的商仍然支撑在边界带内，传播范围有界。固定输出标签后，除一个相位外，商是逐块偶酉算符的乘积。事实上，式 \eqref{cut:omega} 中的所有因子在固定标签后都是齐次块算符的乘积，而式 \eqref{cut:boundary} 在每一块上消去了次数。由商在块矩阵单位上的作用即可选取该块上的偶实现算符。传播界保证这一作用只依赖相邻标签，且它把实现算符确定到一个相位。作用平凡的块直接取恒等算符。再除去这些受控偶门，利用同一混合差分论证便将剩下的对角相位分解成有界范围的项，且各项都在边界带内。常数相位可放在一个门上。由此缺陷严格分解为局域对角相位、受控的逐块偶门和有序的Majorana 对门电路，其完整指标为一。
+
+将边界带内每个格点配给附近的一个边界顶点。保留 $I$ 上的Majorana 对门和定位点配给 $I$ 的其余门，沿用原有次序。记此截断为 $\Omega_I$。远离两端时，在 $I$ 内它与整圈电路一致，在补弧上它作用平凡。用 $R_I$ 表示投影到区间的边集，则有
+\begin{equation}
+    q(\Omega_I(g,h);y)=\partial_1R_I t_D(\widetilde{b}(g,h;y)).
+    \label{cut:idegree}
+\end{equation}
+按规定次序定义区间结合子
+\begin{equation}
+    \Gamma_I=\Omega_I(g,h)\Omega_I(gh,k)
+    \left({}^{g}\Omega_I(h,k)\,\Omega_I(g,hk)\right)^{-1}.
+    \label{cut:assoc}
+\end{equation}
+由式 \eqref{cut:circle}，其共轭作用固定两端邻域外的每个局部生成元。这里要取整个乘积的光锥，包括 $U_A(g)$ 及其逆。由式 \eqref{cut:conjugate} 和 \eqref{cut:idegree}，在 $y=(ghk)_A x$ 处有
+\begin{align}
+    q(\Gamma_I;y)
+    &=\partial_1R_I t_D((\delta b)(g,h,k;x))\nonumber\\
+    &=\kappa(g,h,k)(\mathbf{1}_{\ell}+\mathbf{1}_r).
+    \label{cut:enddegree}
+\end{align}
+事实上，常值面系数场在平面上的边界为零，故模二有 $t_D(\kappa)=\kappa\,\partial_2\mathbf{1}_{F(D)}$。限制到 $I$ 上便得到从 $\ell$ 到 $r$、系数为 $\kappa$ 的路径。
+
+还要在算符层面分出两端的因子。在电路 $M(\kappa\mathbf{1}_I)$ 中逐个约去每个内部顶点处的两个 Majorana 算符，剩下 $\gamma_{\ell}^{\kappa}\gamma_r^{\kappa}$ 乘以一个由排序和边取向确定的符号。从 $\Gamma_I$ 中除去这个电路。商支撑在两端的邻域内，传播范围有界，且由式 \eqref{cut:enddegree} 与每端邻域的宇称对易。由于传播不能从一端到达另一端，它保持每端的矩阵代数。它在左端代数上的作用是内自同构，并且固定局部宇称，故在左端有一个偶实现算符。除去该算符后剩下右端偶算符，其中包含全部剩余相位。再放回 Majorana 算符便得到严格分解，两端次数均为 $\kappa$。构造区间截断时所有重排符号和相位均已计入。式 \eqref{cut:n3} 得证。
+\end{proof}
+
+此引理确定了一个具体的上链。与另一组相容截断比较时，还须计算改变选择的影响。特别地，不能据此断言使端点次数为偶的各种选择给出相同的标量障碍。
+
+\subsection{起点处的标量}
+
+计算标量时，同样的差分算符采用对偶放置方式。将密度放在左下角为 $v$ 的方格上，将最后一次提升 $b_v=t^v b$ 放在顶点 $v$ 上。令闭折线取逆时针方向，$\ell$ 为区间 $I$ 的起点。对 $u\in\mathbb{T}$ 记 $\mathrm{e}(u)=\exp(2\pi\mathrm{i}u)$。
+
+\begin{lemma}
+\label{cut:scalar}
+设余项为式 \eqref{den:exact} 中的标量，除一个与构型无关的一维特征标外，其输入相位由局域密度 $d(g;x)$ 的平移和给出。允许标签标记由现场作用置换的分次扇区。取满足下式的局域 $\mathbb{T}$ 值提升
+\begin{equation}
+    \delta d=\partial_1 a,\qquad
+    \delta a=\partial_2 b,\qquad
+    \delta b=\kappa ,
+    \label{cut:scalarlift}
+\end{equation}
+其中 $a,b$ 的群次数分别为二和三，$\kappa$ 与空间位置和标签无关。存在对角的边界电路与区间电路，使端点结合子为偶，且 \cite[式~(60)]{CK} 给出 $\Delta_{\ell}=1$，\cite[式~(57)]{CK} 给出 $\mathbb{T}$ 值上链的等式 $\nu_4=\kappa$。
+\end{lemma}
+
+\begin{proof}
+取盘上的相位为 $\sum_{v:\,v+[0,1]^2\subset D}d_v(g;x)$，现场作用保留同样的缓冲区。一维特征标不产生乘法缺陷。当余项在各扇区上均为标量时，式 \eqref{cut:omega} 仍成立，因为提出因子 $P_A^{\omega(g,h)}$ 后，两种现场乘积在每个输入扇区上都一致。给每条有向边赋予二上链 $\alpha_e$，反向时取负号，正向取值为
+\begin{equation}
+    \alpha_{v\to v+e_2}=a_{1,v},
+    \qquad
+    \alpha_{v\to v+e_1}=-a_{2,v}.
+    \label{cut:edge}
+\end{equation}
+从底边开始，沿一个方格的边界求和，四项之和为
+\begin{equation}
+    -a_{2,v}+a_{1,v+e_1}+a_{2,v+e_2}-a_{1,v}
+    =(\partial_1a)_v .
+\end{equation}
+每条内部边出现两次，系数相消。于是由式 \eqref{cut:omega} 得到输出标签 $y$ 处整圈算符及其区间截断的严格等式
+\begin{align}
+    \Omega(g,h;y)&=\prod_{e\in\partial D}\mathrm{e}(\widetilde{\alpha}_e(g,h;y)),
+    \nonumber\\
+    \Omega_I(g,h;y)&=\prod_{e\in I}\mathrm{e}(\widetilde{\alpha}_e(g,h;y)).
+    \label{cut:scalarcircle}
+\end{align}
+这些门在标签基中对角。它们用到的全部控制标签，包括 $I$ 两端所用的标签，都经过完整的平移。由 $\partial_2 b=(-(t_2-1)b,(t_1-1)b)$ 可知，两类正向边及其反向边都满足
+\begin{equation}
+    \delta\alpha_e=b_{s(e)}-b_{t(e)}.
+\end{equation}
+用 $U_A(g)$ 共轭对角系数相当于将 $y$ 换成 $g_A^{-1}y$。因此式 \eqref{cut:assoc} 的指数是沿 $I$ 对 $\alpha_e$ 的式 \eqref{cut:order} 求和。中间各项相消后得到分解
+\begin{align}
+    \Gamma_{\ell}(g,h,k;y)&=\mathrm{e}(\widetilde{b}_{\ell}(g,h,k;y)),
+    \nonumber\\
+    \Gamma_r(g,h,k;y)&=\mathrm{e}(-\widetilde{b}_r(g,h,k;y)).
+    \label{cut:scalargamma}
+\end{align}
+
+在内部顶点 $m$ 处，将式 \eqref{cut:scalarcircle} 中 $\Omega_I(k,j)$ 的乘积分为两段弧上的乘积 $\Omega_L\Omega_R$。在 $\Omega_L$ 上，$\Omega_I(g,h)U_A(gh)$ 与 $U_A(g)U_A(h)$ 的共轭作用严格一致。两者对标签作相同的置换，其余因子包括非分裂扩张中的宇称乘子，都与标签的对角算符对易。故按规定定义取两种共轭结果的商，便有 $\Delta_{\ell}=1$。在端点恒等式 \eqref{cmp:pentagon} 中，$\Omega_I$ 及其经盘作用共轭后的算符也都与对角因子对易。只有 $U_A(g)$ 对 $\Gamma_{\ell}(h,k,j)$ 的共轭使其输出自变量发生平移。因此在 $y=(ghkj)_A x$ 处，\cite[式~(57)]{CK} 的加法相位为
+\begin{align}
+    \nu_4(g,h,k,j)
+    &=
+    b_{\ell}(g,h,k;jx)-b_{\ell}(g,h,kj;x)
+    +b_{\ell}(g,hk,j;x)\nonumber\\
+    &\quad -b_{\ell}(gh,k,j;x)+b_{\ell}(h,k,j;x)\nonumber\\
+    &=(\delta b)_{\ell}(g,h,k,j;x)=\kappa(g,h,k,j).
+    \label{cut:nu}
+\end{align}
+这个 $\mathbb{T}$ 中的等式固定了起点处的符号。若改取终点，则符号反转。
+\end{proof}
+
+\begin{remark}
+即使尚未消去弱类，$\delta a=\partial_2 b+c$ 中的常数项 $c=(c_1,c_2)$ 也只在区间指数中多给出一个标量。向上走的边贡献 $c_1$，向右走的边贡献 $-c_2$，反向时符号相反。可将此和归入起点因子。由于 $\delta c=0$，它的上边界为零，式 \eqref{cut:nu} 不变。
+\end{remark}

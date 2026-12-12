@@ -1,0 +1,84 @@
+\section{相容平凡化与精确共轭电路}\label{end:section}
+
+\subsection{保留同一见证}
+
+\begin{lemma}[见证的搬运]\label{end:transport}
+加入宇称正确的周期现场表示、以固定的周期偶电路共轭，均可把 $\mathsf{Z}_{\mathrm{col}}$ 的见证搬运到新系统上。有界周期重分组后也可使用该见证。
+\end{lemma}
+
+\begin{proof}
+把新寄存器放在原来的有效格点上，将每个盘提升与这些格点上的现场乘积作张量积。若新块与切口相交，把寄存器放在该块的锚点，并将其直径计入边带。额外寄存器的宇称乘子恰好是 $P_D^{\omega}$ 的新因子。因此包括区间分解在内的全部边界算符只需张量恒等算符。
+
+对电路 $C$ 所作的共轭，将它截到完全位于有效格点上的门，在检验用的额外矩阵因子上作恒等作用，记所得电路为 $C_D$。它与整个有效宇称交换。把每个盘提升换为 $C_D^{-1}U_D(g)C_D$。由 $C$ 的光锥、盘传播和 $C^{-1}$ 的光锥可知，所需的体内作用不变，只须一致地加宽边带。新的乘法缺陷恰为 $C_D^{-1}\Omega_{g,h}C_D$。用 $C_D$ 共轭原代表的每个门。同层门的共轭像相互交换，故给扩大后的支撑着色，即有乘积连同相位完全相同的边带电路。
+
+取 $C_D^{-1}Q_{g,h}C_D$，分别共轭原来的两个半区间因子。为与新边带电路直接截断的结果比较，先在共轭后的门中标出原切口所保留者。改用新切口，只会改变距两端有界距离内的门的取舍。逐个更换这些门，会在两者的商中引入经部分电路共轭的相应门，故只产生位于各自扩大端点邻域的偶算符。原端点调整也共轭为这些邻域内的齐次算符。这恰给出与新电路截断之间所允许的关系。由同样的逐门论证，两个半区间因子仍是电路。采用这两个具体因子时，式 \eqref{cmp:gamma}、\eqref{cmp:delta} 和 \eqref{cmp:pentagon} 逐项共轭。次数和四次相位不变，原三上链仍可用。重分组只使距离和维数发生有界变化。可始终沿用原坐标，按第 \ref{cmp:disk} 节的方法在有界边带内调整到整块。
+\end{proof}
+
+\subsection{独立的标量判据}
+
+\begin{theorem}[周期标量作用]\label{end:scalar}
+设 $A_n,R_n$ 满足定理 \ref{den:scalar} 前的假设，并且都是式 \eqref{set:input} 所述的周期电路族。必要时先在每个元胞加入一个玻色正则标签，再提取强类 $\sigma\in H^4(G,\mathbb{T})$。则
+\begin{equation}\label{end:scalarcriterion}
+   \mathsf{S}(A)\quad\Longleftrightarrow\quad
+   \sigma\in\operatorname{im}\bigl(T_{\omega}\colon H^2(G,\mathbb{Z}_2)
+      \longrightarrow H^4(G,\mathbb{T})\bigr).
+\end{equation}
+从右到左只用密度计算和显式 Majorana 电路。若 $\sigma=0$，定理 \ref{den:scalar} 的对角电路已经足够。
+\end{theorem}
+
+\begin{proof}
+若 $\mathsf{S}(A)$ 成立，添入玻色标签后仍成立。定理 \ref{nec:main} 给出见证。用引理 \ref{den:block} 消去弱类，在同一个大盘和长弧上应用引理 \ref{cut:scalar}。所得对角限制有偶结合子，标量类为 $\sigma$。见证的结合子也为偶，标量类为零。由定理 \ref{cmp:comparison} 得式 \eqref{end:scalarcriterion} 的必要性。实际上这段论证只用到标量作用满足 $\mathsf{Z}_{\mathrm{col}}$。
+
+反之，设 $\sigma=T_\omega[\chi]$。取定理 \ref{tex:realization} 的独立现场辅助作用与电路。用该电路共轭这一辅助作用。两个输入密度在标签集的乘积上相加。像中的元素均被二消去，故强类为
+$\sigma+T_\omega[\chi]=0$。定理 \ref{den:scalar} 在乘积上给出所需的对角共轭，并在一个块中吸收余下的特征标。构造起初加入的辅助作用是现场真表示。带补偿密度的算符由共轭电路中的门产生。这样就无须使用从一般作用到标量形式的化归。
+\end{proof}
+
+\subsection{合成一般构造}
+
+\begin{proof}[定理 \ref{set:main} 的证明]
+必要性已由定理 \ref{nec:main} 给出。现设有相容见证。其第一步允许使用定理 \ref{sew:reduction}。原见证并未换成正方形上的选择，我们只用其切口指标构造了一次周期基变换。由引理 \ref{end:transport}，所得平面作用在圆盘上仍有相容见证。
+
+对式 \eqref{sew:degrees} 的次数分布应用定理 \ref{den:class}，把一个周期元胞内的所有顶点次数相加。应用引理 \ref{den:block} 后，将这些顶点代数合并，并记式 \eqref{cut:paritylift} 的最后一个常值提升为 $\kappa_3$。受控余项本身具有固定的周期电路，只须从已经构造的周期作用中除去现场参考作用与标签移位。因此引理 \ref{cut:parity} 的假设成立。在同一个大盘和长弧上，比较该引理给出的限制与搬运后的见证。两者的完整指标均为一，且后者的端点结合子为偶。由式 \eqref{cmp:nthree} 和定理 \ref{cmp:comparison}，
+\begin{equation}\label{end:parity}
+     [\kappa_3]=[n_3]=0\qquad\text{于 }H^3(G,\mathbb{Z}_2).
+\end{equation}
+因左边的类由固定局域规则决定，比较只需一个盘和一条弧。
+
+由引理 \ref{den:parity} 选取 Majorana 偶对门的受控乘积 $C_2(x)$，其顶点次数 $z_v(x)$ 满足 $\delta z_v=\epsilon_v$。必要时加入新的分次正则因子。固定标签时，新余项
+\begin{equation*}
+     S_g^{2}(x)=C_2(gx)^{-1} S_g^{1}(x)\rho_g(C_2(x))
+\end{equation*}
+在相差相位的意义下仍是一组齐次顶点酉算符的乘积。事实上，每个对门乘积都只差一个符号便是单顶点 Majorana 算符的乘积，而参考共轭是现场的。顶点 $v$ 处的次数现为 $z_v(gx)+\epsilon_v(g;x)+z_v(x)=0$。依各局域矩阵上的作用选取偶实现算符 $V'_{g,v}$。如前，这一选择具有周期性，且只用有限个标签。全部重排符号均保留在余下相位中。
+
+在每个顶点的标签元组 $t$ 中指定一个正则标签，必要时扩大元组。若该标签的值为 $a$，令
+\begin{equation*}
+    F_v(t)=V'_{a,v}(a^{-1}t).
+\end{equation*}
+把精确群律 \eqref{sew:law} 限制到完整顶点代数，得 $V'_{g,v}(ht)\rho_g(V'_{h,v}(t))$ 与 $V'_{gh,v}(t)$ 只差标量。在 $a^{-1}t$ 处取 $h=a$，即得
+\begin{equation*}
+    F_v(gt)^{-1} V'_{g,v}(t)\rho_g(F_v(t))\in U(1)\,1 .
+\end{equation*}
+每个 $F_v$ 均为偶。它们的受控乘积 $C_3$ 消去全部非标量物理因子。到此并未假定累积标量存在局域的相位选取。
+
+余下的作用把玻色标签按 $x\mapsto gx$ 置换，在物理自由度上的作用等于现场参考表示乘以每个输入扇区上的相位。该作用及其参考表示在完整代数上都是固定周期电路，在新周期下的每个充分大环面上满足精确群律。定理 \ref{den:scalar} 因而提取出一个共同密度和每个体积上的一个特征标。由引理 \ref{end:transport}，这一作用也保留相容见证。定理 \ref{end:scalar} 的证明说明其强类属于 $\operatorname{im}T_\omega$，并将之抵消。这里不能直接推断典范标量类本身为零。
+
+为明确起见，每次新增寄存器后把此前的门张量恒等算符。令 $C_4$ 实现独立的 Majorana 电路，$C_5$ 为最后的对角基变换，无须执行的步骤取恒等。于是
+\begin{equation}\label{end:circuit}
+     W_L=(C_0 C_1 C_2 C_3 C_4 C_5)^\dagger
+\end{equation}
+适用于所有群元。全部辅助输入均由取平凡作用或正则作用的玻色寄存器与分次正则表示相乘而成。所有门均为偶。每次分块、着色周期与支撑大小都在改变最终元胞数之前固定。取所得物理周期的一个公倍数 $q'$。每个充分大的 $q'$ 的倍数都可用，故定理 \ref{den:scalar} 中相邻整数平方互素的论证可用于相应的元胞坐标。将所需各界一并放大，即得定义 \ref{set:stable} 的统一界。最终的特征标修正给出式 \eqref{set:target} 的酉算符等式。
+\end{proof}
+
+\subsection{可现场化作用上的非零标量类}\label{end:example}
+
+取 $G=\mathbb{Z}_2^2$，坐标特征标记为 $x,y$，并取 $G_f=\mathbb{Z}_4\times\mathbb{Z}_2$，$p=(2,0)$。用 $0,1$ 提升第一位的截面给出 $\omega=x\smile x$。令 $\chi=x\smile y$。定理 \ref{tex:realization} 算出的四上链为
+\begin{equation}\label{end:exampleclass}
+    \tfrac12\bigl(x\smile y\smile x\smile y+x\smile x\smile x\smile y\bigr).
+\end{equation}
+它在上同调中非零。无须查上同调表即可检验。取 $G$ 中的 $u=(1,0)$ 与 $v=(0,1)$。在平凡系数的整数条形复形中，$z=[u|u|u]+[u|0|u]$ 是循环，因为两项的边界分别为 $-[0|u]+[u|0]$ 及其相反数。将 $[a|b|c]$ 送到链
+\begin{equation*}
+    [a|b|c|v]-[a|b|v|c]+[a|v|b|c]-[v|a|b|c].
+\end{equation*}
+$z$ 的像是四维循环。取边界时，合并 $v$ 与相邻项的各项因交换性成对抵消，两端删去 $v$ 的两项也相消，余项是在 $z$ 的边界中插入 $v$ 所得。对式 \eqref{end:exampleclass} 只有 $[u|u|u|v]$ 有贡献，取值为 $1/2$。上边界在循环上则必取零。
+
+因此，定理 \ref{tex:realization} 中由现场表示显式共轭得到的作用有非零典范标量类，尽管撤销电路便能将它现场化。这解释了为什么第四层检验必须保留先前端点选择的自由度。该例与相容判据相符。

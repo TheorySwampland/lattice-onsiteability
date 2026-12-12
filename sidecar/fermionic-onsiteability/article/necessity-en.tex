@@ -1,0 +1,41 @@
+\section{Exact restrictions from a finite torus}\label{nec:section}
+
+The circuit in Definition~\ref{set:stable} can change completely with the volume. For a given disk the proof below chooses just one volume. It also shows exactly which auxiliary registers remain in the disk calculation.
+
+\begin{lemma}[Cancellation of interior registers]\label{nec:cancel}
+Let $H=H_R\widehat{\otimes}H_T$ be finite. Let $V$ on $H$ and $Z$ on $H_T$ be honest even representations of $G_f$ with the indicated full parities at $p$. Suppose their adjoint actions agree on the entire algebra of $H_T$. Then
+\begin{equation}\label{nec:divide}
+   Y(h)=Z(h)^{-1}V(h)
+\end{equation}
+is a genuine even representation on $H_R$, with $Y(p)=P_R$. Its action on the algebra of $H_R$ agrees with that of $V$.
+\end{lemma}
+
+\begin{proof}
+Each $Y(h)$ fixes the entire second algebra under conjugation. Since it is even, it belongs to the first algebra. For example, in a homogeneous expansion in the first factor the coefficients must graded-commute with every matrix unit of the second. The graded center of a full matrix algebra consists of scalars. Indeed an even central element is scalar, while an odd graded-central element would commute with the even parity operator and anticommute with it by oddness. In particular $Y(h)$ commutes with every $Z(k)$. Substitution into $V(h)V(k)=V(hk)$ gives the group law for $Y$. Evaluating at $p$ cancels $P_T$ exactly. The action on the first algebra follows from $V=ZY$ and the evenness of $Z$.
+\end{proof}
+
+\begin{theorem}[Necessity]\label{nec:main}
+If \eqref{set:target} holds, every sufficiently large disk has a uniformly local honest representation on its active algebra with the full disk parity at $p$, agreeing with the input on the deep interior. In particular $\mathsf{S}(U)$ implies $\mathsf{Z}_{\mathrm{col}}(\alpha)$.
+\end{theorem}
+
+\begin{proof}
+Use a common bound $r\geq 1$ as in Definition~\ref{set:stable}. Anchor each auxiliary space in its block. Increase $r$ once to include this placement. The dressed circuit $W_L^\dagger(\bigotimes_x u_x(h))W_L$ has propagation at most $d=2r^2+r$ in either direction. Fix the disk and take one multiple $L$ of $q'$ so large that its enlargement by $2d+4r$ lies in a fundamental box, and the input light cones on the disk agree with the plane for every $h$. The finite number of group elements makes this a single choice. The disk may be anywhere in the plane. We use the given torus witness in this volume for all of it.
+
+Keep exactly the blocks lying wholly in the disk. Their union $J$ contains all sites at distance greater than $r$ from its boundary on the inside of the disk. Truncate $W_L$ by retaining only gates supported on the enlarged sites of these blocks, and call the resulting circuit $W_J$. Then
+\begin{equation}\label{nec:dressed}
+     V(h)=W_J^\dagger\left(\prod_{x:\,x\text{ retained}}u_x(h)\right) W_J
+\end{equation}
+is a representation with the full enlarged parity of $J$ at $p$. Evenness of $W_J$ proves this parity equality. All gates in the light cone of an operator at distance more than $d+2r$ inside the disk survive the cutoff. This includes the middle layer since whole blocks are retained. Hence on the core algebra $V(h)$ acts exactly as the input tensored with its ancillary representation. The statement holds on the full algebra by generation from the individual sites.
+
+Let $T$ consist only of the ancillary spaces anchored in that core, and let $Z$ be their product action. On their whole algebra the original even physical input and the other ancillary actions have no effect, so Lemma~\ref{nec:cancel} applies. The remaining space $R$ consists of the physical sites in $J$ and the remaining ancillary spaces in its collar. The action of $Y$ and its inverse on active sites has the same propagation bound as that of $V$ and its inverse. In taking the support after cancellation one just intersects the former neighborhood with the remaining sites, by the matrix-unit expansion. Widths and dimensions have bounds independent of the disk.
+
+Set $U_D(g)=Y(s(g))$. Its defect is literally one by \eqref{nec:divide}, with the parity of $R$. Take empty circuits on the circle, interval and both halves, identity endpoint factors, and the zero additive three-cochain. This is a single compatible witness for all intervals of the disk. No compactness argument, bulk ancillary symmetry in the test, or hypothesis of nonzero initial fermion number is needed.
+\end{proof}
+
+\begin{lemma}[Recovery of a scalar lift]\label{nec:lift}
+If only the adjoint version of \eqref{set:target} has been proved on the full finite-volume algebra, with the same honest representations and correct parities, one target block suffices to recover \eqref{set:target}.
+\end{lemma}
+
+\begin{proof}
+The quotient of the two unitaries is a scalar $\chi_L(h)$ by the matrix center. Their group laws make it a character and their values at $p$ give $\chi_L(p)=1$. Multiplying one target representation by $\chi_L$ proves the claim. The argument neither constructs the conjugator nor promotes a projective target to a representation.
+\end{proof}

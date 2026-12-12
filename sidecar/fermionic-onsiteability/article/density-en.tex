@@ -1,0 +1,171 @@
+\section{Local densities and exact torus phases}\label{den:section}
+
+A phase on an entire configuration can have a primitive that depends on every site. The circuit problem requires a primitive built from translates of one finite window. We compute the obstruction in that smaller space, keeping track of the constant phase on each torus.
+
+\subsection{Spatial difference}
+
+Let $X$ be a nonempty finite free $G$-set. A bosonic regular register at each cell makes any finite label alphabet free by taking the diagonal action on its product with $G$. The uniform vector in the register is invariant. Fix an abelian group $B$ with trivial $G$-action. We use $B=\mathbb{Z}_{2}$ for parity and $B=\mathbb{T}=\mathbb{R}/\mathbb{Z}$ for phases. Put
+\begin{equation*}
+\mathcal{F}_{B}=\bigcup_{S\Subset\mathbb{Z}^{2}}\operatorname{Map}(X^{S},B),
+\qquad
+\mathcal{M}_{B}=\mathcal{F}_{B}/B.
+\end{equation*}
+The inclusions ignore the additional coordinates. Thus finite support refers to the sites read by a function. Write $t^{v}f(x)=f((x_{u+v})_{u})$, $t_{i}=t^{e_{i}}$ and $\nabla_{i}=t_{i}-1$. These translations commute with the right action $(f\cdot g)(x)=f(gx)$ on functions of the input labels. In particular $\delta f(g;x)=f(gx)-f(x)$ and $\delta a(g,h;x)=a(g;hx)+a(h;x)-a(gh;x)$.
+
+\begin{definition}\label{den:module}
+The spatial maps and the associated modules are
+\begin{align*}
+\partial_{1}(a_{1},a_{2})&=\nabla_{1}a_{1}+\nabla_{2}a_{2},
+&
+\partial_{2}b&=(-\nabla_{2}b,\nabla_{1}b),\\
+\mathcal{D}_{B}&=\partial_{1}(\mathcal{F}_{B}^{2}),
+&
+\mathcal{Q}_{B}&=\mathcal{F}_{B}/\mathcal{D}_{B}.
+\end{align*}
+For a configuration of period $n$ in both directions let $S_{n}f$ be the sum of $t^{v}f$ over the $n^{2}$ cells, evaluating on the periodic extension of the configuration.
+\end{definition}
+
+\begin{lemma}\label{den:spatial}
+If $S_{n}f$ is independent of the configuration for every sufficiently large $n$, then $f=c+\partial_{1}a$ for a unique constant $c\in B$ and some $a\in\mathcal{F}_{B}^{2}$. In particular $S_{n}f=0$ for all such $n$ if and only if $f\in\mathcal{D}_{B}$. There is a $G$-module isomorphism
+\begin{equation}\label{den:cycle}
+\mathcal{M}_{B}\oplus B^{2}\longrightarrow
+\ker(\partial_{1}\colon\mathcal{F}_{B}^{2}\to\mathcal{F}_{B}),
+\qquad (\bar{b},c)\longmapsto\partial_{2}b+c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose an anchor $o\in X$. For $f$ supported in $S$, write $x^{U}$ for the configuration agreeing with $x$ on $U$ and equal to $o$ elsewhere. Inclusion and exclusion give the unique expansion
+\begin{equation}\label{den:anchor}
+f=\sum_{T\subseteq S} f_{T},
+\qquad
+f_{T}(x)=\sum_{U\subseteq T}(-1)^{|T|-|U|}f(x^{U}).
+\end{equation}
+The term $f_{T}$ vanishes if any coordinate in $T$ equals $o$. Uniqueness follows by evaluating successively on $x^{U}$ in order of increasing $|U|$.
+
+Every nonempty finite $T$ has trivial translation stabilizer. For $n$ larger than four times the diameter of $S$ in the maximum norm, any coincidence of two translated nonempty supports modulo $n$ lifts to a translation in the plane. Indeed, align one pair of points and compare their displacements to all remaining points. These displacements are uniquely determined modulo $n$ within the diameter bound. In particular the projected supports still have trivial stabilizer. The coefficient of a fixed translated support in $S_{n}f$ is therefore the sum of all coefficients in its translation orbit, transported to that support. Configuration independence makes each nonempty coefficient zero. Then subtracting translates of each coefficient to move it to one representative expresses the orbit contribution as a finite sum of translation differences. Each difference telescopes along unit steps. This proves the assertion up to a constant. A divergence vanishes on a spatially uniform configuration, so the constant is unique. If $S_{n}f=0$, then $n^{2}c=0$ for all large $n$ and two consecutive squares are coprime. The converse follows by periodic telescoping.
+
+Modulo constants, the expansion decomposes $\mathcal{M}_{B}$ as a translation module into a direct sum of finitely supported arrays on $\mathbb{Z}^{2}$, one array per orbit, with entries in the group of anchored functions on its representative. On such arrays $\nabla_{1}$ is injective and its cokernel consists of finitely supported arrays on the second axis, by summing along the first axis. A row of sum zero has a finitely supported primitive by partial summation. On this cokernel $\nabla_{2}$ is injective. Thus $\nabla_{1}a_{1}+\nabla_{2}a_{2}=0$ implies $a_{2}=\nabla_{1}b$ and then $a_{1}=-\nabla_{2}b$ for a unique $b$ in the array module. Applying this to $\mathcal{M}_{B}$ and lifting back to $\mathcal{F}_{B}$ gives \eqref{den:cycle}. The anchor need not be $G$-invariant. The map in \eqref{den:cycle} itself commutes with $G$ and uses no anchor.
+\end{proof}
+
+\subsection{Weak and strong components}
+
+\begin{theorem}\label{den:class}
+For every $B$ as above there are isomorphisms
+\begin{align*}
+H^{1}(G,\mathcal{D}_{B})&\cong H^{2}(G,B)^{2}\oplus H^{3}(G,B),\\
+H^{1}(G,\mathcal{Q}_{B})&\cong H^{3}(G,B)^{2}\oplus H^{4}(G,B).
+\end{align*}
+The pair of classes is called weak and the last class strong. For the first line set $j=1$ and choose $a$ with $\epsilon=\partial_{1}a$ for $\epsilon\in Z^{1}(G,\mathcal{D}_{B})$. For the second set $j=2$, lift a cocycle in $\mathcal{Q}_{B}$ to $d\in C^{1}(G,\mathcal{F}_{B})$ and choose $a$ with $\delta d=\partial_{1}a$. In both cases $a\in C^{j}(G,\mathcal{F}_{B}^{2})$. The two components are $[c]$ and $[\kappa]$ in
+\begin{equation}\label{den:lift}
+\delta a=\partial_{2}b+c,
+\qquad
+\delta b=\kappa,
+\qquad
+c\in Z^{j+1}(G,B^{2}),\quad \kappa\in Z^{j+2}(G,B).
+\end{equation}
+Here $b\in C^{j+1}(G,\mathcal{F}_{B})$.
+\end{theorem}
+
+\begin{proof}
+First $H^{r}(G,\mathcal{F}_{B})=0$ for $r>0$. All values of any one cochain use a common finite nonempty window since $G$ is finite. On each orbit in this window's alphabet the action is free. Write a cochain as a function of the path vertices $y_{0}=x$, $y_{i}=g_{r+1-i}y_{i-1}$ for $1\leq i\leq r$. Every tuple in the orbit arises uniquely this way. The differential deletes one vertex at a time with alternating signs starting at $y_{0}$. Inserting a fixed orbit representative as the first vertex defines a contraction $H$ in positive degree, since all other deletions cancel in $\delta H+H\delta$. This also handles constant functions by choosing any nonempty window.
+
+Write $K=\ker\partial_{1}$. The short exact sequences
+\begin{align*}
+0&\longrightarrow K\longrightarrow\mathcal{F}_{B}^{2}
+  \xrightarrow{\partial_{1}}\mathcal{D}_{B}\longrightarrow0,\\
+0&\longrightarrow\mathcal{D}_{B}\longrightarrow\mathcal{F}_{B}
+  \longrightarrow\mathcal{Q}_{B}\longrightarrow0,\\
+0&\longrightarrow B\longrightarrow\mathcal{F}_{B}
+  \longrightarrow\mathcal{M}_{B}\longrightarrow0
+\end{align*}
+give, in positive degree, the connecting isomorphisms
+\begin{align*}
+H^{j}(G,\mathcal{D}_{B})
+&\cong H^{j+1}(G,K)
+ \cong H^{j+1}(G,B^{2})\oplus H^{j+2}(G,B),\\
+H^{1}(G,\mathcal{Q}_{B})&\cong H^{2}(G,\mathcal{D}_{B}),
+\end{align*}
+where the splitting uses \eqref{den:cycle}. In particular no vanishing of ordinary invariants is needed. At the cochain level $\partial_{1}\delta a=0$, so \eqref{den:cycle} gives the unique pair $(\bar{b},c)$ for $\delta a$. Both entries are cocycles. A lift $b$ of $\bar{b}$ has constant coboundary $\kappa$. These are exactly the connecting maps, which proves independence of all lifts. Conversely, given $c,\kappa$, solve $\delta b=\kappa$ in $\mathcal{F}_{B}$ and $\delta a=\partial_{2}b+c$ in $\mathcal{F}_{B}^{2}$. The latter right hand side is closed since $\partial_{2}\kappa=0$. Take $\epsilon=\partial_{1}a$ for $j=1$, or solve $\delta d=\partial_{1}a$ for $j=2$. Every solution here can be taken on a finite window by the contraction above.
+\end{proof}
+
+\begin{lemma}\label{den:block}
+A square blocking of side $N$ multiplies each weak class by $N$ and preserves the strong class. When $N$ is divisible by $|G|$ one can choose the blocked lifts with $\delta a=\partial_{2}b$ and $\delta b=\kappa$. If $[\kappa]=0$, there are finite-window solutions, in blocked coordinates,
+\begin{equation}\label{den:primitive}
+\epsilon=\delta z,\quad z=\partial_{1}\zeta
+\qquad\text{or}\qquad
+d=\delta f+\partial_{1}\zeta
+\end{equation}
+in the first or second case respectively.
+\end{lemma}
+
+\begin{proof}
+The blocked alphabet $X^{\{0,\ldots,N-1\}^{2}}$ is free and has the same local function module with translations $t_{i}^{N}$. Write $N_{i}=\sum_{k=0}^{N-1}t_{i}^{k}$. Summing the original density in each block gives the following maps on spatial degrees $0,1,2$, respectively,
+\begin{equation*}
+N_{1}N_{2},\qquad
+\operatorname{diag}(N_{2},N_{1}),\qquad
+1.
+\end{equation*}
+They commute with the spatial maps into the blocked complex by $t_{i}^{N}-1=N_{i}\nabla_{i}$, and with $\delta$. In \eqref{den:lift} this replaces $c$ by $Nc$ and retains $b$ and $\kappa$. Positive-degree cohomology of $G$ with constant coefficients is killed by $|G|$. Indeed, view a constant-coefficient cochain as a function on paths in $G$ invariant under simultaneous right translation. Summing the vertex insertions over all first vertices preserves this invariance and gives a homotopy for multiplication by $|G|$. Hence when $|G|\mid N$, in blocked coordinates $c=\delta w$ for a constant pair $w$. Subtract $w$ from $a$.
+
+If $\kappa=\delta v$ for a constant cochain $v$, replace $b$ by $b-v$. Now $\delta b=0$. Solve $\delta\lambda=b$ and then $\delta\zeta=a-\partial_{2}\lambda$ by the finite-window contraction. Applying $\partial_{1}$ gives the first formula in \eqref{den:primitive} for $j=1$. For $j=2$, $d-\partial_{1}\zeta$ is closed and the same contraction gives its primitive $f$.
+\end{proof}
+
+\subsection{Parity at individual vertices}
+
+\begin{lemma}\label{den:parity}
+Suppose a periodic cell contains finitely many vertices with degrees $\epsilon_{u}\in Z^{1}(G,\mathcal{F}_{\mathbb{Z}_{2}})$ and their total over every sufficiently large torus vanishes for every input. Then $\epsilon=\sum_{u}\epsilon_{u}$ belongs to $Z^{1}(G,\mathcal{D}_{\mathbb{Z}_{2}})$. Its strong class vanishes if and only if, after fixed periodic blocking, there is a finite-range edge field with local label dependence whose divergence $z_{u}$ satisfies $\delta z_{u}=\epsilon_{u}$ at every original vertex.
+\end{lemma}
+
+\begin{proof}
+The first assertion follows from Lemma~\ref{den:spatial}. For vanishing strong class, use Lemma~\ref{den:block} and now let $u$ range over all vertices in one enlarged cell. We have $\sum_{u}\epsilon_{u}=\delta z$ with $z=\partial_{1}\zeta$. Choose a root $u_{0}$ in the cell and solve $\delta y_{u}=\epsilon_{u}$ for $u\ne u_{0}$ by the contraction for $\mathcal{F}_{\mathbb{Z}_{2}}$. Put
+\begin{equation*}
+z_{u}=y_{u}\quad (u\ne u_{0}),
+\qquad
+z_{u_{0}}=z-\sum_{u\ne u_{0}}y_{u}.
+\end{equation*}
+Use $\zeta$ on edges joining neighboring roots. At cell $v$, put $t^{v}\zeta_{i}$ on the edge joining $v-e_{i}$ to $v$. In each cell join $u$ to the root with coefficient $y_{u}$. The incidence sum is $z_{u}$ at every vertex, including the root. Each added edge may be subdivided along a bounded path. Conversely, summing any such divergence over a cell cancels internal edges. Each remaining contribution is a difference of translates, so the aggregate is a coboundary in the blocked divergence module. Lemma~\ref{den:block} preserves its strong class.
+\end{proof}
+
+For an odd Majorana unitary $\gamma_{u}$ at each vertex, a coefficient $\eta_{uv}(x)$ on an edge is implemented by the controlled even gate $(\gamma_{u}\gamma_{v})^{\eta_{uv}(x)}$ with bosonic controls. At fixed labels the ordered product has vertex degrees $z_{u}$. Conjugating the action contributes $z_{u}(gx)+z_{u}(x)$ to each degree because the onsite reference preserves grading. The resulting degrees vanish. An order can be fixed by a periodic coloring of the enlarged gate supports, increasing the period by a fixed factor if necessary. Overlapping bilinears can produce signs. The degree calculation leaves these phases in the transformed action.
+
+\subsection{Recovery of the scalar action}
+
+Let $R_{n}$ be an honest even onsite action of $G_{f}$ with $R_{n}(p)=P_{n}$. Suppose the graded space of each cell is a direct sum of nonzero graded sectors indexed by $X$, and $R_{n}(h)$ takes the sector of the input configuration $x$ to that of $gx$ for $g=\bar{h}$. This allows a bosonic control register with arbitrary physical multiplicities. Let $A_{n}$ be another honest action with the same parity, such that $D_{n}(h)=R_{n}(h)^{\dagger}A_{n}(h)$ is scalar on each configuration sector. Assume conjugation by $D_{n}(h)$ has a fixed translation-periodic finite-range rule on the full algebra, with the period absorbed in the cell. All sufficiently large integer side lengths $n$ in these cells are used.
+
+\begin{theorem}\label{den:scalar}
+A single density $d\in C^{1}(G,\mathcal{F}_{\mathbb{T}})$ with $[d]\in Z^{1}(G,\mathcal{Q}_{\mathbb{T}})$ and characters $\chi_{n}$ of $G$ can be chosen so that every vector $\psi_{x}$ in sector $x$ satisfies
+\begin{equation}\label{den:exact}
+A_{n}(h)\psi_{x}
+=\chi_{n}(g)\exp\!\bigl(2\pi i\, S_{n}d(g;x)\bigr) R_{n}(h)\psi_{x}.
+\end{equation}
+The class of $[d]$ in $H^{1}$ is independent of the extraction. If its strong component vanishes, a periodic even diagonal circuit of uniformly bounded depth and range gives exact onsiteability after fixed blocking.
+\end{theorem}
+
+\begin{proof}
+The common parity gives $D_{n}(hp)=D_{n}(h)$. Write its phase on input $x$ additively as $\Phi_{n}(g;x)\in\mathbb{T}$. Applying first $h'$ with $g'=\overline{h'}$ and then $h$ in the two honest representations gives $\delta\Phi_{n}=0$. In particular the factor $p^{\omega(g,g')}$ from multiplying section lifts cancels. No logarithm in $\mathbb{R}$ is chosen.
+
+Apply \eqref{den:anchor} on the torus to $\Phi_{n}(g)$, with constant term $c_{n}(g)$. Changing a single coordinate measures a phase difference determined by a fixed neighborhood. Indeed, for a homogeneous one-cell matrix unit $E$ between the two sectors, $E^{\dagger}D_{n}ED_{n}^{\dagger}$ is the initial projection times the exponential of that difference. This uses the full graded algebra if $E$ is odd. Thus a mixed difference involving sites farther apart than the range vanishes. Every nonzero nonconstant coefficient has bounded diameter. Its value is determined by the same local rule on every sufficiently large torus, by taking the remaining differences with the other labels anchored. Such a support lifts to a bounded plane window by fixing one of its sites. By the translation argument in Lemma~\ref{den:spatial}, one representative of each of the finitely many support orbits gives a single density $d^{0}$ with
+\begin{equation}\label{den:extract}
+\Phi_{n}=c_{n}+S_{n}d^{0}.
+\end{equation}
+This extraction of the nonconstant part uses only the local conjugation rule and applies separately to each diagonal unitary.
+
+The cocycle equation implies that $S_{n}\delta d^{0}$ is configuration independent. By Lemma~\ref{den:spatial} there is a unique constant cochain $k$ with
+\begin{equation*}
+\delta[d^{0}]=k\quad\text{in }\mathcal{Q}_{\mathbb{T}},
+\qquad \delta c_{n}+n^{2}k=0 .
+\end{equation*}
+Constants inject into the quotient, so $\delta k=0$. Choose large consecutive $m,m+1$ and integers $u,v$ with $um^{2}+v(m+1)^{2}=1$. Then $\ell=-uc_{m}-vc_{m+1}$ satisfies $\delta\ell=k$. Set
+\begin{equation*}
+d=d^{0}-\ell,\qquad
+\chi_{n}=\exp\!\bigl(2\pi i(c_{n}+n^{2}\ell)\bigr).
+\end{equation*}
+This proves \eqref{den:exact} and the character law. Two such densities differ modulo divergences by a constant crossed cocycle, again by Lemma~\ref{den:spatial}. It is a coboundary in $\mathcal{F}_{\mathbb{T}}$ by the free-orbit contraction. This proves independence. Pullback to a larger free alphabet commutes with \eqref{den:lift} and fixes constants. In particular strong classes add under products on independent registers.
+
+When the strong class vanishes, block by $N$ as in Lemma~\ref{den:block}. Write $n=Nm$ and use $S_{m}$ in the blocked coordinates. The blocked density is $\delta f+\partial_{1}\zeta$, hence its torus sum is exactly $\delta S_{m}f$. The circuit $C_{n}$ acting on sector $x$ by $\exp(2\pi i S_{m}f(x))$ is a product of translated finite-window even gates. A bounded coloring schedules the gates. The phase contributed by $C_{n}^{\dagger}A_{n}(h)C_{n}$ relative to $A_{n}(h)$ is $S_{m}f(x)-S_{m}f(gx)$ in additive notation. Consequently
+\begin{equation*}
+C_{n}^{\dagger}A_{n}(h)C_{n}=\chi_{n}(\bar{h})R_{n}(h).
+\end{equation*}
+Multiply one target site's representation by the inflated character $\chi_{n}$. This preserves its group law and its value at $p$ and gives literal equality on every compatible torus.
+\end{proof}

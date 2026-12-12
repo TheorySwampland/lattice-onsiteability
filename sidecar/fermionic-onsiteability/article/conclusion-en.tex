@@ -1,0 +1,84 @@
+\section{Compatible trivialization and the exact conjugator}\label{end:section}
+
+\subsection{Keeping the same witness}
+
+\begin{lemma}[Transport]\label{end:transport}
+A witness to $\mathsf{Z}_{\mathrm{col}}$ can be carried through the addition of periodic onsite representations with correct parity and through conjugation by a fixed periodic even circuit. It can also be read after bounded periodic regrouping.
+\end{lemma}
+
+\begin{proof}
+Put the new registers on the old active sites and tensor each disk lift with their onsite product there. If a new block meets the cut, place its registers at its anchor and allow its diameter in the collar. The parity multiplier on the extra registers is exactly the new factor of $P_D^{\omega}$. Thus all boundary operators, including their interval factorizations, tensor with identities.
+
+For conjugation by $C$ truncate it to gates lying wholly on the active sites, acting identically on the test pads. Call the result $C_D$. It commutes with the entire active parity. Replace every disk lift by $C_D^{-1}U_D(g)C_D$. The agreement with the desired bulk action follows from the light cone of $C$, the disk propagation and that of $C^{-1}$. A uniformly enlarged collar suffices. The new multiplication defect is exactly $C_D^{-1}\Omega_{g,h}C_D$. Conjugate every gate in the old representative by $C_D$. The conjugates in a layer commute, so after coloring their enlarged supports we have a collar circuit with the same product, including the phase.
+
+Use $C_D^{-1}Q_{g,h}C_D$ and conjugate the two old halves separately. To compare with the literal cut of the new collar circuit, first mark the conjugated gates retained by the old cut. Only gates within a bounded distance of the ends change their retention when the new cut is used. Replacing them one at a time multiplies the quotient by such gates conjugated by circuit prefixes, hence by even operators in the respective enlarged caps. The old endpoint adjustments also conjugate to homogeneous operators in these caps. This gives exactly the allowed relation to the new circuit cut. Both halves are circuits by the same gatewise argument. With these particular halves, \eqref{cmp:gamma}, \eqref{cmp:delta} and \eqref{cmp:pentagon} conjugate term by term. Degrees and the four-phase are unchanged, and the old three-cochain works. Regrouping only changes the distances and dimensions by bounded amounts. One can use the old coordinates throughout and allow whole blocks at the cost of a bounded collar change as in Section~\ref{cmp:disk}.
+\end{proof}
+
+\subsection{An independent scalar criterion}
+
+\begin{theorem}[Periodic scalar actions]\label{end:scalar}
+Suppose $A_n,R_n$ satisfy the hypotheses preceding Theorem~\ref{den:scalar} and are periodic circuit families as in \eqref{set:input}. If needed, adjoin one bosonic regular label per cell before extracting the strong class $\sigma\in H^4(G,\mathbb{T})$. Then
+\begin{equation}\label{end:scalarcriterion}
+   \mathsf{S}(A)\quad\Longleftrightarrow\quad
+   \sigma\in\operatorname{im}\bigl(T_{\omega}\colon H^2(G,\mathbb{Z}_2)
+      \longrightarrow H^4(G,\mathbb{T})\bigr).
+\end{equation}
+The implication from right to left uses only the density calculation and the explicit Majorana circuit. For $\sigma=0$ the diagonal circuit of Theorem~\ref{den:scalar} suffices.
+\end{theorem}
+
+\begin{proof}
+If $\mathsf{S}(A)$ holds, it still holds with the extra bosonic labels. Theorem~\ref{nec:main} gives a witness. By Lemma~\ref{den:block} remove weak classes and use Lemma~\ref{cut:scalar} on a common large disk and arc. Its diagonal restriction has even associators and scalar class $\sigma$. The witness has even associators and class zero. Theorem~\ref{cmp:comparison} gives \eqref{end:scalarcriterion} in the necessary direction. In fact this argument uses only $\mathsf{Z}_{\mathrm{col}}$ for the scalar action.
+
+Conversely let $\sigma=T_\omega[\chi]$. Take the independent onsite ancillary action and circuit of Theorem~\ref{tex:realization}. Conjugate that action by its circuit. The two input densities on the product of the label sets add. Their strong class is
+$\sigma+T_\omega[\chi]=0$ since the image is killed by two. Theorem~\ref{den:scalar} produces the desired diagonal conjugation on the product and absorbs the remaining character at one block. The auxiliary action supplied at the start of this construction was the honest onsite one. The operator with the compensating density was produced by a gate in the conjugation. This proves the claim without using any general reduction to scalar form.
+\end{proof}
+
+\subsection{Completion of the general construction}
+
+\begin{proof}[Proof of Theorem~\ref{set:main}]
+Theorem~\ref{nec:main} proves necessity. Suppose now that a compatible witness is given. The first step of that witness permits Theorem~\ref{sew:reduction}. The original witness has not been replaced by a choice on a square. We only used its cut index to construct a periodic change of basis. By Lemma~\ref{end:transport} the resulting action on the plane still has a compatible witness on round disks.
+
+Apply Theorem~\ref{den:class} to the degree pattern \eqref{sew:degrees}, summing all vertex degrees in one period cell. After Lemma~\ref{den:block}, group those vertex algebras together, and let $\kappa_3$ be the constant last lift in \eqref{cut:paritylift}. The controlled residue itself has a fixed periodic circuit: strip the onsite reference and label shift from the already constructed periodic action. The hypotheses of Lemma~\ref{cut:parity} therefore hold. On a common large disk and long arc, compare its restriction with the transported witness. Both have full index one and the latter has even endpoint associators. By \eqref{cmp:nthree} and Theorem~\ref{cmp:comparison},
+\begin{equation}\label{end:parity}
+     [\kappa_3]=[n_3]=0\qquad\text{in }H^3(G,\mathbb{Z}_2).
+\end{equation}
+This comparison requires only one arc and disk since the left class is determined by a fixed local rule.
+
+By Lemma~\ref{den:parity} choose the controlled product $C_2(x)$ of even Majorana pairs whose vertex degrees are $z_v(x)$ with $\delta z_v=\epsilon_v$. Use fresh graded regular factors where needed. At fixed labels the new residue
+\begin{equation*}
+     S_g^{2}(x)=C_2(gx)^{-1} S_g^{1}(x)\rho_g(C_2(x))
+\end{equation*}
+is again a product of homogeneous vertex unitaries up to phase. Indeed each pair product is, up to sign, a product of single-vertex Majoranas. The reference conjugation is onsite. The degree at $v$ is now $z_v(gx)+\epsilon_v(g;x)+z_v(x)=0$. Choose even implementers $V'_{g,v}$ from their local matrix actions. This choice is periodic and uses finite label tuples, as before. All reordering signs are retained in the residual phase.
+
+For every vertex include a distinguished regular label in its tuple $t$, enlarging the tuple if necessary. If this label equals $a$, set
+\begin{equation*}
+    F_v(t)=V'_{a,v}(a^{-1}t).
+\end{equation*}
+The exact law \eqref{sew:law}, restricted to the full vertex algebra, says that $V'_{g,v}(ht)\rho_g(V'_{h,v}(t))$ and $V'_{gh,v}(t)$ differ by a scalar. Use $h=a$ at $a^{-1}t$ to obtain
+\begin{equation*}
+    F_v(gt)^{-1} V'_{g,v}(t)\rho_g(F_v(t))\in U(1)\,1 .
+\end{equation*}
+Every $F_v$ is even. Their controlled product $C_3$ removes all nonscalar physical factors. No assertion about a local choice of the accumulated scalar has been used.
+
+We are left with an action permuting the bosonic labels as $x\mapsto gx$, acting on the physical degrees of freedom by the onsite reference times a phase on each input sector. Both this action and its reference are fixed periodic circuits on the full algebra. They satisfy the exact group law on every sufficiently large torus of the enlarged period. Theorem~\ref{den:scalar} thus extracts one density and a character for each volume. By Lemma~\ref{end:transport} this action also retains a compatible witness. The proof of Theorem~\ref{end:scalar} places its strong class in $\operatorname{im}T_\omega$ and cancels it. It would be incorrect to infer that the canonical scalar class itself vanishes.
+
+For clarity, extend each earlier gate by the identity on later registers. Let $C_4$ implement the independent Majorana circuit and $C_5$ the final diagonal change of basis, using identities for unnecessary steps. Then
+\begin{equation}\label{end:circuit}
+     W_L=(C_0 C_1 C_2 C_3 C_4 C_5)^\dagger
+\end{equation}
+works for every group element. All ancillary inputs are products of bosonic registers with trivial or regular action and graded regular representations. The gates are even. Each blocking, coloring period and support size was fixed before varying the final number of cells. Take a common multiple $q'$ of the resulting physical periods. Every sufficiently large multiple of $q'$ is available, so the consecutive-square argument in Theorem~\ref{den:scalar} applies in the relevant cell coordinates. A single enlarged bound controls all resources in Definition~\ref{set:stable}. The character correction there gives \eqref{set:target} as a unitary equality.
+\end{proof}
+
+\subsection{A nonzero scalar class on an onsiteable action}\label{end:example}
+
+Consider $G=\mathbb{Z}_2^2$ with coordinate characters $x,y$, and take $G_f=\mathbb{Z}_4\times\mathbb{Z}_2$ with $p=(2,0)$. The section lifting the first bit to $0,1$ gives $\omega=x\smile x$. Put $\chi=x\smile y$. The four-cochain computed in Theorem~\ref{tex:realization} is
+\begin{equation}\label{end:exampleclass}
+    \tfrac12\bigl(x\smile y\smile x\smile y+x\smile x\smile x\smile y\bigr).
+\end{equation}
+It is nonzero in cohomology. To check this without a cohomology table let $u=(1,0)$ and $v=(0,1)$ in $G$. In the integral bar complex with trivial coefficients, $z=[u|u|u]+[u|0|u]$ is a cycle. Indeed the two boundaries are $-[0|u]+[u|0]$ and its negative. Send $[a|b|c]$ to the chain
+\begin{equation*}
+    [a|b|c|v]-[a|b|v|c]+[a|v|b|c]-[v|a|b|c].
+\end{equation*}
+The image of $z$ is a four-cycle. In its boundary, terms merging $v$ with a neighbor cancel in pairs by commutativity, the two outer removals of $v$ cancel, and the remaining terms insert $v$ in the boundary of $z$. Only $[u|u|u|v]$ contributes to \eqref{end:exampleclass}, with value $1/2$. A coboundary would evaluate to zero.
+
+Thus the explicitly conjugated onsite representation of Theorem~\ref{tex:realization} has nonzero canonical scalar class, even though undoing the circuit makes it onsite. This is why the fourth test must retain the freedom of the earlier endpoint choice. The example does not contradict the compatible criterion.

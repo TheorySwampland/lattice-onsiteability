@@ -1,0 +1,146 @@
+\section{A Majorana circuit for the scalar shift}
+\label{tex:texture}
+
+Two signs enter the scalar shift. One comes from interchanging Majorana pairs that share a triangle. The other comes from the action of a section lift on a single Majorana. An explicit choice of gate phases makes both signs local functions of the input labels.
+
+\subsection{The order of the pair gates}
+
+Split each square of a periodic square lattice along its southwest to northeast diagonal. In both triangles label the southwest corner $0$ and the northeast corner $2$. The remaining corner $1$ is southeast in a triangle of type $+$ and northwest in one of type $-$. The orders on shared edges agree. Write $\mathrm{d}$ for the spatial coboundary over $\mathbb{Z}_{2}$, so that
+\begin{equation*}
+    (\mathrm{d}t)_{ij}=t_i+t_j,
+    \qquad
+    (\mathrm{d}u)_{\sigma}=u_{01}+u_{12}+u_{02}.
+\end{equation*}
+Edge subscripts inside a triangle refer to its local numbering.
+
+Place a Majorana $\gamma_{\sigma}$ on each triangle. Every edge $e$ separates a pair $\sigma_{+}(e),\sigma_{-}(e)$ of opposite types. Set
+\begin{equation*}
+    E_e=\mathrm{i}\gamma_{\sigma_{+}(e)}\gamma_{\sigma_{-}(e)}.
+\end{equation*}
+Write $\mathcal{T}_{+}$ for the triangles of type $+$ and $H,V,D$ for the horizontal, vertical and diagonal edges. For an edge field $u$ define the ordered product
+\begin{equation}
+    \mathcal{C}(u)=
+    (-1)^{\sum_{\sigma\in\mathcal{T}_{+}}u_{01}u_{12}}
+    \left(\prod_{e\in H}E_e^{u_e}\right)
+    \left(\prod_{e\in V}E_e^{u_e}\right)
+    \left(\prod_{e\in D}E_e^{u_e}\right).
+    \label{tex:pair-order}
+\end{equation}
+Within each parenthesis the pairs have disjoint Majorana supports. The prefactor is a product of signs, one per square, each of which can be included in the controlled gate on its diagonal.
+
+\begin{lemma}
+\label{tex:pair-law}
+On every sufficiently large square torus the product law is
+\begin{align*}
+    \mathcal{C}(u)\mathcal{C}(v)&=(-1)^{B(u,v)}\mathcal{C}(u+v),\\
+    B(u,v)&=\sum_{\sigma}\bigl(u_{01}v_{12}+u_{02}(\mathrm{d}v)_{\sigma}\bigr).
+\end{align*}
+For any vertex field $t$ one has
+\begin{equation}
+    \mathcal{C}(\mathrm{d}t)=1,
+    \qquad
+    \mathcal{C}(u+\mathrm{d}t)
+    =(-1)^{\sum_{\sigma}(\mathrm{d}u)_{\sigma}t_2}\mathcal{C}(u).
+    \label{tex:gradient}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each $E_e$ squares to $1$. Two distinct pairs anticommute exactly when they share a triangle. To group the factors of the two products by edge type, the horizontal factors of $v$ cross the vertical and diagonal factors of $u$, and the vertical factors of $v$ cross the diagonal factors of $u$. Thus each triangle contributes
+\begin{equation*}
+    u_Vv_H+u_D(v_H+v_V),
+\end{equation*}
+where the subscripts select its three edges. On a triangle of type $+$ the prefactor in \eqref{tex:pair-order} adds $u_{01}v_{12}+u_{12}v_{01}$. The first term $u_Vv_H$ thereby becomes $u_{01}v_{12}$ on both types. Adding $u_{02}v_{02}$ on every triangle leaves the total unchanged since each diagonal occurs twice. This gives $B$.
+
+For $v=\mathrm{d}t$ the second term of $B$ vanishes, and
+\begin{equation*}
+    B(u,\mathrm{d}t)=\sum_{\sigma}u_{01}(t_1+t_2)
+    =\sum_{\sigma}(\mathrm{d}u)_{\sigma}t_2.
+\end{equation*}
+The difference is the sum of $u_{ij}t_j$ over the three ordered edges of every triangle, counting each edge twice.
+
+The exponent of $\gamma_{\sigma}$ modulo two in $\mathcal{C}(u)$ is $(\mathrm{d}u)_{\sigma}$. Hence $\mathcal{C}(\mathrm{d}t)$ is scalar. Since $B(\mathrm{d}t,\mathrm{d}t')=0$, this scalar is a character of the additive group of vertex fields. Its value on a single vertex indicator is a sign independent of the vertex by translation symmetry. The sign is also independent of the torus size since the product for that indicator involves only the star of the vertex, with the same ordered Clifford generators on every sufficiently large torus. On a torus of odd side length the product over all vertex indicators equals $\mathcal{C}(\mathrm{d}1)=1$ and contains an odd number of these signs. The sign is therefore $+1$ on all sizes. The product law now gives \eqref{tex:gradient}.
+\end{proof}
+
+\subsection{The phase on the input labels}
+
+\begin{theorem}
+\label{tex:realization}
+For every $\chi\in Z^{2}(G,\mathbb{Z}_{2})$ one can choose an allowed onsite ancillary representation $R$ and an even periodic finite-depth circuit $C$ such that $C^{\dagger}R(a)C$ differs from $R(a)$ only by a phase on the bosonic input labels for every $a\in G_f$. This phase factors through $g=\bar{a}$, has a finite-range density, and has strong class
+\begin{equation*}
+    T_{\omega}[\chi]
+    =\left[\tfrac{1}{2}\bigl(\chi\smile\chi+\omega\smile\chi\bigr)\right]
+    \in H^{4}(G,\mathbb{T}).
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Use an ordinary regular $G$ register with label $b_i$ at each vertex and a graded regular $G_f$ register at each triangle. In the latter use the basis
+\begin{equation*}
+    \lvert c,\varepsilon\rangle
+    =\frac{\lvert s(c)\rangle+(-1)^{\varepsilon}\lvert p s(c)\rangle}{\sqrt{2}},
+    \qquad c\in G,\quad \varepsilon\in\mathbb{Z}_{2}.
+\end{equation*}
+The local parity is the action of $p$ with eigenvalue $(-1)^{\varepsilon}$, and
+\begin{equation*}
+    R_{\sigma}(s(g))\lvert c,\varepsilon\rangle
+    =(-1)^{\varepsilon\omega(g,c)}\lvert gc,\varepsilon\rangle.
+\end{equation*}
+Both kinds of registers have an even invariant uniform vector, using the $\varepsilon=0$ sector on each triangle. Let $R$ be the product action. The local odd flip of $\varepsilon$ is $\gamma_{\sigma}$ in the graded tensor product. Write $x=(\boldsymbol{b},\boldsymbol{c})$ for the bosonic labels and $\Pi_x$ for their joint projector. In particular the labels $c_{\sigma}$ are independent of the vertex labels.
+
+Set
+\begin{align*}
+    \zeta_{ij}(\boldsymbol{b})&=\chi(b_i,b_i^{-1}b_j),
+    & t_g(b)&=\chi(g,b),\\
+    z_{\sigma}(\boldsymbol{b})&=\chi(b_0^{-1}b_1,b_1^{-1}b_2),
+    & \eta_g(c)&=\omega(g,c).
+\end{align*}
+The cocycle identity for $\chi$ on $(b_0,b_0^{-1}b_1,b_1^{-1}b_2)$ and on $(g,b_i,b_i^{-1}b_j)$ gives the first two identities below. The third follows from the left invariance of the label differences.
+\begin{equation*}
+    \mathrm{d}\zeta=z,
+    \qquad
+    \zeta(g\boldsymbol{b})=\zeta(\boldsymbol{b})+\mathrm{d}t_g(\boldsymbol{b}),
+    \qquad
+    z(g\boldsymbol{b})=z(\boldsymbol{b}).
+\end{equation*}
+Here $t_g(\boldsymbol{b})$ is the vertex field with value $t_g(b_i)$ at $i$. Take
+\begin{equation*}
+    C=\sum_x\mathcal{C}(\zeta(\boldsymbol{b}))\Pi_x.
+\end{equation*}
+Equation \eqref{tex:pair-order} implements this unitary by even pair gates with local controls. Within each edge type the controlled gates commute, so a fixed periodic coloring separates overlapping controls without changing the product. The odd torus used to evaluate the local sign in Lemma~\ref{tex:pair-law} is independent of this scheduling period.
+
+On the input sector $\Pi_x$, moving $R(s(g))$ past a Majorana on $\sigma$ contributes $(-1)^{\eta_g(c_{\sigma})}$. Each Majorana occurs with multiplicity $z_{\sigma}$ modulo two. The remaining product of pair circuits is $\mathcal{C}(\zeta(g\boldsymbol{b}))^{\dagger}\mathcal{C}(\zeta(\boldsymbol{b}))$, whose sign is given by \eqref{tex:gradient}. As $C$ commutes with total parity, for either lift $a$ of $g$ one obtains the exact equality
+\begin{align}
+    C^{\dagger}R(a)C\Pi_x
+    &=\exp\left(2\pi\mathrm{i}\sum_Q f_Q(g;x)\right)R(a)\Pi_x,
+    \notag\\
+    f_Q(g;x)&=\tfrac{1}{2}\sum_{\sigma\subset Q}z_{\sigma}
+    \bigl(t_g(b_2)+\eta_g(c_{\sigma})\bigr).
+    \label{tex:phase}
+\end{align}
+Here $Q$ runs over squares and multiplication by $\tfrac{1}{2}$ denotes the embedding $\mathbb{Z}_{2}\hookrightarrow\mathbb{T}$. The independent labels $c_{\sigma}$ retain the section sign for a nonsplit extension. The phase is independent of all fermion occupations.
+
+To compute its strong class, put $\lambda=\chi+\omega$. The input convention gives $(\delta t)(g,h;b)=\chi(g,h)$ and $(\delta\eta)(g,h;c)=\omega(g,h)$. Hence
+\begin{align*}
+    (\delta f_Q)(g,h;x)
+    &=\tfrac{1}{2}\lambda(g,h)\sum_{\sigma\subset Q}z_{\sigma}
+    =\sum_{ij\subset\partial Q} A_{ij}(g,h;x),\\
+    A_{ij}(g,h;x)&=\tfrac{1}{2}\lambda(g,h)\zeta_{ij}.
+\end{align*}
+The internal diagonal cancels. All terms have order dividing two, so the displayed boundary sum also equals the oriented sum. Define the corner cochain
+\begin{equation*}
+    F_i(g,h,k;x)=\tfrac{1}{2}\lambda(g,h)t_k(b_i).
+\end{equation*}
+Using $\delta\lambda=0$ in the two successive coboundaries gives
+\begin{align*}
+    (\delta A_{ij})(g,h,k;x)
+    &=\tfrac{1}{2}\lambda(g,h)
+    \bigl(\zeta_{ij}(k\boldsymbol{b})+\zeta_{ij}(\boldsymbol{b})\bigr)\\
+    &=F_j(g,h,k;x)-F_i(g,h,k;x),\\
+    (\delta F_i)(g,h,k,l;x)
+    &=\tfrac{1}{2}\lambda(g,h)
+    \bigl(t_k(lb_i)+t_{kl}(b_i)+t_l(b_i)\bigr)\\
+    &=\tfrac{1}{2}\lambda(g,h)\chi(k,l).
+\end{align*}
+To identify the spatial maps in \eqref{den:lift}, let $v$ be the southwest vertex of $Q$ and take the ordered pair of edge coefficients $(A_{v,v+e_2},A_{v,v+e_1})$. Its divergence is $\delta f_Q$ and its group coboundary is $\partial_{2}F_v$, since $-F_v=F_v$. Thus the weak terms vanish and the constant $\delta F_v$ represents $T_{\omega}[\chi]$.
+\end{proof}

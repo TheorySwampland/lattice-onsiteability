@@ -1,0 +1,223 @@
+\section{限制数据的比较}\label{cmp:section}
+
+端点结合子已经取为偶算符之后，限制数据仍有选择余地。保留区间两端的算符直到最后一步，便能看出这种自由度的来源。只改动一端时，另一端的标量保持不变。若一次偶变换在两端各有一个奇因子，就无法将它拆成两次单端的偶变换。这一区别决定了四阶上同调类的变化。
+
+\subsection{盘的宇称}\label{cmp:disk}
+
+在同一个充分大的盘和同一条定向区间 $I=[a,b]$ 上比较两套数据。区间及其补弧的长度均远大于下文用到的传播界。记 $s(g)$ 的盘限制为 $U_{g}$，记 $[V]X=VXV^{-1}$，$A_{g}=[U_{g}]$。盘上有乘法关系
+\begin{equation}\label{cmp:disklaw}
+    U_{g}U_{h}=\Omega_{g,h}P^{\omega(g,h)}U_{gh}.
+\end{equation}
+这里 $P$ 给出计算所用的整个盘代数的分次，边带上的因子也包括在内。按文献~\cite[第~5~节]{CK} 在盘内截断的约定，盘算符以及区间分解中的偶门都支撑在这个代数内，因而都与 $P$ 对易。若只取盘的一部分的宇称，跨过这部分边界的偶门未必与它对易。
+
+两个盘内截断的位置可以相差有界距离。取一个共同的较大盘，并补齐两侧的局域矩阵因子。若因子 $H$ 只在一侧出现，就另配一个以 $L_{p}$ 为分次的 $K=\mathbb{C}[G_{f}]$。已用 $H$ 的一侧将原限制与 $K$ 上的正则作用作张量积。另一侧在 $H\widehat{\otimes}K$ 上赋予现场真表示。这个空间的两个宇称扇区维数均为 $(\dim H)|G|$，故可取 $\dim H$ 份分次正则表示的直和。此法既适用于新增边带中的物理因子，也适用于辅助因子。每侧新增的现场作用在截面乘法中恰好给出自身的宇称，原有的 $\Omega$、区间电路和后续端点表达式只需张量上恒等算符。两侧的差异仍限于有界宽度的边带。若保持 $U_{g}$ 不动而只将 $P$ 换成 $P P_{\mathrm{strip}}$，就会在缺陷中多出 $P_{\mathrm{strip}}^{\omega(g,h)}$。
+
+对式~\eqref{cmp:disklaw} 用结合律得到
+\begin{equation}\label{cmp:boundary}
+    \Omega_{g,h}\Omega_{gh,k}=A_{g}(\Omega_{h,k})\Omega_{g,hk}.
+\end{equation}
+其中两侧的宇称幂由 $\delta\omega=0$ 相消。对盘内任一齐次算符 $X$ 有
+\begin{equation}\label{cmp:odd}
+    A_{g}A_{h}(X)=(-1)^{\omega(g,h)|X|}[\Omega_{g,h}]A_{gh}(X).
+\end{equation}
+即使构造中所有的门都是偶门，式中的符号仍会起作用。
+
+\subsection{两端的算符恒等式}\label{cmp:ends}
+
+设各 $\Omega_{g,h}$ 的完整指标均为一。取偶区间电路 $Q_{g,h}=\Omega_{I}(g,h)$，令
+\begin{equation}\label{cmp:gamma}
+    \Gamma_{g,h,k}=Q_{g,h}Q_{gh,k}
+    \bigl(A_{g}(Q_{h,k})Q_{g,hk}\bigr)^{-1}
+    =F_{g,h,k}F^{b}_{g,h,k}.
+\end{equation}
+这里采用文献~\cite[式~(45)]{CK} 的乘法次序，$F$ 位于 $a$ 端。第一个等号与式~\eqref{cmp:boundary} 保证 $\Gamma$ 只支撑在两端附近，传播界则保证各端点代数的像都远离另一端。
+
+说明一下这种偶酉算符 $E$ 的分解。它在 $a$ 端的全矩阵代数上诱导内自同构，取实现酉算符 $v$。由于该自同构保持分次，$v$ 是齐次的。令 $j=|v|$，则 $v^{-1}E$ 在通常意义下与这一矩阵代数对易，因而 $P_{a}^{j}v^{-1}E$ 与之分次对易，属于 $b$ 端的代数。这就给出了两个次数相同的齐次因子，左因子为 $vP_{a}^{j}$。两端代数的交只有标量，故分解只相差一对互逆的相位。同一边界算符的两个区间代表之商也适用这一论证。
+
+记 $M_{g,h}=[Q_{g,h}]A_{gh}$ 和 $N_{g,h}=A_{g}A_{h}$。由式~\eqref{cmp:odd}，这两个映射在支撑于 $I$ 深处的偶算符上一致。将偶区间电路 $X=X_{L}X_{R}$ 分解为两个偶电路，只允许它们在区间内部有界范围内重叠。定义
+\begin{equation}\label{cmp:delta}
+    d_{g,h}(X)=M_{g,h}(X_{L})N_{g,h}(X_{L})^{-1},
+    \qquad
+    \Delta_{a}(g,h;k,l)=d_{g,h}(Q_{k,l}).
+\end{equation}
+这正是文献~\cite[式~(60)]{CK} 的规定。保留左边的门，将其余的门移到乘积右侧，便得上述分解，支撑的扩大由光锥控制。式~\eqref{cmp:delta} 中的商只支撑在 $a$ 附近，因为还可将 $X_{L}$ 拆成靠近起点的短电路和一个内部电路，两个映射在后者上一致。换用任一分解时，$Y=X_{L}^{-1}X_{L}'=X_{R}(X_{R}')^{-1}$ 是远离两端的偶算符，移动分割点也无妨。因此 $M_{g,h}(Y)=N_{g,h}(Y)$，$d_{g,h}(X)$ 严格不变。一旦有了电路分解，这一论证允许用任何支撑满足上述条件的偶因子求值。用 $X_{R}$ 类似地定义 $d^{b}_{g,h}(X)$。这两个因子均为偶算符，且
+\begin{equation}\label{cmp:double}
+    M_{g,h}(X)N_{g,h}(X)^{-1}=d_{g,h}(X)d^{b}_{g,h}(X),
+\end{equation}
+因为 $N_{g,h}(X_{L})$ 与 $b$ 端的因子对易。两端的相位都已由分解公式确定。
+
+对四个群元定义有序乘积
+\begin{equation}\label{cmp:pentagon}
+    \begin{aligned}
+        L_{g,h,k,l}&=F_{g,h,k}\,[A_{g}(Q_{h,k})]F_{g,hk,l}\,A_{g}(F_{h,k,l}),\\
+        R_{g,h,k,l}&=\bigl([Q_{g,h}]F_{gh,k,l}\bigr)\,d_{g,h}(Q_{k,l})\,
+        \bigl([N_{g,h}(Q_{k,l})]F_{g,h,kl}\bigr).
+    \end{aligned}
+\end{equation}
+方括号所示的共轭只作用在紧随其后的一个因子上。特别地，$R$ 中的中间因子必须留在两个经共轭的结合子之间。若将 $F$ 换成 $\Gamma$，将 $d$ 换成式~\eqref{cmp:double} 中完整的商，两个乘积约去相邻的逆元后均为
+\begin{equation*}
+    Q_{g,h}Q_{gh,k}Q_{ghk,l}
+    \bigl(N_{g,h}(Q_{k,l})A_{g}(Q_{h,kl})Q_{g,hkl}\bigr)^{-1}.
+\end{equation*}
+令 $n_{3}(g,h,k)=|F_{g,h,k}|$，在 $a$ 端取次数便得 $\delta n_{3}=0$。两端奇因子的换序至多带来标量符号。若 $n_{3}$ 作为上链为零，换序不产生符号，两端的乘积给出
+\begin{equation}\label{cmp:scalar}
+    w_{g,h,k,l}=L_{g,h,k,l}R_{g,h,k,l}^{-1}
+    =e^{2\pi\mathrm{i}\nu_{4}(g,h,k,l)}\,1,
+    \qquad w^{b}_{g,h,k,l}=w_{g,h,k,l}^{-1}.
+\end{equation}
+事实上，两端的商支撑不交而乘积为恒等算符，因而都是标量。这就得到了文献~\cite[式~(57)]{CK}。将 $F$ 换成 $e^{2\pi\mathrm{i}\phi}F$，并将 $F^{b}$ 换成 $e^{-2\pi\mathrm{i}\phi}F^{b}$，会给 $\nu_{4}$ 加上 $\delta\phi$。
+
+\begin{lemma}\label{cmp:closed}
+若 $n_{3}=0$，则 $\delta\nu_{4}=0$。
+\end{lemma}
+
+\begin{proof}
+沿用文献~\cite[附录~C]{KS} 的消去次序，并检验各步所需的宇称条件。在 $M,N,d$ 中暂略 $g,h$ 两个下标。对偶区间电路有
+\begin{equation*}
+    d(XY)=d(X)\,\bigl([N(X)]d(Y)\bigr).
+\end{equation*}
+这是因为可取 $X_{L}Y_{L}$ 作左半电路，将中部换序引起的改动吸收到右半电路中。对左端偶算符 $V$ 有 $d(V)=M(V)N(V)^{-1}$，对右端偶算符则有 $d(V)=1$。将乘法法则用于式~\eqref{cmp:gamma} 中 $Q_{k,l}Q_{kl,m}$ 的两种写法得到
+\begin{equation}\label{cmp:first}
+    \begin{aligned}
+        &d(Q_{k,l})\,\bigl([N(Q_{k,l})]d(Q_{kl,m})\bigr)\,N(F_{k,l,m})\\
+        &\qquad=M(F_{k,l,m})\,d(A_{k}(Q_{l,m}))\,
+        \bigl([NA_{k}(Q_{l,m})]d(Q_{k,lm})\bigr).
+    \end{aligned}
+\end{equation}
+对偶电路 $X$ 还有第二个恒等式
+\begin{equation}\label{cmp:second}
+    \begin{aligned}
+        &F_{g,h,k}\,\bigl([A_{g}(Q_{h,k})]d_{g,hk}(X)\bigr)\,A_{g}(d_{h,k}(X))\\
+        &\qquad=\bigl([Q_{g,h}]d_{gh,k}(X)\bigr)\,d(A_{k}(X))\,
+        \bigl([NA_{k}(X)]F_{g,h,k}\bigr).
+    \end{aligned}
+\end{equation}
+为验证此式，在两边右乘 $NA_{k}(X_{L})$。右边化为 $([Q_{g,h}Q_{gh,k}]A_{ghk}(X_{L}))F_{g,h,k}$。代入式~\eqref{cmp:gamma}，利用远端的 $F^{b}$ 与左半电路对易，便得到左边乘上同一因子的结果。
+
+为完成消去，令 $H=N(Q_{k,l})$，$J=A_{g}(Q_{h,kl})$，$Z=NA_{k}(Q_{l,m})$，并记
+\begin{align*}
+    S&=L_{g,h,k,l}\,\bigl([HJ]F_{g,hkl,m}\bigr)\,
+        \bigl([H]A_{g}(F_{h,kl,m})\bigr)\,N(F_{k,l,m}),\\
+    T&=\bigl([Q_{g,h}Q_{gh,k}]F_{ghk,l,m}\bigr)
+        \bigl([Q_{g,h}]d_{gh,k}(Q_{l,m})\bigr)\\
+    &\qquad{}\cdot d(A_{k}(Q_{l,m}))\,\bigl([Z]R_{g,h,k,lm}\bigr).
+\end{align*}
+在 $S$ 中将 $L$ 换成 $wR$，先对 $(g,h,k,l)$ 施行，再对 $[H]$ 内的 $(g,h,kl,m)$ 施行。用式~\eqref{cmp:gamma} 将 $N(F_{k,l,m})$ 向左移过最后一个经共轭的因子，随即可以使用式~\eqref{cmp:first}，乘积的开头变成 $[Q_{g,h}]L_{gh,k,l,m}$。另一条消去途径先用式~\eqref{cmp:gamma} 将 $[HJ]F_{g,hkl,m}$ 向左移过 $A_{g}(F_{h,k,l})$。在 $A_{g}$ 内对 $(h,k,l,m)$ 作替换，然后在 $[A_{g}(Q_{h,k})]$ 内对 $(g,hk,l,m)$ 作替换。令式~\eqref{cmp:second} 中的 $X=Q_{l,m}$，乘积的末尾变成 $[Z]L_{g,h,k,lm}$。两条途径各作最后一次替换便得
+\begin{equation*}
+    S=w_{g,h,k,l}w_{g,h,kl,m}w_{gh,k,l,m}T
+     =w_{h,k,l,m}w_{g,hk,l,m}w_{g,h,k,lm}T.
+\end{equation*}
+消去 $T$ 即得结论。这一计算中式~\eqref{cmp:odd} 只用在偶电路上。
+\end{proof}
+
+\subsection{沿边带搬运限制数据}\label{cmp:transport}
+
+利用另一端的局域性，可以逐端完成文献~\cite[附录~D]{KS} 中的偶变换。设改动前后，盘算符之商及区间电路之商都避开 $b$ 的一段长邻域。由式~\eqref{cmp:gamma} 和传播界，两个 $\Gamma$ 之商也避开 $b$，故它是 $a$ 端的偶算符。保留原有的 $F^{b}$，将这个商左乘到 $F$ 上，次数不变。在未受影响的邻域内选取离 $b$ 足够远的分割点来应用式~\eqref{cmp:delta}。区间电路之商可吸收到左半电路中，右半电路原样保留，故 $d^{b}$ 以及右端表达式中的共轭均不变。若 $F$ 为偶，式~\eqref{cmp:scalar} 随即固定了左端的标量。保持 $a$ 端不动时论证相同，只需把相应的商移过未变的左半电路。特别地，两个各自为偶的端点重定义可逐端施行，只剩下重新选取 $F$ 的相位的自由度。
+
+\begin{lemma}\label{cmp:diskchange}
+设两套盘限制的全部缺陷的完整指标均为一，写成 $U'_{g}=B_{g}U_{g}$。经共同的有界稳定化后，$B_{g}$ 是边带上的偶电路。可以为 $B_{g}$ 选取偶区间限制 $b_{g}$，使得
+\begin{equation}\label{cmp:transportlaw}
+    Q^{B}_{g,h}=b_{g}A_{g}(b_{h})Q_{g,h}b_{gh}^{-1}
+\end{equation}
+保留原有的 $n_{3}$，并在 $n_{3}=0$ 时保留原有的 $[\nu_{4}]$。
+\end{lemma}
+
+\begin{proof}
+两套限制在盘的深处和远离盘的外部一致，故其商是边带上的偶 QCA。由式~\eqref{cmp:disklaw} 得
+\begin{equation*}
+    \Omega'_{g,h}=B_{g}A_{g}(B_{h})\Omega_{g,h}B_{gh}^{-1}.
+\end{equation*}
+根据引理~\ref{idx:product} 中切口指标的乘法与共轭性质，$B_{g}$ 的完整指标满足 $r_{g}r_{h}=r_{gh}$。由于 $G$ 有限且 $\mathbb{Q}_{>0}\cup\sqrt{2}\,\mathbb{Q}_{>0}$ 无挠，必有 $r_{g}=1$。偶实现酉算符固定环的总宇称，故可在环上应用定理~\ref{idx:circuit}。这里用到了完整指标，包括文献~\cite{SZJL} 考虑的有理数部分。若需要额外的矩阵因子，如前所述将两侧都与同一个现场作用作张量积。式~\eqref{cmp:transportlaw} 所给的区间限制有效，因为各因子在区间深处有规定的作用，远离区间时作用平凡。
+
+为控制端点，写 $B_{g}=D_{g}C_{g}$，其中 $C_{g}$ 避开 $b$ 的一段长邻域，$D_{g}$ 避开 $a$ 的一段长邻域。具体可保留 $a$ 附近的门得到 $C_{g}$，再在 $B_{g}C_{g}^{-1}$ 中消去这些门。余下的电路由遗漏的门经后续保留的层共轭而成，支撑只扩大有界距离。将 $C_{g}$ 截断到 $I$ 得 $c_{g}$，然后将 $D_{g}$ 截断到一条稍短的区间得 $e_{g}$。第二次截断向内退得足够远，就能保证 $C_{g}^{-1}c_{g}$ 与每个 $A_{g}(e_{h})$ 对易，因为前者的支撑避开了 $I$ 的深处。先对 $C$ 应用式~\eqref{cmp:transportlaw}，再用 $[C_{g}]A_{g}$ 对 $D$ 应用同一公式。第一次改动保持 $b$ 端不动，第二次保持 $a$ 端不动，故前面的论证可以接连使用两次。由刚才安排的对易关系得到
+\begin{equation*}
+    e_{g}\bigl([C_{g}]A_{g}(e_{h})\bigr)c_{g}A_{g}(c_{h})
+    =(e_{g}c_{g})A_{g}(e_{h}c_{h}).
+\end{equation*}
+因此取 $b_{g}=e_{g}c_{g}$ 恰好给出式~\eqref{cmp:transportlaw}。各切口的移动距离只由电路传播界控制。
+\end{proof}
+
+固定盘限制后，同一缺陷的两个区间代表之差可写为
+\begin{equation}\label{cmp:intervalchange}
+    Q'_{g,h}=\Lambda^{a}_{g,h}\Lambda^{b}_{g,h}Q_{g,h},
+    \qquad |\Lambda^{a}_{g,h}|=|\Lambda^{b}_{g,h}|=\chi(g,h).
+\end{equation}
+事实上，两者之商支撑在两端，故可应用式~\eqref{cmp:gamma} 之后的分解论证。记 $\Lambda=\Lambda^{a}\Lambda^{b}$，代入得到
+\begin{equation*}
+    \begin{aligned}
+        \Gamma'_{g,h,k}
+          & =\Lambda_{g,h}\,\bigl([Q_{g,h}]\Lambda_{gh,k}\bigr)\,\Gamma_{g,h,k}\\
+          &\qquad{}\cdot\bigl(A_{g}(\Lambda_{h,k})\,
+             ([A_{g}(Q_{h,k})]\Lambda_{g,hk})\bigr)^{-1}.
+    \end{aligned}
+\end{equation*}
+在 $a$ 端取次数即得
+\begin{equation}\label{cmp:nthree}
+    n'_{3}=n_{3}+\delta\chi .
+\end{equation}
+即便因子重新分组产生符号，次数仍然相加。若 $\chi$ 作为上链为零，上述两次单端偶变换已说明，只要标量类有定义，两者就相等。
+
+\subsection{端点的奇变换}\label{cmp:oddchange}
+
+\begin{theorem}\label{cmp:comparison}
+设同一作用在共同的盘和区间上有两套限制数据，各自的缺陷完整指标均为一。按式~\eqref{cmp:transportlaw} 搬运第一套数据，记 $Q'_{g,h}(Q^{B}_{g,h})^{-1}$ 的左端次数为 $\chi(g,h)$。则原来的两套数据满足式~\eqref{cmp:nthree}。若两套数据的结合子次数作为上链均为零，则 $\chi$ 闭合，并且
+\begin{equation}\label{cmp:shift}
+    [\nu'_{4}]-[\nu_{4}]
+      =T_{\omega}[\chi]
+      =\left[\tfrac{1}{2}\bigl(\chi\smile\chi+\omega\smile\chi\bigr)\right]
+      \quad\text{于 } H^{4}(G,\mathbb{T}).
+\end{equation}
+这里 $\tfrac{1}{2}$ 指将 $1$ 映到 $\tfrac{1}{2}$ 的同态 $\mathbb{Z}_{2}\to\mathbb{T}$。改用 $B_{g}$ 的任意偶电路截断 $b_{g}$，结论仍然成立。
+\end{theorem}
+
+\begin{proof}
+由引理~\ref{cmp:diskchange} 和式~\eqref{cmp:nthree}，只需计算固定盘上闭合的 $\chi$ 所引起的标量变化。先在独立的现场系统上计算。在一份分次正则表示的宇称基中，表示和奇 Majorana 算符 $\gamma$ 的作用为
+\begin{equation*}
+    R(s(g))\lvert x,j\rangle=(-1)^{j\omega(g,x)}\lvert gx,j\rangle,
+    \qquad \gamma\lvert x,j\rangle=\lvert x,j+1\rangle .
+\end{equation*}
+于是 $A_{g}(\gamma)=(-1)^{\tau_{g}(x)}\gamma$，对角函数在输出标签 $x$ 处取值，其中
+\begin{equation}\label{cmp:tau}
+    \tau_{g}(x)=\omega(g,g^{-1}x),\qquad
+    \tau_{g}(x)+\tau_{h}(g^{-1}x)-\tau_{gh}(x)=\omega(g,h)
+    \quad\bmod 2.
+\end{equation}
+最后一个等式正是式~\eqref{cmp:odd} 在该现场系统上的情形，其盘缺陷为恒等算符。
+
+在 $I$ 内部取一点 $m$，记 $V=\gamma_{a}\gamma_{b}$，$W=\gamma_{a}\gamma_{m}$。取区间代表及分解
+\begin{equation*}
+    Q_{g,h}=V^{\chi(g,h)},\qquad
+    Q^{L}_{g,h}=W^{\chi(g,h)},\qquad
+    Q^{R}_{g,h}=(\gamma_{m}\gamma_{b})^{\chi(g,h)} .
+\end{equation*}
+所有模式均在盘宇称的作用范围内。这确实给出一个恒等电路的限制。沿路径依次相乘的相邻 Majorana 对只留下两端的算符。交换两对算符产生负号的充要条件是两对共用一个 Majorana 算符。因此可按固定数目的颜色重新安排门的次序，只需计入标量符号。闭路上所得的标量可归一为一，区间截断时的标量可吸收到一个端点。上式给出的分解严格成立。
+
+因为 $V^{2}=-1$ 且 $\delta\chi=0$，式~\eqref{cmp:gamma} 中的左因子可取为
+\begin{equation*}
+    \begin{aligned}
+        F_{g,h,k}&=(-1)^{q(g,h,k)+\tau_{g}(x_{a})\chi(h,k)},\\
+        2q(g,h,k)&=\widetilde{\chi}(g,h)+\widetilde{\chi}(gh,k)
+            -\widetilde{\chi}(h,k)-\widetilde{\chi}(g,hk),
+    \end{aligned}
+\end{equation*}
+其中 $\widetilde{\chi}$ 为取值于 $0,1$ 的整数提升。右因子用 $x_{b}$ 代替 $x_{a}$，并去掉 $q$。整数 $q$ 来自 $V$ 的幂相乘时的进位。由于 $2q$ 是整数上边界，$\delta q=0$。所有标签函数都与 Majorana 算符对易。对偶算符 $W$，有 $A_{g}A_{h}(W)=A_{gh}(W)$，又有 $VW=-WV$。于是式~\eqref{cmp:delta} 唯一给出
+\begin{equation}\label{cmp:commutator}
+    d_{g,h}(Q_{k,l})=(-1)^{\chi(g,h)\chi(k,l)} .
+\end{equation}
+在式~\eqref{cmp:pentagon} 中，$Q$ 及其经群作用得到的算符对 $F$ 的共轭作用平凡。五个 $F$ 因子贡献的符号指数为
+\begin{equation*}
+    \bigl(\tau_{g}(x_{a})+\tau_{h}(g^{-1}x_{a})-\tau_{gh}(x_{a})\bigr)\chi(k,l)
+    =\omega(g,h)\chi(k,l)\quad\bmod 2
+\end{equation*}
+这里用到了 $\delta\chi=0$ 和式~\eqref{cmp:tau}。与式~\eqref{cmp:commutator} 合并，恰得式~\eqref{cmp:shift} 右端的代表元。
+
+现在将第一套区间数据与上述辅助选择作张量积，第二套则与同一现场系统上的恒等选择作张量积。这样每一端的商都有次数 $\chi+\chi=0$。奇因子重新分组时可能产生一个整体符号，可吸收到某个偶端点因子中。由偶变换的比较，两套增广数据的标量类相等。区间的两半电路、端点结合子及式~\eqref{cmp:delta} 中的各因子都是偶的，故张量积下标量类相加。这就证明了式~\eqref{cmp:shift}。由于杯积下降到上同调，此运算只依赖 $\chi$ 和 $\omega$ 的上同调类，其值的二倍为零。
+
+最后，换用另一组偶截断等于在 $b_{g}$ 左侧乘上一对次数为 $\theta(g)$ 的端点因子。由式~\eqref{cmp:transportlaw}，端点次数因此改变一个上边界 $\theta(g)+\theta(h)-\theta(gh)$。式~\eqref{cmp:nthree} 和式~\eqref{cmp:shift} 均不受影响。
+\end{proof}
+
+\begin{remark}\label{cmp:scope}
+将 $s(g)$ 换成 $p^{\eta(g)}s(g)$ 时，$U_{g}$ 换成 $P^{\eta(g)}U_{g}$，$\omega$ 换成 $\omega+\delta\eta$。缺陷、区间的两个偶半电路及式~\eqref{cmp:gamma} 保持不变。若 $F$ 为偶，式~\eqref{cmp:pentagon} 也不变。此处再次用到了整个盘的分次。
+
+若两套限制数据在所有充分大的区域上都有定义，比较时只需取同一个盘和区间。对一个固定边界电路的截断，将一个端点移动有界距离，只会给区间电路乘上该端点附近的偶算符。沿圆周逐步移动时，每一步都可应用保持另一端不变的论证。经稳定化后，任意初始区间选择也可如此延拓。按式~\eqref{cmp:intervalchange} 将其与电路截断比较，在边界代表中加入具有所需端点次数的闭路 Majorana 对电路，再分别施行余下的偶端点变换。构造区间选择本身无需假设式~\eqref{cmp:intervalchange} 中的次数上链闭合。式~\eqref{cmp:shift} 中的闭合性来自两套数据的结合子次数同时为零。
+\end{remark}

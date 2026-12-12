@@ -1,0 +1,60 @@
+\section{Obtaining square restrictions from a round disk}\label{sq:section}
+
+The boundary of a test disk need not tile the lattice. We will use the given disk only to read a finite list of positive numbers. The operators on the tiles will be constructed anew from the given periodic gates. In particular, no circuit decomposition of a chosen disk QCA, with depth uniform in the radius, is needed.
+
+\subsection{A common straight cut}
+
+Use the convention for the index in \eqref{idx:number}, with the inside of the region on the left when traversing its boundary. For any region $J$ write $T_J(g)$ for the product of the gates of $U(s(g))$ whose entire supports are in $J$, with the given layer order. We may use the empty rule at the identity since its full value is exactly one. Define the raw defect
+\begin{equation}\label{sq:raw}
+    H_J(g,h)=T_J(g)T_J(h)T_J(gh)^{-1}P_J^{-\omega(g,h)}.
+\end{equation}
+There is a width $w_0$, independent of $J$, outside of which this defect acts identically. Here and below distance from the boundary is meant. Indeed a deep input and its entire successive light cones see the plane group law, and every factor fixes the exterior. All the operators are even, so this test on the full local algebras implies support in the collar. Both directions of propagation are bounded by a constant depending only on the input gates.
+
+There is a useful geometric convention for applying Section~\ref{idx:sec}. Partition a circular collar by consecutive half-open arcs of length between one and two, using radial projection. In a collar of width $w$ at radius exceeding $2w$, each column contains a bounded number of sites. For points at distance at most $r$, the projected chord has length at most $r+2w$ and the shorter arc has length at most $\pi(r+2w)/2$. The corresponding construction on a square uses nearest-side projection with any fixed tie rule. On adjacent sides the shorter boundary distance is at most twice the chord, and opposite sides cannot occur in a fixed propagation neighborhood of a large square. Thus both shapes give column widths, column dimensions and propagation bounds independent of the perimeter. One may regroup a bounded number of columns or add idle factors without changing the index. In a straight test patch the columns can simply be parallel lattice rows normal to the side. For the circle one may use these columns on the patch and radial projection elsewhere, moving only bounded distances at the two joins. The index can also be read in an unchanged patch away from the joins, by constancy along the ring.
+
+\begin{lemma}[Transfer at one cut]\label{sq:transfer}
+Suppose a uniformly local family on all sufficiently large round disks has full defect index one. For the square $J_M=\{0,\ldots,M-1\}^{2}$, with $M$ a sufficiently large multiple of $q$, there are numbers $r_g\in F$, independent of $M$, such that
+\begin{equation}\label{sq:transferlaw}
+    I(H_{J_M}(g,h))\,r_g r_h r_{gh}^{-1}=1.
+\end{equation}
+Here $I(V)$ means the index of $\operatorname{Ad}_V$. The same numbers work for all translates by $M\mathbb{Z}^2$.
+\end{lemma}
+
+\begin{proof}
+Use a circular disk $D$ and take the quotient $B_g=U_D(g)T_D(g)^{-1}$ of the chosen restriction by the raw one. If the two active cutoffs differ, first use the companion construction of Section~\ref{cmp:disk}. The enlarged restrictions have the same full disk parity and their old defects tensor with identities. Each $B_g$ fixes the deep interior and the far exterior by finite propagation, and is a collar QCA. Writing $r_g=I(B_g)$, the identity
+\begin{equation*}
+    \Omega_{g,h}=B_g\bigl(T_D(g) B_h T_D(g)^{-1}\bigr) H_D(g,h) B_{gh}^{-1}
+\end{equation*}
+and Lemma~\ref{idx:product} give \eqref{sq:transferlaw} with $D$ in place of $J_M$.
+
+It remains to choose just one such disk. Fix first a window containing the support test for all the \emph{raw} defects at a vertical side, including all the light cones that compute those tests. This takes a finite box by the bounds above, independently of the radius and $M$. Put the right tangent of the circle on $x=-1/2$ and its point of tangency at ordinate $0$. In a box of half-height $d$ the recession from this tangent is at most
+\begin{equation*}
+    R-\sqrt{R^{2}-d^{2}}=\frac{d^{2}}{R+\sqrt{R^{2}-d^{2}}}.
+\end{equation*}
+Choose $R$ sufficiently large that the recession is less than $1/2$, that the far side misses the box and that the disk witness and all collar calculations apply. Membership of \emph{every lattice site} in the box now agrees exactly with $x\leq -1$. Translating by $(M,y_M)$ with $y_M$ a multiple of $q$ within $q$ of $M/2$ gives the same pattern at the right side of $J_M$. The entire raw gate test, including the parity mask, is identical by periodicity. This proves equality of the two raw indices. Constancy around each ring gives the assertion for every side. Neither a limit of indices nor a deformation of the witness has been used.
+\end{proof}
+
+\subsection{Even realizations on the inside}
+
+\begin{lemma}[Disjoint square restrictions]\label{sq:tile}
+After one allowed periodic onsite enlargement, for all large $M$ as above there are even unitaries $V_f(g)$ supported entirely in the disjoint square faces $f=J_M+Mz$, with the following properties.
+\begin{enumerate}
+    \item Their actions equal the enlarged input on the deep interior. Their forward and inverse propagation and their collar width have a common bound independent of $M$.
+    \item For the full parity $P_f$ of each enlarged face,
+    \begin{equation}\label{sq:face}
+        V_f(g)V_f(h)=\Omega^{f}_{g,h}P_f^{\omega(g,h)}V_f(gh),
+        \qquad I(\Omega^{f}_{g,h})=1 .
+    \end{equation}
+    \item The faces are translates of a single prototype. Away from corners the extra transport on two adjacent faces consists of opposite shifts with the same index magnitude.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each $r_g$ is a positive rational number times $1$ or $\sqrt{2}$. Give every site sufficiently many independent registers for the finite list of numerators and denominators and one graded regular register. Bosonic transport registers have trivial symmetry. On the graded register use the honest left regular action, so the entire new system has the required invariant product vector. Extend the raw truncation by the onsite action on these registers in $f$. We continue to call it $T_f$. This extension leaves the raw defect unchanged apart from identity factors.
+
+Order the perimeter sites of $f$ cyclically, including each corner once. Transport an entire bosonic register of dimension $d$ one step forward or backward to obtain index $d$ or $d^{-1}$. For the factor $\sqrt{2}$ transport just one Majorana from each graded regular register one step forward, fixing its partner. A cycle on $m$ generators has determinant $(-1)^{m-1}$. Multiply one image at a marked corner by this same sign. The resulting orthogonal transformation has determinant one and is implemented by an even unitary. Indeed real coordinate-plane rotations are implemented by exponentials of real multiples of Majorana bilinears and generate the special orthogonal group by elimination. The sign affects no transport dimension. This correction concerns a permutation in a finite ancillary factor. It does not change the periodic identification of any torus generator.
+
+Denote the product of the indicated shifts by $Y_f(g)$. It has index $r_g$ and propagation one in either direction on the perimeter. Set $V_f(g)=Y_f(g)T_f(g)$. The index of its defect is the left side of \eqref{sq:transferlaw}, by the product rule and conjugation by $T_f(g)$. Opposite boundary orientations give the last assertion. All added spaces can be chosen before $M$. The identity $H_J(1,h)=1$ gives $r_1=1$, and we choose $Y_f(1)=1$.
+\end{proof}
+
+The family $Y_f(g)$ need not obey any group law. It is used solely to define a finite gate in a conjugating circuit. It is never added as an ancillary symmetry. Even a shift of nontrivial index is a unitary on a finite face. We use its bounded propagation for fixed control values and only later charge the diameter of the whole face to the circuit range.

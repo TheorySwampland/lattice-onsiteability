@@ -1,0 +1,73 @@
+\section{问题与判据}\label{set:section}
+
+一个有限内对称性可以由局域门精确表示，限制到盘内后，乘法律却可能在边界附近失效。修正边界的信息流只是第一步，尚未决定如何把修正后的算符截到一段弧上。即使弧端的结合子已经取为偶，不同选择也可能给出不同的标量类。这一差别在本来就有现场对称作用的格点上已能看到。
+
+我们研究文献 \cite[第 96 题]{Atlas} 提出的周期有限体积问题，其出发点是 Chavda 与 Kobayashi 的猜想 \cite[第 8 节，猜想 1]{CK}。目标是在明确边带矩阵约定后给出等价性的构造性论证。必要性、周期标量作用的判据以及一般作用的化归将分别证明。最后一项是本文提出的完备性论证。结论的确切范围取决于从哪一步起允许引入边带矩阵。
+
+\subsection{周期系统}\label{set:system}
+
+记 $G=G_b$，固定有限群的中心扩张
+\begin{equation*}
+  1\longrightarrow\langle p\rangle\longrightarrow G_f
+    \xrightarrow{\ \pi\ } G\longrightarrow 1,\qquad |p|=2.
+\end{equation*}
+记 $\bar h=\pi(h)$，固定满足 $s(1)=1$ 的截面 $s$。于是
+$s(g)s(h)=p^{\omega(g,h)}s(gh)$，其中 $\omega\in Z^2(G,\mathbb{Z}_2)$。
+相位取加法记号 $\mathbb{T}=\mathbb{R}/\mathbb{Z}$，若无说明系数作用均平凡。输入标签函数的群上边界按最后一个变元最先作用的次序书写，具体约定见第 \ref{den:section} 节。所得上同调即通常的群上同调。
+
+$\mathbb{Z}^{2}$ 每点有有限个复费米模式和一个非零有限维玻色空间，模式数可以为零。格点按边长 $q$ 的正方形元胞周期重复。有限区域上的代数是分次张量积空间的复满矩阵代数。次数 $|X|\in\mathbb{Z}_2$ 由费米宇称确定。支撑不交的齐次算符满足 $XY=(-1)^{|X||Y|}YX$。使用的是含奇矩阵单位在内的完整代数。可按固定次序将每个模式的四个矩阵单位 $1-a^\dagger a,a,a^\dagger,a^\dagger a$ 与玻色矩阵单位相乘成基。每个乘积只把一个占据数基向量以系数 $\pm1$ 送到另一个，其余均送到零。由此得到一套只差符号的完整矩阵单位基。在迹重叠平方中，这些符号消去，迹和两组基的公共归一化因子也消去。
+
+一个门是有限支撑上的偶酉算符。电路同层各门的支撑互不相交。每个 $h\in G_f$ 都指定一套固定的周期分层规则，深度和门径有界。门内的偏移可跨越元胞边界。在 $\Lambda_L=(\mathbb{Z}/L\mathbb{Z})^2$ 上，把各生成元的地址模 $L$ 化约，保留次序、系数及相位，不引入扭转。对每个充分大的 $q$ 的倍数 $L$，要求酉算符严格满足
+\begin{equation}\label{set:input}
+   U_L(h)U_L(k)=U_L(hk),\qquad U_L(1)=1,\qquad U_L(p)=P_L .
+\end{equation}
+这些规则给出平面自同构 $\alpha_h$。从有限支撑出发，每层使支撑扩大的距离至多为其门径。一旦整个光锥能无绕回地嵌入环面，有限次相继作用就与环面作用精确相同，取逆亦然。这给出局域算符上的群律及 $p$ 的分次作用。由等距性和逆作用，所得作用唯一地延拓到范数完备化上。
+
+\begin{definition}[可稳定现场化]\label{set:stable}
+用 $\mathsf{S}(U)$ 表示如下性质。存在 $q$ 的倍数 $q'$、一个阈值和一个统一有限界，使得对每个超过阈值且被 $q'$ 整除的 $L$，都可选取分块、每块的辅助空间 $K_x$ 及一个偶电路 $W_L$，满足
+\begin{equation}\label{set:target}
+ W_L\left(U_L(h)\widehat{\otimes}\bigotimes_x v_x(h)\right)W_L^\dagger
+      =\bigotimes_x u_x(h)\qquad (h\in G_f).
+\end{equation}
+该界同时控制块直径、辅助维数、电路深度与门径。额外空间由复费米模式和玻色量子单元构成。其上的 $v_x$ 与扩充后的块上的 $u_x$ 均为偶真表示，且 $p$ 分别等于相应的完整宇称。每个 $v_x$ 都有一个偶的不变单位向量。分块、表示和电路可依赖 $L$，对所有 $h$ 共用同一组选择。不要求 $W_L$ 保持平移或对称作用。
+\end{definition}
+
+\subsection{稳定化的两个用途}\label{set:regular}
+
+在式 \eqref{set:target} 中可以加入玻色正则 $G$ 寄存器。也可在 $K=\mathbb{C}[G_f]$ 上取 $G_f$ 的分次左正则表示，宇称为 $L_p$。均匀向量是偶不变向量，每个宇称扇区有 $|G|$ 个基态，故一个复费米模式和一个玻色寄存器即可实现。对任意有限维分次空间 $H$，$H\widehat{\otimes}K$ 的两个扇区维数均为 $(\dim H)|G|$。经分次酉同构搬运 $\dim H$ 份正则表示，即得该扩充格点的现场参考表示。输入只需添入 $K$。这一做法适用于非分裂扩张，所有新增费米子上的 $p$ 都按宇称作用。
+
+对原作用作\emph{检验}时，我们采用以下边带约定。盘是圆心和半径任意的大欧氏圆盘。有效格点集合与盘内格点之差限于一致有界宽度的边带。在边带内的有效格点上，从选择盘提升时起，就可使用由复费米模式和玻色寄存器构成的有界额外矩阵因子。它们计入有效盘宇称 $P_D$。检验不增加体内自由度。盘算符与后续限制中的门均支撑在有效代数内。以投影到圆周后的弧长作环向坐标，允许在有界范围内改变切口位置或边带宽度。这就是本文使用的通常稳定化费米限制数据的确切含义，也包括原来没有费米模式的格点。检验不附加独立的逆指标对称作用。
+
+\begin{definition}[相容消失]\label{set:zero}
+用 $\mathsf{Z}_{\mathrm{col}}(\alpha)$ 表示下述条件。先固定统一界。对每个充分大的盘，选取双向传播一致有界的偶酉算符 $U_D(g)$，使它在盘内深处诱导 $\alpha_{s(g)}$，在远外部作用恒等。这类严格传播有界的保局域自同构称为量子元胞自动机（QCA）。不要求盘酉算符本身有一致的电路分解。对全部 $g,h$ 同时作以下选择。
+\begin{enumerate}
+    \item 由 $U_D(g)U_D(h)=\Omega_{g,h}P_D^{\omega(g,h)}U_D(gh)$ 确定边界算符。它的完整费米指标须为一，并选定包含相位在内的有界深度边带偶电路代表。在群 $F=\mathbb{Q}_{>0}\cup\sqrt{2}\,\mathbb{Q}_{>0}$ 中，模 $\mathbb{Q}_{>0}$ 的陪集给出 $n_2$，消去这一层后所得有理值给出 $\nu_2$。
+    \item 对自身及补弧都充分长的每条定向弧 $I$，截断上述电路，允许乘以局域于两端、次数相同的齐次端点因子。所得偶区间电路 $Q_{g,h}$ 必须容许式 \eqref{cmp:delta} 的分解。选取式 \eqref{cmp:gamma} 中结合子的端点因子，使每个三元组在起点的次数 $n_3$ 均为零。
+    \item 保留这些选择，用半区间规则 \eqref{cmp:delta} 确定起点处的差异算符 $\Delta$。要求式 \eqref{cmp:pentagon} 至 \eqref{cmp:scalar} 的标量 $\nu_4$ 为上边界。等价地，用同一个标量三上链重定起点结合子的相位，终点使用逆相位，使起点五边形等式精确成立。
+\end{enumerate}
+统一界控制传播、边带、局域维数、电路深度、门径和端点邻域。切口间的距离超过所用光锥的范围，内部分割点处允许有界重叠。选择次序为
+\begin{equation*}
+   \exists\,\text{统一界}\quad\forall D\quad
+   \exists\,\text{盘和边界数据}\quad
+   \forall I\quad\exists\,\text{区间和端点数据}.
+\end{equation*}
+不假设不同圆盘上的选择具有平移协变性。
+\end{definition}
+
+\begin{theorem}[边带约定下的电路判据]\label{set:main}
+对满足式 \eqref{set:input} 的周期族，采用上述两种稳定化约定时，有
+\begin{equation}\label{set:criterion}
+     \mathsf{Z}_{\mathrm{col}}(\alpha)\quad\Longleftrightarrow\quad\mathsf{S}(U).
+\end{equation}
+在从左到右的构造中，扩大周期后可使用固定的周期电路与周期辅助输入。目标的一个格点可带有随体积变化的特征标。在反方向，盘提升甚至可以取为局域真表示的截面限制。
+\end{theorem}
+
+文献 \cite{Atlas} 的限制条款允许边界电路代表所用的通常稳定化。式 \eqref{set:criterion} 明定这些矩阵在盘阶段即可用于有效边带。若采用更严格的检验，只在原格点上算出缺陷后才允许扩充矩阵，那么只要它给出定义 \ref{set:zero} 的数据，本文从左到右的推论仍适用。反向论证会保留边带因子，不能证明这种更严格的断言。同样，跨越部分宇称边界的偶酉算符未必与该部分宇称交换。全文始终使用完整有效宇称。
+
+\subsection{证明所需的对应关系}\label{set:road}
+
+必要性为每个盘选一个环面（第 \ref{nec:section} 节）。标量问题本身有局域上同调解法（第 \ref{den:section} 节）。一般方向需要有限长边的指标演算（第 \ref{idx:sec} 节），还须比较更换提升前后同一对端点上的数据（第 \ref{cmp:section} 节）。第 \ref{sq:section}、\ref{sew:section} 节构造正方形限制并消去面与边上的算符。第 \ref{cut:section} 节通过实际截断识别余下的类。第 \ref{tex:texture} 节用偶电路实现标量的不确定量。第 \ref{end:section} 节合成证明，并给出该不确定量非零的例子。
+
+Chavda 与 Kobayashi 给出了限制层级及一维分裂扩张的结果 \cite{CK}。Seifnashri 与 Shirley 的自旋链定理 \cite{SS} 也在一维。Shirley、Zhang、Ji 和 Levin \cite{SZJL} 说明有理输运不可省略。我们使用该文允许的限制自由度，不加入逆指标作用。下文的双端比较受 Kawagoe 与 Shirley 的玻色端点计算 \cite{KS} 启发。指标方法源于文献 \cite{GNVW,FPPV,KLH}。特别地，文献 \cite{KLH} 对单个二维费米 QCA 的分解本身并不给出全群共用的共轭电路。本文假设输入已有精确电路，无须用到该分解。
+
+本文结论限于上述周期问题。格点平凡性不能用 $n_2\sim n_2+\omega$ 一类连续理论中的等价关系代替。非分裂对称作用下尤其要区分对称短程纠缠态与可逆相 \cite{CK,KIS}。相关工作还包括晶体玻色作用 \cite{YK}、一维空间中的范畴分析 \cite{KT}、Dirac 对称性的非局域重定位 \cite{Su}，以及费米 Villain 模型的特定边界条件 \cite{NTW}。这些工作的局域性、维数或对称性假设各有不同。

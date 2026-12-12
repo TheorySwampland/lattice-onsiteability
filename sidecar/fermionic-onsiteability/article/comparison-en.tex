@@ -1,0 +1,223 @@
+\section{Comparison of restriction data}\label{cmp:section}
+
+There is a choice left after making the endpoint associator even. To see where it enters, keep both ends of the interval until the last step. A change confined to one end leaves the scalar at the other end fixed. An even change can also have two odd endpoint factors. These cannot be applied separately as even gates. This distinction determines the indeterminacy in degree four.
+
+\subsection{The parity of the disk}\label{cmp:disk}
+
+Compare the two systems on the same sufficiently large disk and oriented interval $I=[a,b]$. Both $I$ and its complement are long compared with the propagation bounds below. Write $U_{g}$ for the disk restriction of $s(g)$, $[V]X=VXV^{-1}$ and $A_{g}=[U_{g}]$. The disk relation reads
+\begin{equation}\label{cmp:disklaw}
+    U_{g}U_{h}=\Omega_{g,h}P^{\omega(g,h)}U_{gh}.
+\end{equation}
+Here $P$ grades the whole disk algebra used in the calculation, including its collar factors. As in the truncation inside the disk in \cite[Sec.~5]{CK}, the disk operators and the even gates in the interval factorizations are supported in this algebra. In particular $P$ commutes with them all. An even gate crossing the boundary of a partial parity need not commute with that partial parity.
+
+One can compare different inside cutoffs a bounded distance apart. Take a common larger disk and common local matrix factors. For each factor $H$ that is present at one cutoff and absent at the other, adjoin a companion $K=\mathbb{C}[G_{f}]$ with grading $L_{p}$. On the side already using $H$, tensor the old restriction with the regular action on $K$. On the other side put an honest onsite action on $H\widehat{\otimes}K$. Each parity sector of this space has dimension $(\dim H)|G|$, so the action can be taken to be $\dim H$ graded regular copies. This applies to physical factors in the added strip as well as to auxiliary factors. The new onsite action on each side contributes precisely its own parity to the section law, leaving $\Omega$, the interval circuits and their subsequent endpoint expressions unchanged after tensoring by identities. All differences remain in a bounded collar. Simply replacing $P$ by $P P_{\mathrm{strip}}$ while leaving $U_{g}$ unchanged would instead insert $P_{\mathrm{strip}}^{\omega(g,h)}$ into the defect.
+
+Associativity in \eqref{cmp:disklaw} gives
+\begin{equation}\label{cmp:boundary}
+    \Omega_{g,h}\Omega_{gh,k}=A_{g}(\Omega_{h,k})\Omega_{g,hk}.
+\end{equation}
+Indeed, the two products of parity powers coincide by $\delta\omega=0$. On any homogeneous $X$ in the disk,
+\begin{equation}\label{cmp:odd}
+    A_{g}A_{h}(X)=(-1)^{\omega(g,h)|X|}[\Omega_{g,h}]A_{gh}(X).
+\end{equation}
+The sign matters even when all gates in the construction are even.
+
+\subsection{The two endpoint identities}\label{cmp:ends}
+
+Assume the full index of each $\Omega_{g,h}$ is one. Use even interval circuits $Q_{g,h}=\Omega_{I}(g,h)$ and put
+\begin{equation}\label{cmp:gamma}
+    \Gamma_{g,h,k}=Q_{g,h}Q_{gh,k}
+    \bigl(A_{g}(Q_{h,k})Q_{g,hk}\bigr)^{-1}
+    =F_{g,h,k}F^{b}_{g,h,k}.
+\end{equation}
+This is the order in \cite[Eq.~(45)]{CK}, with $F$ at $a$. The first equality and \eqref{cmp:boundary} give support near the two ends. Bounded propagation keeps the image of each endpoint algebra away from the opposite end.
+
+An even unitary $E$ of this kind factors into homogeneous unitaries of equal degree, uniquely up to reciprocal phases. Its conjugation on the full matrix algebra at $a$ has an inner implementer $v$ which is homogeneous since the conjugation preserves grading. Put $j=|v|$. Then $v^{-1}E$ commutes with that matrix algebra in the ordinary sense, so $P_{a}^{j}v^{-1}E$ graded commutes with it and belongs to the algebra at $b$. This proves the assertion with left factor $vP_{a}^{j}$. Uniqueness follows from the intersection of the two algebras being scalar. The same argument applies to the quotient of two interval representatives of one boundary operator.
+
+Set $M_{g,h}=[Q_{g,h}]A_{gh}$ and $N_{g,h}=A_{g}A_{h}$. On even operators supported well inside $I$ the maps agree by \eqref{cmp:odd}. For an even interval circuit $X=X_{L}X_{R}$, split into even circuits with bounded overlap in the interior, define
+\begin{equation}\label{cmp:delta}
+    d_{g,h}(X)=M_{g,h}(X_{L})N_{g,h}(X_{L})^{-1},
+    \qquad
+    \Delta_{a}(g,h;k,l)=d_{g,h}(Q_{k,l}).
+\end{equation}
+This is precisely \cite[Eq.~(60)]{CK}. Such a split is obtained by retaining the left gates and moving the other gates to the right of the product, with support enlarged by their light cones. The quotient in \eqref{cmp:delta} is supported near $a$. In fact one may split $X_{L}$ again into a short initial circuit and an interior one, on which the maps agree. For any other split, $Y=X_{L}^{-1}X_{L}'=X_{R}(X_{R}')^{-1}$ is even and supported away from both ends, also when the splitting point moves. Thus $M_{g,h}(Y)=N_{g,h}(Y)$ and $d_{g,h}(X)$ is unchanged exactly. Once a circuit split exists, this argument permits evaluation with any even factors having the indicated supports. The corresponding expression $d^{b}_{g,h}(X)$ uses $X_{R}$. The two factors are even and
+\begin{equation}\label{cmp:double}
+    M_{g,h}(X)N_{g,h}(X)^{-1}=d_{g,h}(X)d^{b}_{g,h}(X),
+\end{equation}
+since $N_{g,h}(X_{L})$ commutes with the factor at $b$. There is no freedom to rephase either factor.
+
+For four arguments define the ordered products
+\begin{equation}\label{cmp:pentagon}
+    \begin{aligned}
+        L_{g,h,k,l}&=F_{g,h,k}\,[A_{g}(Q_{h,k})]F_{g,hk,l}\,A_{g}(F_{h,k,l}),\\
+        R_{g,h,k,l}&=\bigl([Q_{g,h}]F_{gh,k,l}\bigr)\,d_{g,h}(Q_{k,l})\,
+        \bigl([N_{g,h}(Q_{k,l})]F_{g,h,kl}\bigr).
+    \end{aligned}
+\end{equation}
+Here a bracket conjugates just the following factor. In particular the middle factor in $R$ stays between the two conjugated associators. With $\Gamma$ in place of $F$ and the full quotient \eqref{cmp:double} in place of $d$, both products reduce by cancellation to
+\begin{equation*}
+    Q_{g,h}Q_{gh,k}Q_{ghk,l}
+    \bigl(N_{g,h}(Q_{k,l})A_{g}(Q_{h,kl})Q_{g,hkl}\bigr)^{-1}.
+\end{equation*}
+Taking degrees at $a$ gives $\delta n_{3}=0$ for $n_{3}(g,h,k)=|F_{g,h,k}|$. Interchanging odd factors at opposite ends can only introduce scalar signs here. When $n_{3}=0$ as a cochain, all such interchanges are sign free. The two endpoint products then give
+\begin{equation}\label{cmp:scalar}
+    w_{g,h,k,l}=L_{g,h,k,l}R_{g,h,k,l}^{-1}
+    =e^{2\pi\mathrm{i}\nu_{4}(g,h,k,l)}\,1,
+    \qquad w^{b}_{g,h,k,l}=w_{g,h,k,l}^{-1}.
+\end{equation}
+Indeed, the product of the two quotients is the identity and their supports are disjoint. This recovers \cite[Eq.~(57)]{CK}. Replacing $F$ by $e^{2\pi\mathrm{i}\phi}F$ and $F^{b}$ by $e^{-2\pi\mathrm{i}\phi}F^{b}$ adds $\delta\phi$ to $\nu_{4}$.
+
+\begin{lemma}\label{cmp:closed}
+If $n_{3}=0$, then $\delta\nu_{4}=0$.
+\end{lemma}
+
+\begin{proof}
+We give the cancellation with its parity hypotheses, following \cite[App.~C]{KS}. Suppress $g,h$ in $M,N,d$. For even interval circuits,
+\begin{equation*}
+    d(XY)=d(X)\,\bigl([N(X)]d(Y)\bigr).
+\end{equation*}
+Indeed one can use $X_{L}Y_{L}$ on the left, absorbing the reordering near the middle into the right circuit. Also $d(V)=M(V)N(V)^{-1}$ for an even left endpoint operator, and $d$ is one on a right endpoint operator. Applying the product rule to the two expressions for $Q_{k,l}Q_{kl,m}$ in \eqref{cmp:gamma} gives
+\begin{equation}\label{cmp:first}
+    \begin{aligned}
+        &d(Q_{k,l})\,\bigl([N(Q_{k,l})]d(Q_{kl,m})\bigr)\,N(F_{k,l,m})\\
+        &\qquad=M(F_{k,l,m})\,d(A_{k}(Q_{l,m}))\,
+        \bigl([NA_{k}(Q_{l,m})]d(Q_{k,lm})\bigr).
+    \end{aligned}
+\end{equation}
+For even $X$ a second identity is
+\begin{equation}\label{cmp:second}
+    \begin{aligned}
+        &F_{g,h,k}\,\bigl([A_{g}(Q_{h,k})]d_{g,hk}(X)\bigr)\,A_{g}(d_{h,k}(X))\\
+        &\qquad=\bigl([Q_{g,h}]d_{gh,k}(X)\bigr)\,d(A_{k}(X))\,
+        \bigl([NA_{k}(X)]F_{g,h,k}\bigr).
+    \end{aligned}
+\end{equation}
+To verify it, multiply on the right by $NA_{k}(X_{L})$. The right side becomes $([Q_{g,h}Q_{gh,k}]A_{ghk}(X_{L}))F_{g,h,k}$. Inserting \eqref{cmp:gamma} and commuting the remote $F^{b}$ through the left circuit gives the left side with the same multiplier.
+
+For the last cancellation put $H=N(Q_{k,l})$, $J=A_{g}(Q_{h,kl})$, $Z=NA_{k}(Q_{l,m})$ and
+\begin{align*}
+    S&=L_{g,h,k,l}\,\bigl([HJ]F_{g,hkl,m}\bigr)\,
+        \bigl([H]A_{g}(F_{h,kl,m})\bigr)\,N(F_{k,l,m}),\\
+    T&=\bigl([Q_{g,h}Q_{gh,k}]F_{ghk,l,m}\bigr)
+        \bigl([Q_{g,h}]d_{gh,k}(Q_{l,m})\bigr)\\
+    &\qquad{}\cdot d(A_{k}(Q_{l,m}))\,\bigl([Z]R_{g,h,k,lm}\bigr).
+\end{align*}
+In $S$ replace $L$ by $wR$ first on $(g,h,k,l)$, then inside $[H]$ on $(g,h,kl,m)$. Moving $N(F_{k,l,m})$ left through the last conjugated factor uses \eqref{cmp:gamma} and exposes \eqref{cmp:first}. This leaves $[Q_{g,h}]L_{gh,k,l,m}$ at the front. Alternatively, move $[HJ]F_{g,hkl,m}$ left past $A_{g}(F_{h,k,l})$ using \eqref{cmp:gamma}. Replace $L$ first on $(h,k,l,m)$ inside $A_{g}$, then on $(g,hk,l,m)$ inside $[A_{g}(Q_{h,k})]$. Equation \eqref{cmp:second} with $X=Q_{l,m}$ leaves $[Z]L_{g,h,k,lm}$ at the end. The two final replacements give
+\begin{equation*}
+    S=w_{g,h,k,l}w_{g,h,kl,m}w_{gh,k,l,m}T
+     =w_{h,k,l,m}w_{g,hk,l,m}w_{g,h,k,lm}T.
+\end{equation*}
+Cancelling $T$ proves the claim. All uses of \eqref{cmp:odd} in this calculation are on even circuits.
+\end{proof}
+
+\subsection{Transport along the collar}\label{cmp:transport}
+
+We use locality at the opposite endpoint to perform the even changes of \cite[App.~D]{KS}. Suppose a change leaves the disk action and the interval circuits unchanged on a long neighborhood of $b$, in the sense that their respective quotients are supported away from that neighborhood. The same is true for the quotient of the two $\Gamma$'s by \eqref{cmp:gamma} and bounded propagation. It is therefore an even operator at $a$. Keep $F^{b}$ fixed and put this quotient on the left of $F$. The degree is unchanged. In \eqref{cmp:delta} choose the split inside the unchanged neighborhood, far from $b$. The right circuit can be kept literally fixed, since the quotient of the two interval circuits can be absorbed into the left circuit. Thus $d^{b}$ and the conjugations in the right endpoint expression are unchanged. When $F$ is even, \eqref{cmp:scalar} fixes the left scalar as well. The argument with $a$ fixed is identical, moving any quotient past the unchanged left circuit if necessary. In particular a pair of even endpoint redefinitions can be made one end at a time. Only the freedom of rephasing $F$ remains.
+
+\begin{lemma}\label{cmp:diskchange}
+For two disk systems with all full defect indices one, write $U'_{g}=B_{g}U_{g}$. After common bounded stabilization $B_{g}$ is an even collar circuit. There are even interval restrictions $b_{g}$ of $B_{g}$ for which
+\begin{equation}\label{cmp:transportlaw}
+    Q^{B}_{g,h}=b_{g}A_{g}(b_{h})Q_{g,h}b_{gh}^{-1}
+\end{equation}
+has the old $n_{3}$, and the old $[\nu_{4}]$ if $n_{3}=0$.
+\end{lemma}
+
+\begin{proof}
+The quotient is an even collar QCA since the two restrictions agree in the bulk and outside. By \eqref{cmp:disklaw},
+\begin{equation*}
+    \Omega'_{g,h}=B_{g}A_{g}(B_{h})\Omega_{g,h}B_{gh}^{-1}.
+\end{equation*}
+The full index of $B_{g}$ therefore satisfies $r_{g}r_{h}=r_{gh}$ by the cut multiplication and conjugation properties in Lemma~\ref{idx:product}. Finiteness of $G$ and torsion freeness of $\mathbb{Q}_{>0}\cup\sqrt{2}\,\mathbb{Q}_{>0}$ force $r_{g}=1$. Apply Theorem~\ref{idx:circuit} on the ring, whose parity operator is fixed by the even implementer. This uses the full index, including the rational part of \cite{SZJL}. If additional matrix factors are needed, tensor both systems with the same onsite action as above. Formula \eqref{cmp:transportlaw} is a valid interval restriction since each factor has the required action in the interior and is trivial well outside.
+
+To control the endpoints write $B_{g}=D_{g}C_{g}$, where $C_{g}$ avoids a long neighborhood of $b$ and $D_{g}$ avoids one of $a$. For example retain the gates near $a$ in $C_{g}$ and cancel them in $B_{g}C_{g}^{-1}$. The latter has a circuit made of omitted gates conjugated by later retained layers, with only a bounded spread. Cut $C_{g}$ to $c_{g}$ on $I$, and then cut $D_{g}$ to $e_{g}$ on a slightly shorter interval. Choose this second cut deep enough that $C_{g}^{-1}c_{g}$ commutes with every $A_{g}(e_{h})$. This is possible because the former is supported outside the deep interior of $I$. Apply \eqref{cmp:transportlaw} twice, first for $C$ and then for $D$ using $[C_{g}]A_{g}$. The first change fixes $b$, the second fixes $a$, so the preceding argument applies twice. The commutation just arranged gives
+\begin{equation*}
+    e_{g}\bigl([C_{g}]A_{g}(e_{h})\bigr)c_{g}A_{g}(c_{h})
+    =(e_{g}c_{g})A_{g}(e_{h}c_{h}).
+\end{equation*}
+The result is exactly \eqref{cmp:transportlaw} with $b_{g}=e_{g}c_{g}$. All shifts of the cuts needed here are bounded by circuit propagation constants.
+\end{proof}
+
+For a fixed disk, two interval choices for the same defect differ by
+\begin{equation}\label{cmp:intervalchange}
+    Q'_{g,h}=\Lambda^{a}_{g,h}\Lambda^{b}_{g,h}Q_{g,h},
+    \qquad |\Lambda^{a}_{g,h}|=|\Lambda^{b}_{g,h}|=\chi(g,h).
+\end{equation}
+Indeed the quotient is supported at the ends and the factorization argument after \eqref{cmp:gamma} applies. With $\Lambda=\Lambda^{a}\Lambda^{b}$, substitution gives
+\begin{equation*}
+    \begin{aligned}
+        \Gamma'_{g,h,k}
+          & =\Lambda_{g,h}\,\bigl([Q_{g,h}]\Lambda_{gh,k}\bigr)\,\Gamma_{g,h,k}\\
+          &\qquad{}\cdot\bigl(A_{g}(\Lambda_{h,k})\,
+             ([A_{g}(Q_{h,k})]\Lambda_{g,hk})\bigr)^{-1}.
+    \end{aligned}
+\end{equation*}
+Taking degree at $a$ gives
+\begin{equation}\label{cmp:nthree}
+    n'_{3}=n_{3}+\delta\chi .
+\end{equation}
+Here degrees add even when regrouping the factors introduces a sign. If $\chi=0$ as a cochain, the two successive even changes above already prove equality of the scalar classes whenever defined.
+
+\subsection{The odd endpoint change}\label{cmp:oddchange}
+
+\begin{theorem}\label{cmp:comparison}
+For two systems of restrictions of the same action on a common disk and interval, with both full defect indices trivial, transport the first as in \eqref{cmp:transportlaw}. Let $\chi$ be the left degree of $Q'_{g,h}(Q^{B}_{g,h})^{-1}$. Then \eqref{cmp:nthree} holds for the original two systems. If both associator degrees are zero as cochains, then $\chi$ is closed and
+\begin{equation}\label{cmp:shift}
+    [\nu'_{4}]-[\nu_{4}]
+      =T_{\omega}[\chi]
+      =\left[\tfrac{1}{2}\bigl(\chi\smile\chi+\omega\smile\chi\bigr)\right]
+      \quad\text{in } H^{4}(G,\mathbb{T}).
+\end{equation}
+Here $\tfrac{1}{2}$ denotes the homomorphism $\mathbb{Z}_{2}\to\mathbb{T}$ taking $1$ to $\tfrac{1}{2}$. Any even circuit cut $b_{g}$ of $B_{g}$ gives the same conclusion.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{cmp:diskchange} and \eqref{cmp:nthree} only the scalar change for a closed $\chi$ on a fixed disk remains. Compute it first on an independent onsite system. In a parity basis of a graded regular copy, the representation and an odd Majorana $\gamma$ act by
+\begin{equation*}
+    R(s(g))\lvert x,j\rangle=(-1)^{j\omega(g,x)}\lvert gx,j\rangle,
+    \qquad \gamma\lvert x,j\rangle=\lvert x,j+1\rangle .
+\end{equation*}
+Thus $A_{g}(\gamma)=(-1)^{\tau_{g}(x)}\gamma$ with the diagonal function evaluated at the output label $x$, where
+\begin{equation}\label{cmp:tau}
+    \tau_{g}(x)=\omega(g,g^{-1}x),\qquad
+    \tau_{g}(x)+\tau_{h}(g^{-1}x)-\tau_{gh}(x)=\omega(g,h)
+    \quad\bmod 2.
+\end{equation}
+The last equality is \eqref{cmp:odd} for this onsite system, whose disk defect is the identity.
+
+Choose $m$ in the interior of $I$ and set $V=\gamma_{a}\gamma_{b}$, $W=\gamma_{a}\gamma_{m}$. Use the interval representative and split
+\begin{equation*}
+    Q_{g,h}=V^{\chi(g,h)},\qquad
+    Q^{L}_{g,h}=W^{\chi(g,h)},\qquad
+    Q^{R}_{g,h}=(\gamma_{m}\gamma_{b})^{\chi(g,h)} .
+\end{equation*}
+All modes lie inside the graded disk. This is a restriction of an identity circuit. An ordered product of neighboring Majorana pairs along a path telescopes to its two ends. A bounded coloring reorders the gates with only scalar signs because interchanging two pairs gives a sign precisely when they share one Majorana. The closed path gives a scalar normalized to one, and any scalar in an interval cut can be absorbed at an endpoint. The displayed split is exact.
+
+Since $V^{2}=-1$ and $\delta\chi=0$, \eqref{cmp:gamma} allows the left factor
+\begin{equation*}
+    \begin{aligned}
+        F_{g,h,k}&=(-1)^{q(g,h,k)+\tau_{g}(x_{a})\chi(h,k)},\\
+        2q(g,h,k)&=\widetilde{\chi}(g,h)+\widetilde{\chi}(gh,k)
+            -\widetilde{\chi}(h,k)-\widetilde{\chi}(g,hk),
+    \end{aligned}
+\end{equation*}
+where $\widetilde{\chi}$ is the integer lift with values $0,1$. The right factor uses $x_{b}$ and omits $q$. The integer $q$ is the carry from multiplying powers of $V$, and $\delta q=0$ because $2q$ is an integer coboundary. All label functions commute with the Majoranas. On the even $W$, $A_{g}A_{h}$ equals $A_{gh}$, while $VW=-WV$. Consequently \eqref{cmp:delta} forces
+\begin{equation}\label{cmp:commutator}
+    d_{g,h}(Q_{k,l})=(-1)^{\chi(g,h)\chi(k,l)} .
+\end{equation}
+In \eqref{cmp:pentagon} the conjugations by $Q$ and its translates fix $F$. The five $F$ factors contribute the exponent
+\begin{equation*}
+    \bigl(\tau_{g}(x_{a})+\tau_{h}(g^{-1}x_{a})-\tau_{gh}(x_{a})\bigr)\chi(k,l)
+    =\omega(g,h)\chi(k,l)\quad\bmod 2
+\end{equation*}
+by $\delta\chi=0$ and \eqref{cmp:tau}. Together with \eqref{cmp:commutator} this gives exactly the representative on the right of \eqref{cmp:shift}.
+
+Now tensor the first interval system with this auxiliary choice and the second with the identity choice on the same onsite system. At each end the quotient has degree $\chi+\chi=0$. Regrouping the odd factors may give an overall sign, absorbed in one even endpoint factor. The even comparison therefore makes these two scalar classes equal. The classes add under the tensor product because the interval halves, the endpoint associators and the factors in \eqref{cmp:delta} are all even. This proves \eqref{cmp:shift}. The cup product descends to cohomology, so the operation depends only on the classes of $\chi$ and $\omega$. Its values have order dividing two.
+
+Finally, replacing $b_{g}$ by another even cut multiplies it on the left by an endpoint pair of degree $\theta(g)$. In \eqref{cmp:transportlaw} this changes the endpoint degree by $\theta(g)+\theta(h)-\theta(gh)$, a coboundary. Hence neither \eqref{cmp:nthree} nor \eqref{cmp:shift} changes.
+\end{proof}
+
+\begin{remark}\label{cmp:scope}
+Changing $s(g)$ to $p^{\eta(g)}s(g)$ replaces $U_{g}$ by $P^{\eta(g)}U_{g}$ and $\omega$ by $\omega+\delta\eta$. It leaves the defects, their even interval halves and \eqref{cmp:gamma} unchanged. It also leaves \eqref{cmp:pentagon} unchanged when $F$ is even. This is another use of the full disk grading.
+
+The comparison needs only a common test disk and interval for two families available on all sufficiently large regions. For cuts of one fixed boundary circuit, moving one endpoint a bounded distance changes the interval circuit by an even operator near that endpoint. The opposite endpoint argument applies at each step along the circle. An arbitrary initial cut can also be continued this way after stabilization. Compare it with the circuit cut using \eqref{cmp:intervalchange}, include a closed Majorana pair circuit of the required degree in the boundary representative, and apply the remaining even endpoint factors separately. This construction of an interval choice requires no assumption that the degree cochain in \eqref{cmp:intervalchange} is closed. It is the simultaneous vanishing of the two associator degrees that imposes closedness in \eqref{cmp:shift}.
+\end{remark}

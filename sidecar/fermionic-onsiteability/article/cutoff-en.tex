@@ -1,0 +1,193 @@
+\section{From a spatial lift to an interval endpoint}
+\label{cut:section}
+
+We calculate two successive obstructions in the restriction calculus of \cite[Sec.~5]{CK}. The first calculation must keep the physical operators, even when their local degrees are known. In the second, the scalar at a specified end depends on the orientation and on the order in which the labels are read. The spatial maps and the two lifts are those of \eqref{den:lift}, with the weak term removed by Lemma~\ref{den:block}.
+
+\subsection{Disk and label convention}
+
+Write the section action on a torus, with the bosonic labels separated from the physical space, as
+\begin{equation}
+    U(s(g))\lvert \xi,x\rangle
+    =\lvert W_g(x)R_g\xi,gx\rangle .
+    \label{cut:input}
+\end{equation}
+Here $R_g=R(s(g))$ is the physical onsite reference and the notation is linear in $\xi$. We work at the current blocking scale. A cochain of input labels, when used as a diagonal coefficient on the output, is written
+\begin{equation}
+    \widetilde{u}(g_1,\ldots,g_j;y)
+    =u(g_1,\ldots,g_j;(g_1\cdots g_j)^{-1}y).
+    \label{cut:output}
+\end{equation}
+For example, at $y=ghkx$ the four terms of $\widetilde{\delta u}(g,h,k;y)$ for a two-cochain are
+\begin{equation}
+    u(g,h;kx)-u(g,hk;x)+u(gh,k;x)-u(h,k;x).
+    \label{cut:order}
+\end{equation}
+Only the last of these uses $g^{-1}y$ as the output of the two-cochain.
+
+Take a large disk $A$ and an inner square complex $D$ obtained by retaining unit squares with centers in the concentric disk of radius smaller by a fixed buffer. All lengths here are in blocked units. Take the buffer large enough to contain in $A$ every physical site and every control of the gates retained at $D$, including the coefficients of the spatial lifts on the two sides of its boundary. The full onsite action, including the label shift, runs out to $A$. Each site for this purpose is a whole onsite factor. The finitely many ranges of the local rules determine one buffer for all disks.
+
+For clarity, the lattice boundary used below is a single polygon. Each occupied row is an interval containing the column nearest the center, and the row intervals are nested in order of distance from the center. The analogous statement holds for columns. Thus there is no hole or diagonal-only contact. The polygon lies within a bounded distance of the inner circle. On a counterclockwise traversal the right edges run up to the right of the center, the top edges run left above it, and likewise on the other two sides. Radial projection therefore preserves the circular order. Lift the ends of an arc to this polygon and round to neighboring vertices. This moves the ends by a bounded distance. Two polygon points within any fixed range project to points at bounded shorter arc distance. The intervening short part of the polygon then lies in a bounded ball and contains a bounded number of edges. Consequently a circuit of bounded planar range in this collar has bounded range along the circle as well. We take the interval $I$ and its complement sufficiently long to separate the two endpoint neighborhoods, and use a torus large enough that none of these constructions wraps around.
+
+Write $W_{D,g}$ for the retained gates specified below. Denote the disk action by $U_A(g)$ and the label shift on $A$ by $g_A$. At $y=(gh)_A x$ the disk defect has the exact output block
+\begin{equation}
+    \Omega(g,h;y)=W_{D,g}(h_Ax)
+    \bigl(R_{A,g}W_{D,h}(x)R_{A,g}^{\dagger}\bigr)
+    W_{D,gh}(x)^{\dagger}.
+    \label{cut:omega}
+\end{equation}
+Indeed $R_{A,g}R_{A,h}=P_A^{\omega(g,h)}R_{A,gh}$, and $P_A$ commutes with every retained gate. This gives the prescribed factor $P_A^{\omega(g,h)}$ in disk multiplication, even for a nonsplit extension. On every coefficient used below the buffered shifts in \eqref{cut:omega} and \eqref{cut:output} give the full shifts. Outside the retained gates the extra onsite annulus satisfies its own multiplication law. In particular $P_A$ commutes with $U_A(g)$ and $\Omega(g,h)$, so associativity gives the full-circle identity
+\begin{equation}
+    \Omega(g,h)\Omega(gh,k)
+    ={}^{g}\Omega(h,k)\,\Omega(g,hk),
+    \qquad {}^{g}B=U_A(g)B U_A(g)^{\dagger}.
+    \label{cut:circle}
+\end{equation}
+
+\subsection{The parity of the associator}
+
+Group all physical vertex factors of one cell into a block at $v$, leaving spectator factors in place. Denote the parity of this physical block by $P_v$. For an operator $B$ diagonal in the controls and homogeneous at each physical block for fixed labels, define
+\begin{equation}
+    P_v B(y) P_v=(-1)^{q_v(B;y)}B(y).
+    \label{cut:degree}
+\end{equation}
+The degrees add under multiplication. They are unchanged by taking inverses. For $U_A(g)$ of the form above with blockwise homogeneous $W_{D,g}$,
+\begin{equation}
+    q_v({}^{g}B;y)=q_v(B;g_A^{-1}y).
+    \label{cut:conjugate}
+\end{equation}
+In fact $R_{A,g}$ commutes with $P_v$ and the signs from the two occurrences of $W_{D,g}$ cancel. This statement allows the onsite action to send a chosen Majorana to a different odd operator.
+
+\begin{lemma}
+\label{cut:parity}
+Suppose that for each $x$ the physical residue $W_g(x)$ in \eqref{cut:input} is, up to phase, an ordered product of homogeneous vertex unitaries $V_{g,v}(x)$ with bounded local label dependence. Assume the controlled residue is a periodic circuit of bounded propagation on the full algebra. Let $\epsilon_v(g;x)$ be the degree of $V_{g,v}(x)$. After the blocking of the spatial lift, take local $\mathbb{Z}_2$-valued cochains satisfying
+\begin{equation}
+    \epsilon=\partial_1 a,\qquad
+    \delta a=\partial_2 b,\qquad
+    \delta b=\kappa ,
+    \label{cut:paritylift}
+\end{equation}
+where $a$ is an edge one-cochain in group degree, $b$ a face two-cochain and $\kappa$ constant in space and in the labels. There are disk and interval restrictions with full boundary index one for which the cochain of \cite[Eq.~(45)]{CK} is
+\begin{equation}
+    n_3(g,h,k)=\kappa(g,h,k).
+    \label{cut:n3}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We can take periodic representatives $V_{g,v}$, absorbing their phases into the overall phase. Indeed, on the matrix algebra of block $v$, conjugation by $W_g$ is conjugation by $V_{g,v}P_v^{\epsilon_v}$. This follows because the other factors have total degree $\epsilon_v$, as $W_g$ is even. Hence the local periodic action and $\epsilon_v$ determine $V_{g,v}$ up to phase. Put $a_{i,v}=t^v a_i$ on the edge from $v-e_i$ to $v$ and $b_v=t^v b$ on the square with upper right corner $v$. Over $\mathbb{Z}_2$, $\partial_1$ and $\partial_2$ are precisely the two incidence maps in this convention. Choose an odd self-adjoint unitary $\gamma_v$ at each block, adding a graded regular factor with its honest onsite action if needed. For an edge field $u$, fix the circuit
+\begin{equation}
+    M(u)=\prod_{e}^{\mathrm{ordered}}
+    \bigl(\gamma_{s(e)}\gamma_{t(e)}\bigr)^{u_e}.
+    \label{cut:pairs}
+\end{equation}
+Here $s(e),t(e)$ denote the initial and final vertices. The exponents are controls in the label basis. Order the gates by a finite periodic coloring of their bounded supports, including the controls. Use multiples of the coloring period for this circuit. Every gate is even and $q(M(u))=\partial_1u$. At fixed labels, reordering the Majoranas and using $\gamma_v^2=1$ reduces the product to the ordered monomial of that degree pattern times a sign.
+
+Set $E_{g,v}=V_{g,v}\gamma_v^{\epsilon_v}$. Each $E_{g,v}$ is even at its block. Thus for a phase function $\Phi_g$ the exact equality is
+\begin{equation}
+    W_g(x)=\exp(2\pi\mathrm{i}\Phi_g(x))
+    \left(\prod_v E_{g,v}(x)\right)M(a(g;x)).
+    \label{cut:physical}
+\end{equation}
+The phase here includes the signs of all reorderings. Locality of this phase follows by dividing the controlled residue by the two displayed circuits. The quotient acts only on the controls and is diagonal with bounded propagation. Conjugating a one-site matrix unit gives the phase difference for changing that label. Hence a mixed anchored difference at two sites farther apart than the propagation range vanishes. The expansion \eqref{den:anchor} on the label sites now writes the phase in $\mathbb{T}$ as a sum of bounded-diameter terms and a constant. The nonconstant terms come from a fixed periodic list, since the local differences do. A volume-dependent constant has no effect on the plane action. In particular the replacement by \eqref{cut:physical} agrees on off-diagonal control matrix units as well as on physical operators.
+
+Choose an anchor site in the support of each nonconstant phase term, compatibly with translation. Keep the terms anchored at vertices of $D$, the $E$ gates there and the pair gates on the edges of $D$, in their original order. This defines $W_{D,g}$, using a consistent choice of the overall scalar. Let $R_E,R_F$ be the projections to the edges and faces of $D$, including the boundary edges. The degree of $W_{D,g}$ is $\partial_1 R_E a(g)$. By \eqref{cut:omega}, at $y=(gh)_A x$ we have
+\begin{align}
+    q(\Omega(g,h);y)
+    &=\partial_1 R_E(\delta a)(g,h;x)
+      =\partial_1 t_D(b(g,h;x)),\\
+    t_D(u)&=R_E\partial_2u-\partial_2R_Fu .
+    \label{cut:boundary}
+\end{align}
+Here $\partial_1\partial_2=0$. Only boundary edges can occur in the chain $t_D(u)$. On each such edge it takes the coefficient of the neighboring exterior face. The buffer includes its controls.
+
+We next construct a circuit for the \emph{whole} defect. Deep in the disk its conjugation is the identity by the plane multiplication law. Far outside it is the identity by the cutoff. These assertions hold on the full graded algebra. An even unitary fixing the complementary algebra pointwise belongs to the local even algebra of the collar, as follows by expanding in homogeneous matrix units. Divide $\Omega(g,h)$ on the right by $M(t_D(\widetilde{b}(g,h)))$. The quotient still has bounded propagation and collar support. At fixed output labels it is a product, up to phase, of even block unitaries. Indeed all factors in \eqref{cut:omega} are products of homogeneous block operators at fixed labels, and \eqref{cut:boundary} cancels the degree at every block. The resulting even implementer at a block can be chosen from its action on the block matrix units. This action depends only on nearby labels by propagation, and determines the implementer up to phase. Use the identity at blocks with trivial action. After dividing by these even controlled gates, the remaining diagonal phase has a bounded-range decomposition by the same mixed-difference argument, now entirely in the collar. A constant phase may be placed on one gate. Thus the defect is literally a product of local diagonal phases, controlled even block gates and the ordered pair circuit, with full index one.
+
+Retain the pair gates on $I$ and the other gates whose anchors project to $I$, assigning a collar site to a nearby boundary vertex. Use the inherited order. Write this restriction as $\Omega_I$. It agrees with the circle circuit away from the ends inside $I$ and acts trivially away from the ends on the complementary arc. For the edge projection $R_I$ its degree is
+\begin{equation}
+    q(\Omega_I(g,h);y)=\partial_1R_I t_D(\widetilde{b}(g,h;y)).
+    \label{cut:idegree}
+\end{equation}
+Define the interval associator in the prescribed order by
+\begin{equation}
+    \Gamma_I=\Omega_I(g,h)\Omega_I(gh,k)
+    \left({}^{g}\Omega_I(h,k)\,\Omega_I(g,hk)\right)^{-1}.
+    \label{cut:assoc}
+\end{equation}
+By \eqref{cut:circle} its conjugation fixes every local generator away from the two endpoint neighborhoods. This uses the light cones of the entire product, including $U_A(g)$ and its inverse. Equations \eqref{cut:conjugate} and \eqref{cut:idegree} give, at $y=(ghk)_A x$,
+\begin{align}
+    q(\Gamma_I;y)
+    &=\partial_1R_I t_D((\delta b)(g,h,k;x))\nonumber\\
+    &=\kappa(g,h,k)(\mathbf{1}_{\ell}+\mathbf{1}_r).
+    \label{cut:enddegree}
+\end{align}
+Indeed the constant face field has zero boundary on the plane and $t_D(\kappa)=\kappa\,\partial_2\mathbf{1}_{F(D)}$ modulo two. On $I$ this is the path from $\ell$ to $r$ with coefficient $\kappa$.
+
+To see the endpoint factors as operators, the circuit $M(\kappa\mathbf{1}_I)$ reduces to $\gamma_{\ell}^{\kappa}\gamma_r^{\kappa}$ times a sign by canceling the two Majoranas at each internal vertex. The sign is fixed by the ordering and the edge orientations. Divide $\Gamma_I$ by this circuit. The quotient is supported on the two endpoint neighborhoods, has bounded propagation and commutes with each neighborhood's parity by \eqref{cut:enddegree}. It preserves each endpoint matrix algebra, since its propagation cannot reach the other end. Its action on the left algebra is inner and fixes local parity, hence has an even implementer there. Removing that implementer leaves an even right operator, including any residual phase. Restoring the Majoranas gives an exact splitting with both endpoint degrees equal to $\kappa$. No reordering sign or phase has been discarded in constructing the interval restriction. This proves \eqref{cut:n3}.
+\end{proof}
+
+The lemma identifies a particular cochain. Comparing to another compatible restriction requires the change-of-choice calculation. In particular it does not assert that the scalar obstruction is independent of the choice that makes the endpoint degrees even.
+
+\subsection{The scalar at the initial endpoint}
+
+For the scalar calculation use the dual placement of the same difference operators. Put a density at the square with lower left corner $v$ and the last lift $b_v=t^v b$ at its vertex $v$. Orient the polygon counterclockwise, and let $\ell$ be the initial endpoint of $I$. Write $\mathrm{e}(u)=\exp(2\pi\mathrm{i}u)$ for $u\in\mathbb{T}$.
+
+\begin{lemma}
+\label{cut:scalar}
+Suppose the residue is scalar as in \eqref{den:exact}, with input phase given by a sum of translates of a local density $d(g;x)$ up to a configuration-independent character. The labels may index graded sectors permuted by the onsite action. Take local $\mathbb{T}$-valued lifts
+\begin{equation}
+    \delta d=\partial_1 a,\qquad
+    \delta a=\partial_2 b,\qquad
+    \delta b=\kappa ,
+    \label{cut:scalarlift}
+\end{equation}
+where $a,b$ have group degrees two and three, and $\kappa$ is independent of space and labels. There are diagonal boundary and interval circuits with even endpoint associators for which \cite[Eq.~(60)]{CK} gives $\Delta_{\ell}=1$ and \cite[Eq.~(57)]{CK} gives $\nu_4=\kappa$ as cochains in $\mathbb{T}$.
+\end{lemma}
+
+\begin{proof}
+Take the disk phase to be $\sum_{v:\,v+[0,1]^2\subset D}d_v(g;x)$, with the same buffer for the onsite action. A character contributes no defect. Formula \eqref{cut:omega} still holds for scalar sectors, since the two onsite products on each input sector agree after the factor $P_A^{\omega(g,h)}$ is extracted. Assign a two-cochain $\alpha_e$ to a directed edge, changing its sign on reversal, by
+\begin{equation}
+    \alpha_{v\to v+e_2}=a_{1,v},
+    \qquad
+    \alpha_{v\to v+e_1}=-a_{2,v}.
+    \label{cut:edge}
+\end{equation}
+The four terms around a square, starting at its bottom edge, sum to
+\begin{equation}
+    -a_{2,v}+a_{1,v+e_1}+a_{2,v+e_2}-a_{1,v}
+    =(\partial_1a)_v .
+\end{equation}
+The two occurrences of each internal edge cancel. Equation \eqref{cut:omega} now gives the exact circle operator and its interval restriction at output $y$,
+\begin{align}
+    \Omega(g,h;y)&=\prod_{e\in\partial D}\mathrm{e}(\widetilde{\alpha}_e(g,h;y)),
+    \nonumber\\
+    \Omega_I(g,h;y)&=\prod_{e\in I}\mathrm{e}(\widetilde{\alpha}_e(g,h;y)).
+    \label{cut:scalarcircle}
+\end{align}
+The gates are diagonal on the labels, and all the required controls, including those at both ends of $I$, undergo the full shifts. Since $\partial_2 b=(-(t_2-1)b,(t_1-1)b)$, on either type of positive edge and hence on its reverse we have
+\begin{equation}
+    \delta\alpha_e=b_{s(e)}-b_{t(e)}.
+\end{equation}
+Conjugation by $U_A(g)$ on diagonal coefficients replaces $y$ by $g_A^{-1}y$. Therefore the exponent in \eqref{cut:assoc} is the sum of \eqref{cut:order} for $\alpha_e$ along $I$. Telescoping gives the splitting
+\begin{align}
+    \Gamma_{\ell}(g,h,k;y)&=\mathrm{e}(\widetilde{b}_{\ell}(g,h,k;y)),
+    \nonumber\\
+    \Gamma_r(g,h,k;y)&=\mathrm{e}(-\widetilde{b}_r(g,h,k;y)).
+    \label{cut:scalargamma}
+\end{align}
+
+Split the product \eqref{cut:scalarcircle} for $\Omega_I(k,j)$ at an interior vertex $m$ into its two arc products $\Omega_L\Omega_R$. On $\Omega_L$ the conjugations by $\Omega_I(g,h)U_A(gh)$ and $U_A(g)U_A(h)$ agree exactly. Both give the same permutation of the labels and the other factors commute with diagonal label operators, including the nonsplit parity multiplier. Their quotient in the prescribed definition is thus $\Delta_{\ell}=1$. In the endpoint identity \eqref{cmp:pentagon} the conjugations by $\Omega_I$ and by its disk conjugates also fix the diagonal factors. Only the conjugation of $\Gamma_{\ell}(h,k,j)$ by $U_A(g)$ shifts its output argument. At $y=(ghkj)_A x$ the additive phase of \cite[Eq.~(57)]{CK} is consequently
+\begin{align}
+    \nu_4(g,h,k,j)
+    &=
+    b_{\ell}(g,h,k;jx)-b_{\ell}(g,h,kj;x)
+    +b_{\ell}(g,hk,j;x)\nonumber\\
+    &\quad -b_{\ell}(gh,k,j;x)+b_{\ell}(h,k,j;x)\nonumber\\
+    &=(\delta b)_{\ell}(g,h,k,j;x)=\kappa(g,h,k,j).
+    \label{cut:nu}
+\end{align}
+This equality in $\mathbb{T}$ fixes the sign for the initial endpoint. Using the terminal endpoint reverses it.
+\end{proof}
+
+\begin{remark}
+Even before removing the weak classes, a constant term $c=(c_1,c_2)$ in $\delta a=\partial_2 b+c$ only adds a scalar to the interval exponent. It is the sum of $c_1$ on upward edges and $-c_2$ on rightward edges, with opposite signs on reversed edges. It can be assigned to the initial endpoint. Its coboundary vanishes since $\delta c=0$, so \eqref{cut:nu} is unchanged.
+\end{remark}

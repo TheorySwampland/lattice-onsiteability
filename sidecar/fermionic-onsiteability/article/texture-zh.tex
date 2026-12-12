@@ -1,0 +1,146 @@
+\section{实现标量位移的 Majorana 电路}
+\label{tex:texture}
+
+标量位移有两个符号来源。其一是交换共用一个三角形的两对 Majorana 算符，其二是截面提升元作用于单个 Majorana 算符。适当选定门的相位后，这两个符号都可以写成输入标签的局域函数。
+
+\subsection{Majorana 对门的乘法次序}
+
+在周期方格上，沿西南至东北的对角线把每个方格分成两个三角形。两个三角形都以西南角为 $0$，东北角为 $2$。顶点 $1$ 位于东南角的三角形记为 $+$ 型，位于西北角的记为 $-$ 型。这样，相邻三角形在公共边上诱导的顶点次序一致。以 $\mathrm{d}$ 表示取值于 $\mathbb{Z}_{2}$ 的空间上链微分，于是
+\begin{equation*}
+    (\mathrm{d}t)_{ij}=t_i+t_j,
+    \qquad
+    (\mathrm{d}u)_{\sigma}=u_{01}+u_{12}+u_{02}.
+\end{equation*}
+三角形内各边的下标均采用上述局部编号。
+
+在每个三角形 $\sigma$ 上放置一个 Majorana 算符 $\gamma_{\sigma}$。每条边 $e$ 两侧各有一个 $+$ 型和一个 $-$ 型三角形，分别记为 $\sigma_{+}(e),\sigma_{-}(e)$。令
+\begin{equation*}
+    E_e=\mathrm{i}\gamma_{\sigma_{+}(e)}\gamma_{\sigma_{-}(e)}.
+\end{equation*}
+以 $\mathcal{T}_{+}$ 表示 $+$ 型三角形的集合，以 $H,V,D$ 分别表示水平边、竖直边和对角边的集合。对边上的场 $u$ 定义有序乘积
+\begin{equation}
+    \mathcal{C}(u)=
+    (-1)^{\sum_{\sigma\in\mathcal{T}_{+}}u_{01}u_{12}}
+    \left(\prod_{e\in H}E_e^{u_e}\right)
+    \left(\prod_{e\in V}E_e^{u_e}\right)
+    \left(\prod_{e\in D}E_e^{u_e}\right).
+    \label{tex:pair-order}
+\end{equation}
+每对括号中的各门作用于互不相交的 Majorana 算符对。最前面的符号按方格分解，每个方格的符号可以并入其对角边上的受控门。
+
+\begin{lemma}
+\label{tex:pair-law}
+在每个充分大的正方形环面上，乘法律为
+\begin{align*}
+    \mathcal{C}(u)\mathcal{C}(v)&=(-1)^{B(u,v)}\mathcal{C}(u+v),\\
+    B(u,v)&=\sum_{\sigma}\bigl(u_{01}v_{12}+u_{02}(\mathrm{d}v)_{\sigma}\bigr).
+\end{align*}
+对任意顶点场 $t$，有
+\begin{equation}
+    \mathcal{C}(\mathrm{d}t)=1,
+    \qquad
+    \mathcal{C}(u+\mathrm{d}t)
+    =(-1)^{\sum_{\sigma}(\mathrm{d}u)_{\sigma}t_2}\mathcal{C}(u).
+    \label{tex:gradient}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+每个 $E_e$ 的平方为 $1$。两个不同的对门反对易，当且仅当它们共用一个三角形。将两个乘积中的因子按边的类型归并时，$v$ 的水平边因子要越过 $u$ 的竖直边和对角边因子，$v$ 的竖直边因子要越过 $u$ 的对角边因子。因此每个三角形对符号指数的贡献为
+\begin{equation*}
+    u_Vv_H+u_D(v_H+v_V),
+\end{equation*}
+其中下标选取三角形的相应边。对 $+$ 型三角形，式~\eqref{tex:pair-order} 的前置符号额外贡献 $u_{01}v_{12}+u_{12}v_{01}$。由此两种三角形的第一项都可写成 $u_{01}v_{12}$。又因每条对角边恰好出现两次，给每个三角形加上 $u_{02}v_{02}$ 不改变总和，所得即为 $B$。
+
+当 $v=\mathrm{d}t$ 时，$B$ 的第二项消失，故
+\begin{equation*}
+    B(u,\mathrm{d}t)=\sum_{\sigma}u_{01}(t_1+t_2)
+    =\sum_{\sigma}(\mathrm{d}u)_{\sigma}t_2.
+\end{equation*}
+最后两个和式之差等于对每个三角形的三条有序边求和 $u_{ij}t_j$，每条边恰好计入两次。
+
+在 $\mathcal{C}(u)$ 中，$\gamma_{\sigma}$ 出现次数的奇偶性为 $(\mathrm{d}u)_{\sigma}$，故 $\mathcal{C}(\mathrm{d}t)$ 是标量。由 $B(\mathrm{d}t,\mathrm{d}t')=0$ 可知，这个标量是顶点场加法群的特征标。由平移对称性，它在各单点示性函数上的取值是同一个符号。这个符号也与环面大小无关，因为单点示性函数对应的乘积只涉及该顶点的星形邻域，在每个充分大的环面上都由相同次序的 Clifford 生成元给出。在边长为奇数的环面上，对所有单点示性函数的取值相乘得到 $\mathcal{C}(\mathrm{d}1)=1$，其中共有奇数个相同的符号。因此这个符号在所有充分大的环面上均为 $+1$。再由乘法律即得式~\eqref{tex:gradient}。
+\end{proof}
+
+\subsection{输入标签上的相位}
+
+\begin{theorem}
+\label{tex:realization}
+对任意 $\chi\in Z^{2}(G,\mathbb{Z}_{2})$，存在允许的现场辅助表示 $R$ 和偶的周期有限深电路 $C$，使得对每个 $a\in G_f$，$C^{\dagger}R(a)C$ 与 $R(a)$ 仅相差一个作用在玻色输入标签上的相位。该相位对 $a$ 的依赖经由 $g=\bar{a}$，具有有限程密度，其强类为
+\begin{equation*}
+    T_{\omega}[\chi]
+    =\left[\tfrac{1}{2}\bigl(\chi\smile\chi+\omega\smile\chi\bigr)\right]
+    \in H^{4}(G,\mathbb{T}).
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+在每个顶点放置标签为 $b_i$ 的普通 $G$ 正则表示寄存器，在每个三角形放置一个 $G_f$ 分次正则表示寄存器。后者取基
+\begin{equation*}
+    \lvert c,\varepsilon\rangle
+    =\frac{\lvert s(c)\rangle+(-1)^{\varepsilon}\lvert p s(c)\rangle}{\sqrt{2}},
+    \qquad c\in G,\quad \varepsilon\in\mathbb{Z}_{2}.
+\end{equation*}
+局域宇称由 $p$ 作用给出，本征值为 $(-1)^{\varepsilon}$，且
+\begin{equation*}
+    R_{\sigma}(s(g))\lvert c,\varepsilon\rangle
+    =(-1)^{\varepsilon\omega(g,c)}\lvert gc,\varepsilon\rangle.
+\end{equation*}
+两类寄存器都具有偶的不变均匀叠加态，三角形上的叠加取在 $\varepsilon=0$ 扇区。以 $R$ 表示乘积作用。在分次张量积中，局域翻转 $\varepsilon$ 的奇算符即为 $\gamma_{\sigma}$。记玻色标签为 $x=(\boldsymbol{b},\boldsymbol{c})$，相应的联合投影为 $\Pi_x$。特别地，各 $c_{\sigma}$ 与顶点标签相互独立。
+
+令
+\begin{align*}
+    \zeta_{ij}(\boldsymbol{b})&=\chi(b_i,b_i^{-1}b_j),
+    & t_g(b)&=\chi(g,b),\\
+    z_{\sigma}(\boldsymbol{b})&=\chi(b_0^{-1}b_1,b_1^{-1}b_2),
+    & \eta_g(c)&=\omega(g,c).
+\end{align*}
+分别在 $(b_0,b_0^{-1}b_1,b_1^{-1}b_2)$ 和 $(g,b_i,b_i^{-1}b_j)$ 上应用 $\delta\chi=0$，得到下列前两个等式。第三个等式来自相对标签对同时左乘的不变性。
+\begin{equation*}
+    \mathrm{d}\zeta=z,
+    \qquad
+    \zeta(g\boldsymbol{b})=\zeta(\boldsymbol{b})+\mathrm{d}t_g(\boldsymbol{b}),
+    \qquad
+    z(g\boldsymbol{b})=z(\boldsymbol{b}).
+\end{equation*}
+其中 $t_g(\boldsymbol{b})$ 是在顶点 $i$ 处取值 $t_g(b_i)$ 的场。取
+\begin{equation*}
+    C=\sum_x\mathcal{C}(\zeta(\boldsymbol{b}))\Pi_x.
+\end{equation*}
+式~\eqref{tex:pair-order} 用局域控制的偶 Majorana 对门实现此酉算符。同类边上的受控门彼此对易，故可用固定的周期着色将控制区域重叠的门安排在不同层，乘积保持不变。引理~\ref{tex:pair-law} 中用于计算局域符号的奇数边长环面与着色周期无关。
+
+在输入扇区 $\Pi_x$ 上，将 $R(s(g))$ 移过三角形 $\sigma$ 上的一个 Majorana 算符会产生符号 $(-1)^{\eta_g(c_{\sigma})}$。每个 Majorana 算符出现次数的奇偶性为 $z_{\sigma}$。余下的对门乘积为 $\mathcal{C}(\zeta(g\boldsymbol{b}))^{\dagger}\mathcal{C}(\zeta(\boldsymbol{b}))$，其符号由式~\eqref{tex:gradient} 给出。由于 $C$ 与总宇称对易，对 $g$ 的任一提升元 $a$ 都有精确等式
+\begin{align}
+    C^{\dagger}R(a)C\Pi_x
+    &=\exp\left(2\pi\mathrm{i}\sum_Q f_Q(g;x)\right)R(a)\Pi_x,
+    \notag\\
+    f_Q(g;x)&=\tfrac{1}{2}\sum_{\sigma\subset Q}z_{\sigma}
+    \bigl(t_g(b_2)+\eta_g(c_{\sigma})\bigr).
+    \label{tex:phase}
+\end{align}
+这里 $Q$ 遍历所有方格，乘以 $\tfrac{1}{2}$ 表示嵌入 $\mathbb{Z}_{2}\hookrightarrow\mathbb{T}$。独立的标签 $c_{\sigma}$ 保留了非分裂扩张中截面带来的符号。整个相位与所有费米子占据数无关。
+
+为计算这个相位的强类，令 $\lambda=\chi+\omega$。按输入标签约定，$(\delta t)(g,h;b)=\chi(g,h)$ 且 $(\delta\eta)(g,h;c)=\omega(g,h)$。于是
+\begin{align*}
+    (\delta f_Q)(g,h;x)
+    &=\tfrac{1}{2}\lambda(g,h)\sum_{\sigma\subset Q}z_{\sigma}
+    =\sum_{ij\subset\partial Q} A_{ij}(g,h;x),\\
+    A_{ij}(g,h;x)&=\tfrac{1}{2}\lambda(g,h)\zeta_{ij}.
+\end{align*}
+方格内部的对角边已经相消。各项的二倍均为零，故上式的边界和也等于定向边界和。定义顶点上链
+\begin{equation*}
+    F_i(g,h,k;x)=\tfrac{1}{2}\lambda(g,h)t_k(b_i).
+\end{equation*}
+接连计算边和顶点的群上链微分，利用 $\delta\lambda=0$ 得
+\begin{align*}
+    (\delta A_{ij})(g,h,k;x)
+    &=\tfrac{1}{2}\lambda(g,h)
+    \bigl(\zeta_{ij}(k\boldsymbol{b})+\zeta_{ij}(\boldsymbol{b})\bigr)\\
+    &=F_j(g,h,k;x)-F_i(g,h,k;x),\\
+    (\delta F_i)(g,h,k,l;x)
+    &=\tfrac{1}{2}\lambda(g,h)
+    \bigl(t_k(lb_i)+t_{kl}(b_i)+t_l(b_i)\bigr)\\
+    &=\tfrac{1}{2}\lambda(g,h)\chi(k,l).
+\end{align*}
+为与式~\eqref{den:lift} 的空间映射对应，取方格 $Q$ 的西南顶点 $v$，将边系数依次排成 $(A_{v,v+e_2},A_{v,v+e_1})$。这对系数的散度是 $\delta f_Q$，又因 $-F_v=F_v$，它的群上链微分是 $\partial_{2}F_v$。所以弱项均为零，常值的 $\delta F_v$ 代表 $T_{\omega}[\chi]$。
+\end{proof}

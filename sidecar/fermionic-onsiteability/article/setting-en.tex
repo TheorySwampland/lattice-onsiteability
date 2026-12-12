@@ -1,0 +1,73 @@
+\section{The question and the criterion}\label{set:section}
+
+A finite internal symmetry can be represented exactly by local gates while its restriction to a disk fails to multiply near the boundary. Correcting the information flow there is the first step. It does not specify how to cut the corrected operators on an arc. Even after the associators at the ends of the arc have been made even, two such choices can give different scalar classes. The difference is visible on a lattice carrying an onsite symmetry.
+
+We consider the periodic finite-volume question of \cite[Problem~96]{Atlas}, inspired by Chavda and Kobayashi \cite[Sec.~8, Conjecture~1]{CK}. Our purpose is to give a constructive argument for the equivalence under an explicit convention for collar matrices. Necessity, the criterion for periodic scalar actions, and the reduction of general actions will be proved separately. The last reduction is the proposed completeness argument. The precise scope of the claim depends on when the collar matrices can be introduced.
+
+\subsection{The periodic system}\label{set:system}
+
+Write $G=G_b$, and fix a central extension of finite groups
+\begin{equation*}
+  1\longrightarrow\langle p\rangle\longrightarrow G_f
+    \xrightarrow{\ \pi\ } G\longrightarrow 1,\qquad |p|=2.
+\end{equation*}
+Write $\bar h=\pi(h)$ and fix a section $s$ with $s(1)=1$. Thus
+$s(g)s(h)=p^{\omega(g,h)}s(gh)$, with $\omega\in Z^2(G,\mathbb{Z}_2)$.
+We use additive phases $\mathbb{T}=\mathbb{R}/\mathbb{Z}$ and trivial coefficient actions unless specified otherwise. A group coboundary on functions of input labels is written with the last argument acting first. Its convention is fixed explicitly in Section~\ref{den:section}. The resulting cohomology is ordinary group cohomology.
+
+Each site of $\mathbb{Z}^{2}$ carries a finite number, possibly zero, of complex fermion modes and a nonzero finite-dimensional bosonic space. The pattern has square period $q$. On a finite region the algebra is the full complex matrix algebra of the graded tensor product. Degrees $|X|\in\mathbb{Z}_2$ are taken with respect to fermion parity. Homogeneous operators on disjoint sites satisfy $XY=(-1)^{|X||Y|}YX$. We use the entire algebra, in particular the odd matrix units. One convenient basis is the product in fixed order of the four units $1-a^\dagger a,a,a^\dagger,a^\dagger a$ per mode and the bosonic matrix units. Each product sends precisely one occupation basis vector to another with coefficient $\pm1$, annihilating the others. It is therefore a full matrix-unit basis up to signs. In squared trace overlaps these signs cancel, as do the common normalization factors from the trace and the two bases.
+
+A gate is an even unitary on a finite support. In a circuit the supports of gates in one layer are disjoint. Each $h\in G_f$ has one fixed periodic list of such layers with bounded depth and gate diameter. Offsets in a gate may cross a cell boundary. On $\Lambda_L=(\mathbb{Z}/L\mathbb{Z})^2$ one reduces all generator addresses modulo $L$, keeping their order, coefficients and phases. There is no twist. For every sufficiently large $L$ divisible by $q$ we require literal equalities
+\begin{equation}\label{set:input}
+   U_L(h)U_L(k)=U_L(hk),\qquad U_L(1)=1,\qquad U_L(p)=P_L .
+\end{equation}
+The automorphism $\alpha_h$ on the plane is obtained from these rules. On finite supports, each layer expands the support by at most its gate diameter. A finite list of successive actions, including inverses, hence agrees exactly with the torus action once the entire light cone embeds without wraparound. This proves the group law on local operators and the grading action of $p$. Isometry and the inverse extend the action uniquely to the norm completion.
+
+\begin{definition}[Stable onsiteability]\label{set:stable}
+Let $\mathsf{S}(U)$ mean that there exist a multiple $q'$ of $q$, a threshold and a single finite bound such that for every $L$ above the threshold divisible by $q'$ one can choose a partition into blocks, ancillary spaces $K_x$ per block, and an even circuit $W_L$ with
+\begin{equation}\label{set:target}
+ W_L\left(U_L(h)\widehat{\otimes}\bigotimes_x v_x(h)\right)W_L^\dagger
+      =\bigotimes_x u_x(h)\qquad (h\in G_f).
+\end{equation}
+The bound controls block diameter, ancillary dimension, circuit depth and gate diameter. The extra spaces are made of complex modes and bosonic qudits. The $v_x$ on them and the $u_x$ on the enlarged blocks are honest even representations with $p$ equal to the respective full parities. Each $v_x$ admits an even fixed unit vector. The partition, the representations and the circuit can depend on $L$. The same choices work for all $h$. There is no translation or symmetry constraint on $W_L$.
+\end{definition}
+
+\subsection{The two uses of stabilization}\label{set:regular}
+
+For \eqref{set:target} a bosonic regular $G$ register is allowed. So is the graded left regular representation of $G_f$ on $K=\mathbb{C}[G_f]$ with parity $L_p$. It has an even fixed uniform vector and $|G|$ states in each sector, hence can be made with one complex mode and one bosonic register. For any finite graded space $H$, the sectors of $H\widehat{\otimes}K$ have equal dimension $(\dim H)|G|$. Transporting $\dim H$ regular copies by a graded unitary therefore gives a reference onsite representation on this enlarged site. Only $K$ has to be added to the input. This works for nonsplit extensions without giving any extra fermion a trivial action of $p$.
+
+For \emph{testing} the original action we use the following collar convention. A disk is a large Euclidean disk with arbitrary center and radius. Its active sites may differ from its lattice points within a uniformly bounded collar. At active sites of the collar one may include additional bounded matrix factors, made of complex modes and bosonic registers, already when choosing the disk lifts. They are included in the effective disk parity $P_D$. There are no additional bulk degrees of freedom in this test. All disk operators and the gates of their subsequent restrictions are supported in the active algebra. The annular coordinates are projected arclength, and bounded changes of cut positions or of the collar width are allowed. This specifies what we mean by ordinary stabilized fermionic restriction data, also on a lattice initially having no modes. No independent symmetry with an inverse index is supplied.
+
+\begin{definition}[Compatible vanishing]\label{set:zero}
+Write $\mathsf{Z}_{\mathrm{col}}(\alpha)$ for the following condition. One bound is fixed before choosing a disk. For each sufficiently large disk choose even unitaries $U_D(g)$ of uniformly bounded forward and inverse propagation, inducing $\alpha_{s(g)}$ sufficiently far inside and fixing the far exterior. A locality-preserving automorphism with such strict propagation is called a quantum cellular automaton (QCA). We require no uniform circuit decomposition of the disk unitary. Choose, for all $g,h$ at once, the defects and representatives below.
+\begin{enumerate}
+    \item The relation $U_D(g)U_D(h)=\Omega_{g,h}P_D^{\omega(g,h)}U_D(gh)$ defines the boundary operator. Its full fermionic index is one, and it has a chosen even bounded-depth collar circuit representative, with its phase included. In the group $F=\mathbb{Q}_{>0}\cup\sqrt{2}\,\mathbb{Q}_{>0}$ the coset modulo $\mathbb{Q}_{>0}$ gives $n_2$, and after its removal the rational value gives $\nu_2$.
+    \item For each oriented arc $I$ with both $I$ and its complement sufficiently long, truncate those circuits, allowing multiplication by localized homogeneous endpoint factors of equal degree. The resulting even interval circuits $Q_{g,h}$ must admit the factorization in \eqref{cmp:delta}. Choose endpoint factors of the associator \eqref{cmp:gamma} so that $n_3$, the degree at the initial end, is zero for every triple.
+    \item With those same choices, the discrepancy $\Delta$ at the initial end is fixed by the half-interval rule \eqref{cmp:delta}. Require the scalar $\nu_4$ of \eqref{cmp:pentagon}--\eqref{cmp:scalar} to be a coboundary. Equivalently, rephase the initial associator by one scalar three-cochain and the terminal one by its inverse so that the initial pentagon holds exactly.
+\end{enumerate}
+The common bound covers propagation, collars, local dimensions, circuit depths, gate diameters and endpoint neighborhoods. The cuts are separated by more than the light cones used, with a bounded overlap at the interior split. The order of choice is
+\begin{equation*}
+   \exists\,\text{bounds}\quad\forall D\quad
+   \exists\,\text{disk and boundary data}\quad
+   \forall I\quad\exists\,\text{interval and endpoint data}.
+\end{equation*}
+There is no assumption of translation covariance of these choices on different disks.
+\end{definition}
+
+\begin{theorem}[Circuit criterion under the collar convention]\label{set:main}
+For the periodic families of \eqref{set:input}, with the two stabilizations specified above,
+\begin{equation}\label{set:criterion}
+     \mathsf{Z}_{\mathrm{col}}(\alpha)\quad\Longleftrightarrow\quad\mathsf{S}(U).
+\end{equation}
+The forward construction uses a fixed periodic circuit and periodic ancillary input after enlarging the period. A character at one target site may depend on the volume. In the reverse direction even the disk lifts can be chosen as sections of genuine local representations.
+\end{theorem}
+
+The restriction clause in \cite{Atlas} allows ordinary stabilization of boundary circuit representatives. Equation \eqref{set:criterion} specifies that these matrices are available in the active collar at the disk stage. For a stricter test that allows them only after computing the defects on the original sites, our forward implication still applies whenever that test supplies data of Definition~\ref{set:zero}. The reverse argument leaves collar factors and does not establish that stricter assertion. Likewise an even unitary extending across a partially counted parity boundary need not commute with that parity. We use the full active parity throughout.
+
+\subsection{What has to be matched}\label{set:road}
+
+Necessity uses one torus per disk (Section~\ref{nec:section}). The scalar problem by itself has a local cohomology solution (Section~\ref{den:section}). For the general direction we need a finite-edge index calculus (Section~\ref{idx:sec}) and a comparison of the same endpoints under changes of lifts (Section~\ref{cmp:section}). We build square restrictions and remove the face and edge operators in Sections~\ref{sq:section} and~\ref{sew:section}. Section~\ref{cut:section} identifies the surviving classes by literal cutoffs. Section~\ref{tex:texture} realizes the scalar ambiguity by an even circuit. Section~\ref{end:section} assembles the proof and gives an example where this ambiguity is nonzero.
+
+Chavda and Kobayashi give the restriction hierarchy and a one-dimensional split-extension result \cite{CK}. The spin-chain theorem of Seifnashri and Shirley \cite{SS} is also one dimensional. Shirley, Zhang, Ji and Levin \cite{SZJL} show why rational transport cannot be omitted. We use their restriction freedom, without adjoining an inverse-index action. The bosonic endpoint calculation of Kawagoe and Shirley \cite{KS} motivates the two-end comparison below. The index methods come from \cite{GNVW,FPPV,KLH}. In particular the decomposition of an individual two-dimensional fermionic QCA in \cite{KLH} does not by itself conjugate a whole group by one circuit. We assume exact circuit inputs and will not use that decomposition.
+
+Our claim concerns the stated periodic problem. It does not identify lattice triviality with a continuum equivalence such as $n_2\sim n_2+\omega$. The distinction between a symmetric short-range-entangled state and an invertible phase is important for nonsplit symmetry \cite{CK,KIS}. Other related settings include crystalline bosonic actions \cite{YK}, a categorical analysis in one spatial dimension \cite{KT}, nonlocal relocalization of Dirac symmetries \cite{Su} and a specific boundary condition in a fermionic Villain model \cite{NTW}. They have different locality, dimension or symmetry hypotheses.

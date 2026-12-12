@@ -1,0 +1,95 @@
+\section{Periodic reduction to vertex operators}\label{sew:section}
+
+We now use the square restrictions on all compatible tori. This construction uses the first two layers only. It leaves a local parity problem and a scalar problem, and does not prescribe which choices should solve either of them.
+
+\subsection{Controlled conjugation}
+
+Call the enlarged physical action $A$. As in Section~\ref{set:regular}, add a graded regular register to each site if needed and choose an honest onsite reference $R$ on this same physical space, with $R(p)=A(p)=P$. Tensor the face restrictions with the corresponding new onsite actions. Separately put one bosonic regular $G$ register at each face center, with simultaneous shift $x\mapsto gx$ of the face labels. We suppress these registers in physical operators. At fixed labels $x=(x_f)_f$, an even controlled change of basis $C(x)$ gives the residue
+\begin{equation}\label{sew:residue}
+    S_g(x)=C(gx)^{-1} A(s(g)) C(x) R(s(g))^{-1}.
+\end{equation}
+In the new basis the action sends $\lvert\xi,x\rangle$ to $\lvert S_g(x)R(s(g))\xi,gx\rangle$. The ambiguity between the two lifts of $g$ cancels since $C$ is even. With $\rho_g=\operatorname{Ad}_{R(s(g))}$ one has the exact identity
+\begin{equation}\label{sew:law}
+    S_g(hx)\rho_g(S_h(x))=S_{gh}(x).
+\end{equation}
+The powers of $P$ introduced by the two section multipliers cancel. On even operators $\rho$ is a $G$-action.
+
+Take first
+\begin{equation}\label{sew:face}
+    C_0(x)=\prod_f V_f(x_f)R_f(s(x_f))^{-1},
+    \qquad B_g=\prod_f V_f(g),\qquad E_g=A(s(g)) B_g^{-1},
+\end{equation}
+where $R_f$ is the onsite product over $f$. Disjointness of the faces is essential here. By \eqref{sq:face},
+\begin{align}
+    B_g C_0(x) R(s(g))^{-1}
+       &=\left(\prod_f\Omega^f_{g,x_f}\right)C_0(gx),\nonumber\\
+    S_g^{0}(x)
+       &=C_0(gx)^{-1}\left(E_g\prod_f\Omega^f_{g,x_f}\right) C_0(gx).
+       \label{sew:factor}
+\end{align}
+In the first line $P_f^{\omega(g,x_f)}$ cancels exactly against the parity multiplier in $R_f(s(g))R_f(s(x_f))$. The formula places the entire physical residue in a bounded neighborhood of the union of the edges. Its two propagation bounds, at fixed labels, are independent of $M$. In the interior of an edge, only the two adjacent labels are read, even if a particular implementing unitary has a scalar depending on other labels. In statements about such an interior we compare the actions on every local operator, including odd ones.
+
+\begin{lemma}[The interior of a seam]\label{sew:seam}
+Each interior cut of a sufficiently long edge, outside a fixed endpoint margin, has full index one for $S_g^{0}(x)$. The margin and the propagation bounds can be chosen before $M$.
+\end{lemma}
+
+\begin{proof}
+The product of the raw face restrictions omits just the gates crossing a face boundary. Thus
+\begin{equation*}
+    E_g=\left(A(s(g))\Bigl(\prod_f T_f(g)\Bigr)^{-1}\right)
+         \prod_f Y_f(g)^{-1}.
+\end{equation*}
+The first parenthesis is a circuit on a fixed thickening of the edges. To see this, split each layer into the retained and omitted gates. In the quotient of full and retained prefixes, adding a layer conjugates the previous quotient by the retained layer and multiplies by the omitted gates. Conjugating a gate enlarges its support by at most that layer's range. Gates from a single layer still commute after conjugation, and coloring their enlarged supports costs bounded depth. Iteration proves the assertion. In particular a cut far from a branch sees a strip circuit with index one. In the second product only two shifts meet such a cut. The positive direction along one square is the negative direction along its neighbor. Their indices cancel, including the Majorana factor. Thus $I(E_g)=1$ there.
+
+Each adjacent $\Omega^f_{g,x_f}$ has index one by Lemma~\ref{sq:tile}, in either orientation. Conjugation in \eqref{sew:factor} first uses perimeter QCAs and then ordinary gate truncations and onsite operators, all of which preserve the index by Lemma~\ref{idx:product}. This computation requires only a finite number of strip enlargements and cut neighborhoods. Their sizes depend on the initial gates and the fixed list of shifts. No decomposition of an arbitrary half-plane QCA has been assumed.
+\end{proof}
+
+\subsection{Removing the open edges}
+
+For each oriented edge fix an order of the two neighboring faces, by translation. For adjacent labels $(a,b)$, write $S_g^{0}(a,b)$ for the induced local action far from the ends, implemented using any extension of these labels. Define there
+\begin{equation}\label{sew:edge}
+    F_e(a,b)=S_a^{0}(1,a^{-1}b).
+\end{equation}
+Using \eqref{sew:law} with $h=a$ gives
+\begin{equation}\label{sew:edgeprimitive}
+    F_e(ga,gb)=S_g^{0}(a,b)\,\rho_g(F_e(a,b)).
+\end{equation}
+These equalities of local actions are read after allowing room for each composition. They follow from a common extension of $(1,a^{-1}b)$, since the other labels do not affect the required operators. We use freeness here to specify a single starting point on each orbit of pairs.
+
+We detail the order of scale choices. First take a strip width and an endpoint margin $m$ containing the neighborhoods in Lemma~\ref{sew:seam}. Enlarge $m$ to dominate the strip width as well. Take a common column bound $r\geq 1$ for the forward and inverse propagation on that strip. Enlarge the terminal margin, if necessary, so distinct open strips are disjoint. There are only two orientations and finitely many ordered label pairs. By Theorem~\ref{idx:circuit} a window of length at least $12r$ in any such strip has an even representative of depth two, using gates of length at most $4r$ and missing at most $5r$ at either end. Provide its balanced factor by an independent graded regular register at each column, extending $A$ and $R$ by the very same onsite action. The residue then extends by the identity. One can allocate a copy at every site and use only the indicated columns. All these bounds precede the choice of $M$.
+
+In particular the physical propagation bound for the product in \eqref{sew:edgeprimitive} and for its cancellation is fixed. Choose a number $b_0$ exceeding $m+12r$ plus the sum of the physical propagation bounds in that product and in the transformed residue below, measured in lattice units and including the transverse widths. Only now fix a multiple $M$ of $q$ larger than $10b_0$ and all preceding thresholds. The arguments apply to an $n$ by $n$ array of faces for every sufficiently large integer $n$. A single large auxiliary torus with the chosen $M$ suffices to select the finite list of edge representatives. The same list works on every other such torus by exact agreement of all the local input rules.
+
+Use the representatives as controlled gates with controls $(a,b)$ on their two faces. Pad each circuit to the same layers, and serialize the finitely many alternatives if necessary. The controls are read without being changed. The central physical strips are disjoint, so their products at fixed labels commute. Write $C_1(x)$ for their product. In the basis $C_0 C_1$ the residue is
+\begin{equation}\label{sew:vertexres}
+    S_g^{1}(x)=C_1(gx)^{-1} S_g^{0}(x)\rho_g(C_1(x)).
+\end{equation}
+Equation \eqref{sew:edgeprimitive} makes its action trivial on the open strip outside the endpoint margins. It remains trivial off the enlarged strips by support. Hence it is supported on disjoint vertex neighborhoods of radius $b_0$, separated by more than its fixed-label propagation. This use of the depth-two representative would fail for an arbitrary gate spanning a whole edge.
+
+\subsection{The signs at separated vertices}
+
+\begin{theorem}[Vertex reduction]\label{sew:reduction}
+Under the hypothesis of Lemma~\ref{sq:transfer}, the stabilized action has, after one periodic even change of basis, the form \eqref{sew:residue} with
+\begin{equation}\label{sew:vertex}
+    S_g^{1}(x)=\phi_g(x)\prod_v V_{g,v}(x),
+    \qquad \phi_g(x)\in U(1).
+\end{equation}
+Each $V_{g,v}$ is a homogeneous unitary on one vertex neighborhood and depends on a fixed finite tuple of labels near it. The order of the product may be fixed arbitrarily, with the corresponding phase. The degrees $\epsilon_v(g;x)$ obey
+\begin{equation}\label{sew:degrees}
+    \epsilon_v(g;hx)+\epsilon_v(h;x)=\epsilon_v(gh;x),
+    \qquad \sum_v\epsilon_v(g;x)=0\pmod{2}
+\end{equation}
+on all sufficiently large compatible tori. The functions at the vertices are translates of a finite list, independent of the torus.
+\end{theorem}
+
+\begin{proof}
+The residue is even and fixes every local algebra outside the vertex neighborhoods. Its action preserves each vertex algebra separately. Indeed the image lies in the union by graded commutation with the exterior and cannot reach a second neighborhood by propagation. On the full matrix algebra at $v$ choose a homogeneous implementer $J_v$ of this action, of degree $\epsilon_v$. Its action on $P_v$ is multiplication by $(-1)^{\epsilon_v}$. Applying \eqref{sew:law} to $P_v$ gives the first identity in \eqref{sew:degrees}, since $\rho_g$ fixes $P_v$. Applying the even residue to total parity gives the second.
+
+The factors to use in the product are
+\begin{equation*}
+    V_{g,v}=J_v P_v^{\epsilon_v}.
+\end{equation*}
+Indeed on a homogeneous operator at $v$ of degree $j$, the other factors contribute $(-1)^{j\sum_{w\ne v}\epsilon_w}=(-1)^{j\epsilon_v}$. The local $P_v^{\epsilon_v}$ supplies the same sign a second time. Thus the product has exactly the right action, including on odd operators. Its quotient by the residue is scalar by fullness. All chosen implementers may be tabulated by the action on local matrix units. Their dependence on $x$ is local, because fixed-label propagation and the label neighborhoods of individual gates are bounded. The scalar in \eqref{sew:vertex} is left undetermined.
+
+To justify periodicity also for the controlled operators, note that each face choice is one even gate of diameter $O(M)$ when its control is included. Each edge gate reads two centers at distance $O(M)$ and there are only finitely many gates per edge for fixed $M$. A periodic schedule is obtained by separating gate types and then coloring translates of each type by the two coordinates modulo an integer larger than the support diameter in cells. This changes the period by a fixed factor, and preserves the order of noncommuting gates. The same observation applies below to paired Majorana gates and to diagonal gates. On all multiples of the new period the schedules descend without any boundary choice. Their full controlled propagation is now bounded independently of $n$. The much smaller physical bounds at fixed labels were needed only to obtain the separation before $M$ was fixed.
+\end{proof}

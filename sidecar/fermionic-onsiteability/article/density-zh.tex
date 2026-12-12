@@ -1,0 +1,171 @@
+\section{局域密度与环面相位的精确恢复}\label{den:section}
+
+对整个构型上的相位求原函数，所得函数可能同时依赖所有格点。要用局域电路消去相位，原函数必须能由一个有限窗口内的函数平移求和得到。本节在这个较小的函数空间中计算障碍，并保留每个环面上的常数相位。
+
+\subsection{空间差分}
+
+设 $X$ 为非空有限自由 $G$-集。对任意有限标签集，在每个单元添置一个玻色正则表示寄存器，令 $G$ 对原标签与寄存器标签同时作用，所得标签集便是自由的。寄存器中的均匀叠加态为不变向量。设 $B$ 为带平凡 $G$-作用的阿贝尔群。计算奇偶性时取 $B=\mathbb{Z}_{2}$，计算相位时取 $B=\mathbb{T}=\mathbb{R}/\mathbb{Z}$。记
+\begin{equation*}
+\mathcal{F}_{B}=\bigcup_{S\Subset\mathbb{Z}^{2}}\operatorname{Map}(X^{S},B),
+\qquad
+\mathcal{M}_{B}=\mathcal{F}_{B}/B.
+\end{equation*}
+其中嵌入映射忽略新增坐标。有限支撑指函数所读取的格点只有有限多个。记 $t^{v}f(x)=f((x_{u+v})_{u})$、$t_{i}=t^{e_{i}}$、$\nabla_{i}=t_{i}-1$。这些平移与输入标签函数上的右作用 $(f\cdot g)(x)=f(gx)$ 对易。特别地，$\delta f(g;x)=f(gx)-f(x)$，$\delta a(g,h;x)=a(g;hx)+a(h;x)-a(gh;x)$。
+
+\begin{definition}\label{den:module}
+定义空间差分映射及相应的模
+\begin{align*}
+\partial_{1}(a_{1},a_{2})&=\nabla_{1}a_{1}+\nabla_{2}a_{2},
+&
+\partial_{2}b&=(-\nabla_{2}b,\nabla_{1}b),\\
+\mathcal{D}_{B}&=\partial_{1}(\mathcal{F}_{B}^{2}),
+&
+\mathcal{Q}_{B}&=\mathcal{F}_{B}/\mathcal{D}_{B}.
+\end{align*}
+对两个方向的周期均为 $n$ 的构型，将 $t^{v}f$ 作用于该构型的周期延拓，再对环面的 $n^{2}$ 个单元求和，记为 $S_{n}f$。
+\end{definition}
+
+\begin{lemma}\label{den:spatial}
+若对每个充分大的 $n$，$S_{n}f$ 均与构型无关，则 $f=c+\partial_{1}a$，其中常数 $c\in B$ 唯一，$a\in\mathcal{F}_{B}^{2}$。特别地，对所有这样的 $n$ 都有 $S_{n}f=0$ 的充要条件是 $f\in\mathcal{D}_{B}$。此外，有 $G$-模同构
+\begin{equation}\label{den:cycle}
+\mathcal{M}_{B}\oplus B^{2}\longrightarrow
+\ker(\partial_{1}\colon\mathcal{F}_{B}^{2}\to\mathcal{F}_{B}),
+\qquad (\bar{b},c)\longmapsto\partial_{2}b+c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+选定基准标签 $o\in X$。设 $f$ 支撑在 $S$ 上，记 $x^{U}$ 为在 $U$ 上与 $x$ 相同、在其余位置取 $o$ 的构型。由容斥公式得到唯一展开
+\begin{equation}\label{den:anchor}
+f=\sum_{T\subseteq S} f_{T},
+\qquad
+f_{T}(x)=\sum_{U\subseteq T}(-1)^{|T|-|U|}f(x^{U}).
+\end{equation}
+只要 $T$ 中有一个坐标等于 $o$，$f_{T}$ 即为零。按 $|U|$ 递增的顺序依次在 $x^{U}$ 上取值，便得唯一性。
+
+任一非空有限集 $T$ 的平移稳定子均平凡。当 $n$ 大于 $S$ 在最大范数下直径的四倍时，两个非空支撑经平移后若在模 $n$ 意义下重合，就能提升为平面上的平移关系。事实上，将一对对应点对齐后，其余各点相对于该点的位移在直径界内由模 $n$ 的值唯一确定。特别地，投影到环面后的支撑仍有平凡的平移稳定子。因此，$S_{n}f$ 中给定非空支撑的系数，等于同一平移轨道内所有系数移到该支撑后的和。由构型无关性，此和为零。从每项减去其平移到同一代表处的副本，即把该轨道的贡献写成了有限个平移差之和。每个平移差沿单位步长逐项相消，故只剩常数项待定。散度在空间均匀的构型上取零，因而常数唯一。若所有充分大的 $n$ 均满足 $S_{n}f=0$，则 $n^{2}c=0$，相邻两整数的平方互素，故 $c=0$。反向结论由周期求和立即得到。
+
+模去常数后，上述展开将平移模 $\mathcal{M}_{B}$ 分解成直和。每个轨道对应一个 $\mathbb{Z}^{2}$ 上的有限支撑数组模，数组的取值群由轨道代表上的基准展开系数组成。对这些数组，$\nabla_{1}$ 为单射。沿第一轴求和给出 $\nabla_{1}$ 的余核与第二轴上的有限支撑数组模之间的同构，因为总和为零的一行可通过取部分和得到有限支撑的原函数。$\nabla_{2}$ 在此余核上为单射。因此 $\nabla_{1}a_{1}+\nabla_{2}a_{2}=0$ 先给出 $a_{2}=\nabla_{1}b$，再给出 $a_{1}=-\nabla_{2}b$，且数组 $b$ 唯一。将这一结论用于 $\mathcal{M}_{B}$，再提升到 $\mathcal{F}_{B}$，即得 \eqref{den:cycle}。基准标签无须在 $G$ 下不变。映射 \eqref{den:cycle} 本身不涉及基准标签，且与 $G$ 的作用对易。
+\end{proof}
+
+\subsection{弱分量与强分量}
+
+\begin{theorem}\label{den:class}
+对上述任意 $B$，有同构
+\begin{align*}
+H^{1}(G,\mathcal{D}_{B})&\cong H^{2}(G,B)^{2}\oplus H^{3}(G,B),\\
+H^{1}(G,\mathcal{Q}_{B})&\cong H^{3}(G,B)^{2}\oplus H^{4}(G,B).
+\end{align*}
+每行中的前两个类合称弱分量，最后一个类称为强分量。第一行取 $j=1$，对 $\epsilon\in Z^{1}(G,\mathcal{D}_{B})$ 选取 $a$ 使 $\epsilon=\partial_{1}a$。第二行取 $j=2$，把取值于 $\mathcal{Q}_{B}$ 的上闭链提升为 $d\in C^{1}(G,\mathcal{F}_{B})$，并选取 $a$ 使 $\delta d=\partial_{1}a$。两种情形均有 $a\in C^{j}(G,\mathcal{F}_{B}^{2})$。弱、强分量分别为下式中的 $[c]$ 和 $[\kappa]$，
+\begin{equation}\label{den:lift}
+\delta a=\partial_{2}b+c,
+\qquad
+\delta b=\kappa,
+\qquad
+c\in Z^{j+1}(G,B^{2}),\quad \kappa\in Z^{j+2}(G,B).
+\end{equation}
+其中 $b\in C^{j+1}(G,\mathcal{F}_{B})$。
+\end{theorem}
+
+\begin{proof}
+先证 $r>0$ 时 $H^{r}(G,\mathcal{F}_{B})=0$。由于 $G$ 有限，同一上链的全部取值都可放在一个非空有限窗口内。$G$ 在该窗口的标签构型集上自由作用。将上链写成路径顶点 $y_{0}=x$、$y_{i}=g_{r+1-i}y_{i-1}$（$1\leq i\leq r$）的函数。每个轨道中的任意顶点序列都唯一地来自这样的路径。微分从 $y_{0}$ 起交错删去一个顶点。将固定的轨道代表插在顶点序列最前面，便得到正次数上的收缩同伦 $H$，因为 $\delta H+H\delta$ 中删去其他顶点的项两两抵消。常数函数也可放在任一非空窗口内，故同样适用。
+
+记 $K=\ker\partial_{1}$。由短正合列
+\begin{align*}
+0&\longrightarrow K\longrightarrow\mathcal{F}_{B}^{2}
+  \xrightarrow{\partial_{1}}\mathcal{D}_{B}\longrightarrow0,\\
+0&\longrightarrow\mathcal{D}_{B}\longrightarrow\mathcal{F}_{B}
+  \longrightarrow\mathcal{Q}_{B}\longrightarrow0,\\
+0&\longrightarrow B\longrightarrow\mathcal{F}_{B}
+  \longrightarrow\mathcal{M}_{B}\longrightarrow0
+\end{align*}
+在正次数上得到连接同构
+\begin{align*}
+H^{j}(G,\mathcal{D}_{B})
+&\cong H^{j+1}(G,K)
+ \cong H^{j+1}(G,B^{2})\oplus H^{j+2}(G,B),\\
+H^{1}(G,\mathcal{Q}_{B})&\cong H^{2}(G,\mathcal{D}_{B}),
+\end{align*}
+其中直和分解来自 \eqref{den:cycle}。这里无需假定零次不变量为零。在上链层面，$\partial_{1}\delta a=0$，故由 \eqref{den:cycle} 可将 $\delta a$ 唯一地写成一对 $(\bar{b},c)$。两者均为上闭链。将 $\bar{b}$ 提升为 $b$ 后，$\delta b=\kappa$ 取常数值。上述步骤恰是连接映射的定义，故所得上同调类与各次提升的选择无关。反过来，给定 $c,\kappa$，先在 $\mathcal{F}_{B}$ 中解 $\delta b=\kappa$，再在 $\mathcal{F}_{B}^{2}$ 中解 $\delta a=\partial_{2}b+c$。后式右端闭合，因为 $\partial_{2}\kappa=0$。当 $j=1$ 时取 $\epsilon=\partial_{1}a$，当 $j=2$ 时再解 $\delta d=\partial_{1}a$。借助上述收缩同伦，这些方程都可在有限窗口内求解。
+\end{proof}
+
+\begin{lemma}\label{den:block}
+边长为 $N$ 的正方形分块把两个弱分量各乘以 $N$，强分量不变。当 $|G|\mid N$ 时，可在分块后选取提升使 $\delta a=\partial_{2}b$ 且 $\delta b=\kappa$。若 $[\kappa]=0$，则在分块后的坐标中，两种情形分别有有限窗口内的解
+\begin{equation}\label{den:primitive}
+\epsilon=\delta z,\quad z=\partial_{1}\zeta
+\qquad\text{或}\qquad
+d=\delta f+\partial_{1}\zeta .
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+分块后的标签集 $X^{\{0,\ldots,N-1\}^{2}}$ 仍为自由 $G$-集，局域函数模不变，平移改为 $t_{i}^{N}$。记 $N_{i}=\sum_{k=0}^{N-1}t_{i}^{k}$。将每个块内的原密度求和，对应于空间复形中次数 $0,1,2$ 上的三个映射
+\begin{equation*}
+N_{1}N_{2},\qquad
+\operatorname{diag}(N_{2},N_{1}),\qquad
+1.
+\end{equation*}
+由 $t_{i}^{N}-1=N_{i}\nabla_{i}$，这三个映射构成到分块后空间复形的链映射，并且与 $\delta$ 对易。在 \eqref{den:lift} 中，$c$ 变为 $Nc$，而 $b$ 和 $\kappa$ 不变。常系数下 $G$ 的正次上同调被 $|G|$ 零化。事实上，常系数上链可视为 $G$ 中路径的函数，在所有顶点同时右移时不变。将前述插入首顶点的操作对所有可能的首顶点求和，所得算子保持这种不变性，并给出乘以 $|G|$ 与零映射之间的同伦。所以当 $|G|\mid N$ 时，在分块后的坐标中存在取值于 $B^{2}$ 的上链 $w$，使得 $c=\delta w$。从 $a$ 中减去 $w$ 即可消去 $c$。
+
+若存在常数上链 $v$ 使 $\kappa=\delta v$，以 $b-v$ 替代 $b$，便有 $\delta b=0$。利用有限窗口内的收缩同伦，依次解 $\delta\lambda=b$ 和 $\delta\zeta=a-\partial_{2}\lambda$。当 $j=1$ 时，施以 $\partial_{1}$ 即得 \eqref{den:primitive} 的第一式。当 $j=2$ 时，$d-\partial_{1}\zeta$ 闭合，再用同一收缩同伦得到其原函数 $f$。
+\end{proof}
+
+\subsection{逐顶点的奇偶修正}
+
+\begin{lemma}\label{den:parity}
+设每个周期单元含有限多个顶点，奇偶次数为 $\epsilon_{u}\in Z^{1}(G,\mathcal{F}_{\mathbb{Z}_{2}})$，对每个输入，其在每个充分大环面上的总和为零。则 $\epsilon=\sum_{u}\epsilon_{u}$ 属于 $Z^{1}(G,\mathcal{D}_{\mathbb{Z}_{2}})$。其强分量为零的充要条件是，经过固定的周期分块后，存在仅依赖局部标签的有限程边场，其散度 $z_{u}$ 在每个原顶点满足 $\delta z_{u}=\epsilon_{u}$。
+\end{lemma}
+
+\begin{proof}
+第一条结论来自引理~\ref{den:spatial}。若强分量为零，应用引理~\ref{den:block}，令 $u$ 遍历一个扩大单元中的全部顶点。此时 $\sum_{u}\epsilon_{u}=\delta z$，其中 $z=\partial_{1}\zeta$。在单元中选根顶点 $u_{0}$，对每个 $u\ne u_{0}$，用 $\mathcal{F}_{\mathbb{Z}_{2}}$ 上的收缩同伦解 $\delta y_{u}=\epsilon_{u}$。取
+\begin{equation*}
+z_{u}=y_{u}\quad (u\ne u_{0}),
+\qquad
+z_{u_{0}}=z-\sum_{u\ne u_{0}}y_{u}.
+\end{equation*}
+用 $\zeta$ 连接相邻单元的根顶点。在连接单元 $v-e_{i}$ 与单元 $v$ 的根顶点的边上放置系数 $t^{v}\zeta_{i}$。在单元内部，将每个 $u\ne u_{0}$ 与根顶点相连，边系数取 $y_{u}$。于是每个顶点处的关联边系数之和都等于 $z_{u}$，根顶点也满足此式。每条新增边均可沿有界长度的路径细分。反过来，对这样的散度在单元内求和时，内部边两两抵消。剩余各项按平移轨道合并后都是平移差，故合计的奇偶次数在分块后的散度模中是上边界。由引理~\ref{den:block}，分块不改变强分量。
+\end{proof}
+
+在每个顶点放置一个奇的 Majorana 酉算符 $\gamma_{u}$，便可用受玻色标签控制的偶门 $(\gamma_{u}\gamma_{v})^{\eta_{uv}(x)}$ 实现边系数 $\eta_{uv}(x)$。固定标签后，有序乘积在各顶点的次数为 $z_{u}$。由于现场参考作用保持分次，用该乘积共轭对称作用会给每个顶点的次数加上 $z_{u}(gx)+z_{u}(x)$，使各次数均变为零。将控制寄存器计入门支撑后，作周期着色即可固定门的顺序，必要时将周期扩大固定倍数。重叠的双线性算符可能产生符号，这些相位仍保留在变换后的作用中。
+
+\subsection{标量作用的恢复}
+
+设 $R_{n}$ 为 $G_{f}$ 的偶现场线性表示，且 $R_{n}(p)=P_{n}$。每个单元的分次空间分解为以 $X$ 标记的非零分次扇区的直和。令 $g=\bar{h}$，设 $R_{n}(h)$ 将输入构型 $x$ 的扇区映到 $gx$ 的扇区。这允许玻色控制寄存器的每个标签带有任意物理重数。另设 $A_{n}$ 为具有相同宇称作用的线性表示，使得 $D_{n}(h)=R_{n}(h)^{\dagger}A_{n}(h)$ 在每个构型扇区上为标量。假定 $D_{n}(h)$ 在全代数上的共轭作用由固定的平移周期有限程规则给出，并已把周期并入单元。以下使用以该单元计的所有充分大的整数边长 $n$。
+
+\begin{theorem}\label{den:scalar}
+存在与 $n$ 无关的密度 $d\in C^{1}(G,\mathcal{F}_{\mathbb{T}})$，满足 $[d]\in Z^{1}(G,\mathcal{Q}_{\mathbb{T}})$，并存在 $G$ 的一维特征标 $\chi_{n}$，使每个扇区 $x$ 中的向量 $\psi_{x}$ 均满足
+\begin{equation}\label{den:exact}
+A_{n}(h)\psi_{x}
+=\chi_{n}(g)\exp\!\bigl(2\pi i\, S_{n}d(g;x)\bigr) R_{n}(h)\psi_{x}.
+\end{equation}
+$[d]$ 在 $H^{1}$ 中的类与提取方式无关。若其强分量为零，则经过固定分块后，可用深度和作用范围一致有界的周期偶对角电路实现精确现场化。
+\end{theorem}
+
+\begin{proof}
+由共同的宇称作用得 $D_{n}(hp)=D_{n}(h)$。将其在输入 $x$ 上的相位加性地记作 $\Phi_{n}(g;x)\in\mathbb{T}$。在两个线性表示中依次作用 $h'$ 和 $h$，记 $g'=\overline{h'}$，便得 $\delta\Phi_{n}=0$。特别地，截面提升相乘时的因子 $p^{\omega(g,g')}$ 恰好抵消。整个过程无须选取实值幅角的分支。
+
+在环面上对 $\Phi_{n}(g)$ 作展开 \eqref{den:anchor}，记常数项为 $c_{n}(g)$。改变单个坐标所测得的相位差由一个固定邻域内的标签决定。事实上，取连接这两个扇区的单元内齐次矩阵单位 $E$，则 $E^{\dagger}D_{n}ED_{n}^{\dagger}$ 等于初始投影乘以该相位差对应的指数因子。若 $E$ 为奇算符，此处用到了全分次代数。因此，涉及两个间距超过作用范围的格点的混合差分为零，非零的非常数系数均有直径有界的支撑。将其余标签置于基准值并依次作剩余差分，可见每个系数在所有充分大的环面上都由同一局域规则确定。固定支撑中的一点，即可将支撑提升到平面上的有界窗口。由引理~\ref{den:spatial} 中的平移论证，从有限多个支撑轨道中各取一个代表，便得到同一个密度 $d^{0}$，使得
+\begin{equation}\label{den:extract}
+\Phi_{n}=c_{n}+S_{n}d^{0}.
+\end{equation}
+提取非常数部分只用到了局域共轭规则，可对每个对角酉算符单独进行。
+
+上闭链方程说明 $S_{n}\delta d^{0}$ 与构型无关。由引理~\ref{den:spatial}，存在唯一的常数上链 $k$ 使得
+\begin{equation*}
+\delta[d^{0}]=k\quad\bigl(\mathcal{Q}_{\mathbb{T}}\bigr),
+\qquad \delta c_{n}+n^{2}k=0 .
+\end{equation*}
+常数嵌入商模，故 $\delta k=0$。取充分大的相邻整数 $m,m+1$，再取整数 $u,v$ 使 $um^{2}+v(m+1)^{2}=1$。则 $\ell=-uc_{m}-vc_{m+1}$ 满足 $\delta\ell=k$。令
+\begin{equation*}
+d=d^{0}-\ell,\qquad
+\chi_{n}=\exp\!\bigl(2\pi i(c_{n}+n^{2}\ell)\bigr).
+\end{equation*}
+即得 \eqref{den:exact} 及特征标的乘法律。再由引理~\ref{den:spatial}，任意两个这样的密度模去散度后相差一个常数交叉上闭链。自由轨道上的收缩同伦说明它在 $\mathcal{F}_{\mathbb{T}}$ 中是上边界，故所得类与选择无关。拉回到更大的自由标签集与 \eqref{den:lift} 中的运算对易，且保持常数。因此在独立寄存器上取乘积时，强分量相加。
+
+若强分量为零，按引理~\ref{den:block} 作边长为 $N$ 的分块。写 $n=Nm$，令 $S_{m}$ 表示分块后坐标中的求和。分块后的密度为 $\delta f+\partial_{1}\zeta$，故其环面和恰为 $\delta S_{m}f$。令电路 $C_{n}$ 在扇区 $x$ 上作用为 $\exp(2\pi i S_{m}f(x))$。它是有限窗口内的偶门经平移后的乘积，以数目一致有界的颜色作着色即可安排各门的层次。相对于 $A_{n}(h)$，$C_{n}^{\dagger}A_{n}(h)C_{n}$ 新增的加性相位为 $S_{m}f(x)-S_{m}f(gx)$。因此
+\begin{equation*}
+C_{n}^{\dagger}A_{n}(h)C_{n}=\chi_{n}(\bar{h})R_{n}(h).
+\end{equation*}
+将一个目标格点的表示乘以沿商映射拉回的特征标 $\chi_{n}$，其乘法律和在 $p$ 上的取值均不变，便在每个相容环面上得到逐个酉算符的精确等式。
+\end{proof}
