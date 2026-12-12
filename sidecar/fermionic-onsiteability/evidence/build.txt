@@ -1,0 +1,47 @@
+Anonymous typesetting and file checks
+12 December 2026 UTC
+
+The review PDFs used XeLaTeX (XeTeX 0.999997, TeX Live 2025) with
+LaTeX2e 2025-11-01 and latexmk 4.87. Documents were built separately.
+The second build used the standard amsthm branch, independent of the
+optional local package and latexmk configuration. Both builds gave
+identical label numbers. Page counts may change on other installations.
+
+Document            Pages    Embedded font subsets    Distinct external links
+paper-zh              44                10                         18
+paper-en              49                 7                         18
+significance-zh        2                 6                          3
+significance-en        2                 5                          3
+
+All four final logs and the four fallback logs
+  0 missing characters
+  0 overfull or underfull boxes
+  0 unresolved citations or references
+  0 warnings, duplicate labels or LaTeX errors
+
+Parallel manuscript
+  151 matching labels and numbers
+  160 matched display environments
+  1517 matched inline formulas by multiplicity within each component
+  15 bibliography entries, all cited in both languages
+
+Display comparison disregards whitespace, terminal punctuation and the
+contents of prose text commands. Inline comparison disregards whitespace.
+These checks supplement the bilingual mathematical reading. They cannot
+certify semantic equivalence.
+
+Poppler 26.09.0 metadata and text checks
+  Titles present, no author field with a nonempty value.
+  All font programs embedded. Some Fandol CID subsets do not expose a
+  separate ToUnicode map. XeTeX emits ActualText in the Chinese copies.
+  Extracted Chinese text covers the source counts for 737 distinct Han
+  characters in the paper and 382 in the statement of significance.
+  There are no empty pages, replacement characters or unresolved references.
+  The external annotation sets match across languages. Only public
+  bibliography links occur in the PDFs. No private problem URL is needed.
+
+The report was assembled from engine logs, PDF text and metadata,
+cross-references and exact finite calculations. It is not a visual
+inspection of each page. Raw TeX logs are local build products.
+The accompanying Lean transcripts predate this report. Their checksums
+and dependency lists were read without invoking a proof assistant.

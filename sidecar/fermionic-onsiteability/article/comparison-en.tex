@@ -32,9 +32,9 @@ Assume the full index of each $\Omega_{g,h}$ is one. Use even interval circuits 
     \bigl(A_{g}(Q_{h,k})Q_{g,hk}\bigr)^{-1}
     =F_{g,h,k}F^{b}_{g,h,k}.
 \end{equation}
-This is the order in \cite[Eq.~(45)]{CK}, with $F$ at $a$. The first equality and \eqref{cmp:boundary} give support near the two ends. Bounded propagation keeps the image of each endpoint algebra away from the opposite end.
+This is the order in \cite[Eq.~(45)]{CK}, with $F$ at $a$. The first equality and \eqref{cmp:boundary} confine $\Gamma$ to the two ends. Bounded propagation keeps the image of each endpoint algebra away from the opposite end.
 
-An even unitary $E$ of this kind factors into homogeneous unitaries of equal degree, uniquely up to reciprocal phases. Its conjugation on the full matrix algebra at $a$ has an inner implementer $v$ which is homogeneous since the conjugation preserves grading. Put $j=|v|$. Then $v^{-1}E$ commutes with that matrix algebra in the ordinary sense, so $P_{a}^{j}v^{-1}E$ graded commutes with it and belongs to the algebra at $b$. This proves the assertion with left factor $vP_{a}^{j}$. Uniqueness follows from the intersection of the two algebras being scalar. The same argument applies to the quotient of two interval representatives of one boundary operator.
+An even unitary $E$ of this kind factors into homogeneous unitaries of equal degree, uniquely up to reciprocal phases. Its conjugation on the full matrix algebra at $a$ has an inner implementer $v$. Since the conjugation preserves grading, $v$ is homogeneous. Put $j=|v|$. Then $v^{-1}E$ commutes with that matrix algebra in the ordinary sense, so $P_{a}^{j}v^{-1}E$ graded commutes with it and belongs to the algebra at $b$. This proves the assertion with left factor $vP_{a}^{j}$. Uniqueness follows from the intersection of the two algebras being scalar. The same argument applies to the quotient of two interval representatives of one boundary operator.
 
 Set $M_{g,h}=[Q_{g,h}]A_{gh}$ and $N_{g,h}=A_{g}A_{h}$. On even operators supported well inside $I$ the maps agree by \eqref{cmp:odd}. For an even interval circuit $X=X_{L}X_{R}$, split into even circuits with bounded overlap in the interior, define
 \begin{equation}\label{cmp:delta}
@@ -71,6 +71,8 @@ Indeed, the product of the two quotients is the identity and their supports are 
 
 In \eqref{cmp:pentagon} we read the superscripts in \cite[Eq.~(57)]{CK} as in the whole-interval identity of Eq.~(49) there. The second conjugating operator in the numerator is $A_g(Q_{h,k})$. The last one in the denominator is $A_g A_h(Q_{k,l})$. Treating the successive superscripts as a composition acting directly on the endpoint factor would not give the cancellation above.
 
+For clarity, the choice of normalized section does not affect the test. Write $s'(g)=p^{\lambda(g)}s(g)$ and use $P_D^{\lambda(g)}U_D(g)$ for the new disk lifts. Then $\omega'=\omega+\delta\lambda$, the defect is unchanged, and the extra conjugations fix every even factor. In particular, the old $\Gamma$ is unchanged, and once its two factors are even, so are all the arguments on which the conjugations in \eqref{cmp:delta} and \eqref{cmp:pentagon} act. The same rephasing works. This argument uses full disk parity, including the action of the new section on all subsequently added honest representations.
+
 \begin{lemma}\label{cmp:closed}
 If $n_{3}=0$, then $\delta\nu_{4}=0$.
 \end{lemma}
@@ -80,7 +82,7 @@ We give the cancellation with its parity hypotheses, following \cite[App.~C]{KS}
 \begin{equation*}
     d(XY)=d(X)\,\bigl([N(X)]d(Y)\bigr).
 \end{equation*}
-Indeed one can use $X_{L}Y_{L}$ on the left, absorbing the reordering near the middle into the right circuit. Also $d(V)=M(V)N(V)^{-1}$ for an even left endpoint operator, and $d$ is one on a right endpoint operator. Applying the product rule to the two expressions for $Q_{k,l}Q_{kl,m}$ in \eqref{cmp:gamma} gives
+Indeed one can use $X_{L}Y_{L}$ on the left, absorbing the reordering near the middle into the right circuit. Also $d(V)=M(V)N(V)^{-1}$ for an even left endpoint operator $V$, and $d(V)=1$ for a right endpoint operator. Applying the product rule to the two expressions for $Q_{k,l}Q_{kl,m}$ in \eqref{cmp:gamma} gives
 \begin{equation}\label{cmp:first}
     \begin{aligned}
         &d(Q_{k,l})\,\bigl([N(Q_{k,l})]d(Q_{kl,m})\bigr)\,N(F_{k,l,m})\\
@@ -133,7 +135,7 @@ Cancelling $T$ proves the claim. All uses of \eqref{cmp:odd} in this calculation
 
 \subsection{Transport along the collar}\label{cmp:transport}
 
-We use locality at the opposite endpoint to perform the even changes of \cite[App.~D]{KS}. Suppose a change leaves the disk action and the interval circuits unchanged on a long neighborhood of $b$, in the sense that their respective quotients are supported away from that neighborhood. The same is true for the quotient of the two $\Gamma$'s by \eqref{cmp:gamma} and bounded propagation. It is therefore an even operator at $a$. Keep $F^{b}$ fixed and put this quotient on the left of $F$. The degree is unchanged. In \eqref{cmp:delta} choose the split inside the unchanged neighborhood, far from $b$. The right circuit can be kept literally fixed, since the quotient of the two interval circuits can be absorbed into the left circuit. Thus $d^{b}$ and the conjugations in the right endpoint expression are unchanged. When $F$ is even, \eqref{cmp:scalar} fixes the left scalar as well. The argument with $a$ fixed is identical, moving any quotient past the unchanged left circuit if necessary. In particular a pair of even endpoint redefinitions can be made one end at a time. Only the freedom of rephasing $F$ remains.
+We use locality at the opposite endpoint to perform the even changes of \cite[App.~D]{KS}. Suppose a change leaves the disk action and the interval circuits unchanged on a long neighborhood of $b$, in the sense that their respective quotients are supported away from that neighborhood. By \eqref{cmp:gamma} and bounded propagation the quotient of the two $\Gamma$'s also avoids $b$. It is therefore an even operator at $a$. Keep $F^{b}$ fixed and put this quotient on the left of $F$. The degree is unchanged. In \eqref{cmp:delta} choose the split inside the unchanged neighborhood, well away from $b$. The right circuit can be kept literally fixed, since the quotient of the two interval circuits can be absorbed into the left circuit. Thus $d^{b}$ and the conjugations in the right endpoint expression are unchanged. When $F$ is even, \eqref{cmp:scalar} fixes the left scalar as well. The argument with $a$ fixed is identical, moving any quotient past the unchanged left circuit if necessary. In particular a pair of even endpoint redefinitions can be made one end at a time. Only the freedom of rephasing $F$ remains.
 
 \begin{lemma}\label{cmp:diskchange}
 For two disk systems with all full defect indices one, write $U'_{g}=B_{g}U_{g}$. After common bounded stabilization $B_{g}$ is an even collar circuit. There are even interval restrictions $b_{g}$ of $B_{g}$ for which
@@ -181,7 +183,7 @@ Here degrees add even when regrouping the factors introduces a sign. If $\chi=0$
 \subsection{The odd endpoint change}\label{cmp:oddchange}
 
 \begin{theorem}\label{cmp:comparison}
-For two systems of restrictions of the same action on a common disk and interval, with both full defect indices trivial, transport the first as in \eqref{cmp:transportlaw}. Let $\chi$ be the left degree of $Q'_{g,h}(Q^{B}_{g,h})^{-1}$. Then \eqref{cmp:nthree} holds for the original two systems. If both associator degrees are zero as cochains, then $\chi$ is closed and
+For two systems of restrictions of the same action on a common disk and interval, with both full defect indices trivial, transport the first as in \eqref{cmp:transportlaw}. Let $\chi(g,h)$ be the left degree of $Q'_{g,h}(Q^{B}_{g,h})^{-1}$. Then \eqref{cmp:nthree} holds for the original two systems. If both associator degrees are zero as cochains, then $\chi$ is closed and
 \begin{equation}\label{cmp:shift}
     [\nu'_{4}]-[\nu_{4}]
       =T_{\omega}[\chi]
@@ -221,7 +223,7 @@ Since $V^{2}=-1$ and $\delta\chi=0$, \eqref{cmp:gamma} allows the left factor
             -\widetilde{\chi}(h,k)-\widetilde{\chi}(g,hk),
     \end{aligned}
 \end{equation*}
-where $\widetilde{\chi}$ is the integer lift with values $0,1$. The right factor uses $x_{b}$ and omits $q$. The integer $q$ is the carry from multiplying powers of $V$, and $\delta q=0$ because $2q$ is an integer coboundary. All label functions commute with the Majoranas. On the even $W$, $A_{g}A_{h}$ equals $A_{gh}$, while $VW=-WV$. Consequently \eqref{cmp:delta} forces
+where $\widetilde{\chi}$ is the integer lift with values $0,1$. The right factor replaces $x_{a}$ by $x_{b}$ and omits $q$. The integer $q$ is the carry from multiplying powers of $V$, and $\delta q=0$ because $2q$ is an integer coboundary. All label functions commute with the Majoranas. For the even operator $W$ we have $A_{g}A_{h}(W)=A_{gh}(W)$, while $VW=-WV$. Consequently \eqref{cmp:delta} forces
 \begin{equation}\label{cmp:commutator}
     d_{g,h}(Q_{k,l})=(-1)^{\chi(g,h)\chi(k,l)} .
 \end{equation}

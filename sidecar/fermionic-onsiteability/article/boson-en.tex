@@ -1,0 +1,22 @@
+\subsection{An exact comparison on the bosonic boundary of the problem}\label{bos:section}
+
+When the input has no fermion modes, the extra choices admit a common description. Write $\mathsf S_{\rm bos}$ for Definition~\ref{set:stable} restricted to bosonic auxiliary inputs. Write $\mathsf S_{\rm split}$ for the same definition with both types allowed, but for the split group $G\times\langle p\rangle$ acting on the original sites via $G$. This change of group makes sense because $U_L(p)=1$.
+
+\begin{theorem}[Purely bosonic input]\label{bos:main}
+Let $J$ denote $[j]=0$ in $H^2(G,\mathbb Q_{>0})$. On a purely bosonic input the three tests satisfy
+\begin{equation}\label{bos:class}
+\begin{aligned}
+ \mathsf Z_{\rm bare}^{\rm circ}&\ \Longleftrightarrow\ \mathsf S_{\rm bos},\\
+ \mathsf Z_{\rm late}&\ \Longleftrightarrow\ \mathsf S\ \land\ J,\\
+ \mathsf Z_{\rm sp}&\ \Longleftrightarrow\ \mathsf S_{\rm split}\ \land\ J .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The middle line follows from \eqref{time:result} and \eqref{set:criterion}. To see the last line, any inert witness is an honest late witness for the split problem. The split section acts trivially on the new modes, while $p$ acts by their full parity. The original parity is one. All interval expressions are unchanged. Conversely assume the right hand side of the last line. Use Lemma~\ref{native:flow} with the rational transport table to obtain physical disk circuits with index-one defects. In a purely bosonic chain the proof of Theorem~\ref{idx:circuit} needs no balanced factors. The two equal-size full matrix factors can be identified directly, and all implementing gates are even. Fix such physical boundary circuits once. Adjoin a ring of modes with trivial split section action and correct parity. Compare to the split witness from Theorem~\ref{nec:main}, in a common larger space if needed. Perform \eqref{native:adjust} using this ring. The proof of Theorem~\ref{native:theorem} removes all further comparison factors. With just the ring retained, all the equations are those of the inert test for the original group.
+
+For the first line, $\mathsf S_{\rm bos}$ gives a witness using only bosonic pads by the proof of Theorem~\ref{nec:main}, hence a rational transport correction. Realize it by Lemma~\ref{native:flow} as before. All endpoint differences in the common bosonic comparison are already even, so the removal argument works without retaining any new ring. Conversely, from a bare witness carry out Sections~\ref{sq:section} and~\ref{sew:section} with rational shifts, bosonic regular labels and trivial physical reference. The same ungraded matrix argument gives the edge gates without a balancing mode. The vertex degrees are zero. All witness transport can stay bosonic, using the trivial action on missing factors. Thus $\chi=0$ in Theorem~\ref{cmp:comparison}, and the scalar class itself vanishes by Lemma~\ref{cut:scalar}. The diagonal circuit of Theorem~\ref{den:scalar} finishes the proof with bosonic inputs alone.
+\end{proof}
+
+The example in Theorem~\ref{time:inerttheorem} has $\mathsf S$ but lacks $\mathsf S_{\rm split}$, and therefore lacks $\mathsf S_{\rm bos}$. Conversely, in Theorem~\ref{sp:main} one can omit the physical modes and keep just the labels, their shift and the same phase. The two cycles and the inert calculation remain valid. Thus even in the purely bosonic case the two lower lines of \eqref{bos:class} can differ in either direction. A distinction in the treatment of the collar alone can change which physical stabilization the test detects.

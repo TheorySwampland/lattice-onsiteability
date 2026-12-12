@@ -7,13 +7,24 @@ The physical transport corrections in the proof of Theorem~\ref{time:theorem} ca
 \end{lemma}
 
 \begin{proof}
-For each required prime dimension $\ell$ available in the bosonic part, group a fixed number of period cells into a square large enough to supply four separate $\ell$-dimensional slots. These are the slots of the two outgoing edges per coarse site in the wall construction of Theorem~\ref{time:separate}. Choose the occupied faces to form an inner digital disk, far enough inside the cutoff to leave several complete layers of squares around it. Their bits are now fixed classical instructions, so no control registers are needed. Use the four permutation steps, without the final complement of bits. Every interior slot returns to its starting point. The resulting unitary advances the preferred slots by one along the polygon. A cut of the boundary crosses one net forward step, giving index $\ell$. Equivalently, project the polygon to the circle as in Section~\ref{cut:section}. Its order and winding are those of the circle. The circuit is two dimensional even though the final operator is supported in a collar.
+We adapt the exchange pattern in the first four steps of the Majorana drive of \cite[Fig.~1]{FPPV}, fixing the rotations by the following conjugation rule. Group $2$ by $2$ period cells. In each coarse cell $v$ take two slots $A_v,B_v$ on distinct original cells. For a prime $\ell$ dividing the bosonic dimension of one period cell, choose $\ell$-dimensional tensor factors. For $\sqrt{2}$ choose one Majorana from each of two physical modes, leaving the partners fixed. Only the factors available according to \eqref{time:prime} are needed.
 
-For the factor $\sqrt{2}$, group enough original cells to supply four complex modes per coarse site. Use one Majorana from each mode and leave its partner fixed. Replace each transposition of the permutation circuit by a signed transposition $\gamma_i\mapsto\gamma_j$, $\gamma_j\mapsto-\gamma_i$. This is a rotation implemented by an even bilinear exponential. The result has the correct permutation but can have unwanted signs, including in the interior. The desired signed permutation is positive in the interior and on the boundary except for the one possible determinant correction of Lemma~\ref{sq:tile}. Both have determinant one. Their quotient is a sign change at an even number of Majoranas.
+Use the coarse cells with centers in a concentric inner disk. The fixed inward offset is large enough that these cells are entirely in the active disk. Take in order
+\begin{equation*}
+      d=0,\ e_1,\ e_1+e_2,\ e_2.
+\end{equation*}
+In step $d$, pair $A_v$ with $B_{v+d}$ whenever both cells have been retained. These gates have disjoint physical supports in each step. For bosons exchange the two slots. For Majoranas use conjugation by $\exp(-\pi A_v B_{v+d}/4)$, which sends the first generator to the second and the second to minus the first. In the interior the two trajectories are
+\begin{equation*}
+\begin{aligned}
+    A_v&\longmapsto B_v\longmapsto -A_{v-e_1}
+          \longmapsto -B_{v+e_2}\longmapsto A_v,\\
+    B_v&\longmapsto -A_v\longmapsto -B_{v+e_1}
+          \longmapsto A_{v-e_2}\longmapsto B_v.
+\end{aligned}
+\end{equation*}
+Omit the signs for bosons. All spectator generators are fixed. This proves exact interior cancellation on the full algebra. The final action is supported in the collar although the intermediate gates enter the interior.
 
-To implement these changes, take a connected bounded-degree graph of the slots used, with edges of bounded length. One can join the slots within each coarse cell by a path and connect neighboring cells by one edge. Take the cells in a slightly larger inner digital disk so that the graph is connected and still lies in the active disk. Pair the marked vertices arbitrarily, join each pair by a path, and add the paths modulo two. The resulting edge set has odd incidence precisely at the marked vertices. Conjugation by $\gamma_i\gamma_j$ reverses the signs at its two ends. Color the selected edges by disjoint physical supports. The depth is bounded by the local degree and the fixed number of slots per cell, regardless of path lengths. Products in different orders may differ by a scalar, which has no effect on this construction. The final signed shift fixes the interior on all generators, including the odd ones. Its boundary index is $\sqrt{2}$.
-
-Use inverses for negative powers and compose the bounded number of circuits specified by \eqref{time:prime}. Their widths need not coincide. All lie in a common bounded collar as final actions. Multiplying them into the raw gate cutoffs gives the desired disk circuits.
+Read the index at a horizontal window where the retained cells are locally $v_2\leq 0$ after translation. Such a window always exists by the argument at the start of the proof of Theorem~\ref{time:theorem}, with the axes interchanged and with coarse-cell coordinates. On the top row the first trajectory stops after the second step, giving $A_v\mapsto -A_{v-e_1}$. All other trajectories close. Leftward motion on the upper side is positive in our orientation. Thus the index is $\ell$ or $\sqrt{2}$, since the sign does not affect the support dimension. Constancy propagates this reading around the ring. Inverses and bounded repetitions realize all the factors of $r_g$. Multiplying these disk circuits into the original gate truncations proves the claim.
 \end{proof}
 
 \begin{theorem}[Strength of the circuit test]\label{native:theorem}

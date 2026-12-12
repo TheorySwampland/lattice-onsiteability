@@ -98,7 +98,10 @@ def formal(chain):
     return {key for key, value in polynomial.items() if value % 2}
 
 
-assert formal(Z) == formal(Q) == {frozenset([(z, z)])}
-assert [pair(w, w, chain) for chain in (Z, Q)] == [1, 0]
-print("Z, Q: exact integer 4-cycles, support sizes", len(Z), len(Q))
-print("w cup w: 1, 0.  b cup b + omega cup b: b(z,z), b(z,z) identically.")
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable assertions to run the checks.")
+    assert formal(Z) == formal(Q) == {frozenset([(z, z)])}
+    assert [pair(w, w, chain) for chain in (Z, Q)] == [1, 0]
+    print("Z, Q: exact integer 4-cycles, support sizes", len(Z), len(Q))
+    print("w cup w: 1, 0.  b cup b + omega cup b: b(z,z), b(z,z) identically.")

@@ -1,0 +1,22 @@
+\subsection{纯玻色输入上的精确比较}\label{bos:section}
+
+原系统没有费米模式时，可以统一刻画几种额外的选择。用 $\mathsf S_{\rm bos}$ 表示定义 \ref{set:stable} 中只许使用玻色辅助输入的版本。用 $\mathsf S_{\rm split}$ 表示仍允许两类辅助输入，但把群换成分裂群 $G\times\langle p\rangle$、在原格点上通过 $G$ 作用的版本。因 $U_L(p)=1$，更换群后仍有良好定义。
+
+\begin{theorem}[纯玻色输入]\label{bos:main}
+记 $J$ 为 $[j]=0$ 于 $H^2(G,\mathbb Q_{>0})$。对纯玻色输入，三种检验满足
+\begin{equation}\label{bos:class}
+\begin{aligned}
+ \mathsf Z_{\rm bare}^{\rm circ}&\ \Longleftrightarrow\ \mathsf S_{\rm bos},\\
+ \mathsf Z_{\rm late}&\ \Longleftrightarrow\ \mathsf S\ \land\ J,\\
+ \mathsf Z_{\rm sp}&\ \Longleftrightarrow\ \mathsf S_{\rm split}\ \land\ J .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+中间一行由式 \eqref{time:result} 和式 \eqref{set:criterion} 得到。为证最后一行，注意任何恒等延拓见证均给出分裂问题带真表示的晚扩充见证。新增模式上的分裂截面作用平凡，$p$ 按其完整宇称作用。原系统宇称为一，故所有区间表达式保持不变。反之，假定最后一行右端成立。用引理 \ref{native:flow} 实现有理输运表，得到缺陷指标为一的物理盘电路。纯玻色链上定理 \ref{idx:circuit} 的证明无须平衡因子。两个等维的满矩阵因子可直接认同，所有实现门都是偶门。一次选定这样的物理边界电路。加一圈模式，使分裂截面作用平凡、宇称正确。与定理 \ref{nec:main} 给出的分裂见证比较，必要时先放入较大的共同空间内。使用这圈模式作式 \eqref{native:adjust} 的调整。按定理 \ref{native:theorem} 的证明，比较用的其他因子都可撤去。仅留下这圈模式后，全部等式就是原群的恒等延拓检验。
+
+为证第一行，若 $\mathsf S_{\rm bos}$ 成立，定理 \ref{nec:main} 的证明给出只用玻色因子的见证，故有有理输运修正。如前用引理 \ref{native:flow} 实现。共同的玻色比较中，端点差异自动为偶。因此不必保留任何新增的环也能作消去。反之，给定原格点见证，在第 \ref{sq:section}、\ref{sew:section} 节的构造中使用有理移位、玻色正则标签与平凡的物理参考作用。同样的无分次矩阵论证无须平衡模式就给出边门。顶点次数均为零。搬运见证时始终可限于玻色系统，在缺少的因子上取平凡作用。于是定理 \ref{cmp:comparison} 中 $\chi=0$，由引理 \ref{cut:scalar} 得标量类本身为零。定理 \ref{den:scalar} 的对角电路只需玻色辅助输入即可完成证明。
+\end{proof}
+
+定理 \ref{time:inerttheorem} 的例子满足 $\mathsf S$ 却不满足 $\mathsf S_{\rm split}$，因而也不满足 $\mathsf S_{\rm bos}$。反过来，定理 \ref{sp:main} 中可以略去物理模式，只保留标签、标签移位和同一个相位。两条循环和恒等延拓的计算仍然有效。因此，即使对纯玻色输入，式 \eqref{bos:class} 的后两行也可能在任一方向上不同。仅仅改变检验中边带的处理，就可能改变它所检测的物理稳定化性质。

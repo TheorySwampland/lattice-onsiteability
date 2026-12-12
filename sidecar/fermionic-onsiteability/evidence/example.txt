@@ -1,4 +1,6 @@
 Bar example: integral boundary zero, phase 1/2 modulo one.
+Split extension: all 512 normalized binary two-cochains pair to zero after squaring.
+Nonsplit example: all 4096 triangle, 1024 edge and 1024 corner identities.
 Cyclic pullback: all 64 triples, carry primitive and valuation two.
 Wall on 3 x 3: 512 configurations, 36 slots, exact routing and inverse.
 Majorana pairs on 3 x 3: 729 generator pairs, 9 gradients.

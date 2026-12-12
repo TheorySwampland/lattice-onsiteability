@@ -24,10 +24,12 @@ For the periodic inputs of Section~\ref{set:system},
     \mathsf{Z}_{\mathrm{col}}\ \land\
     (\forall D\ \text{sufficiently large})\ [k_D]=0\text{ in }H^2(G,F_0).
 \end{equation}
-The last condition is automatic under $\mathsf{Z}_{\mathrm{col}}$ if the original period cell contains a mode. It is also automatic for odd $d$.
+Equivalently the extra condition is $[j]=0$ in $H^2(G,F_0)$ for the one table of Theorem~\ref{fin:main}. It is automatic under $\mathsf{Z}_{\mathrm{col}}$ if the original period cell contains a mode. It is also automatic for odd $d$.
 \end{theorem}
 
 \begin{proof}
+In fact $k_D=j$ for the ordinary gate cut on every sufficiently large round disk, uniformly in the center. At the rightmost point move the vertical tangent inward by some $a\in[1,q+2]$ until its abscissa is $nq-1/2$ for an integer $n$. Take the upper intersection with the circle. Its vertical displacement from the center is $\sqrt{2Ra-a^2}$. In any fixed vertical window there, enlarged by $2q$, the right boundary written as $x=x(y)$ has derivative $O_q(R^{-1/2})$. Center the window at the nearest ordinate divisible by $q$. For large $R$ the variation from $nq-1/2$ is less than $1/2$. The raw test sees exactly the same lattice membership and gate offsets as in Lemma~\ref{sq:transfer}. This proves the assertion for arbitrary centers. Other allowed physical cutoffs preserve the class.
+
 The forward implication is immediate from the index comparison just given. Conversely take the active physical sites of a given collar witness, and use the raw gates on these sites to compute $k_D$. Their class is unchanged. Comparing with the witness by the companion construction gives a cochain $r_g$ in $F$ with
 \begin{equation*}
      r_g r_h r_{gh}^{-1}=k_D(g,h)^{-1}.
@@ -44,6 +46,8 @@ For each odd prime dividing $d$ a bosonic factor of that dimension can be split 
 
 Now append the collar matrices. On each previously used test pad $H$ with an additional companion $K$, put an honest onsite action on $H\widehat{\otimes}K$ on the newly constructed side and only the companion action on the old side. We have the same parity and two systems with index-one defects. Lemma~\ref{cmp:diskchange} transports the zero witness to the new disk lifts. In detail, choose a circuit for $B_g$ once on the ring and use the ring product $B_g A_g(B_h)\Omega_{g,h}B_{gh}^{-1}$ as the new boundary circuit. Each conjugated gate is local by propagation and one can color the enlarged supports as in Lemma~\ref{end:transport}. For each long interval, \eqref{cmp:transportlaw} agrees with the cut of this fixed product in the interior and exterior. Their quotient is an endpoint pair by the factorization following \eqref{cmp:gamma}. Its interval circuit splits by the rule of \eqref{cmp:delta}. The transport retains even associators and a scalar coboundary. This makes one boundary choice before the interval choices, as required. All newly used pads were added after the physical defects were fixed.
 \end{proof}
+
+In particular, for a purely bosonic input satisfying $\mathsf{S}(U)$, the unique $F$-valued solution of \eqref{fin:index} projects to a character $G\to F/\mathbb{Q}_{>0}\simeq C_2$ because $j$ is rational. This one character vanishes exactly when adding fermions can be postponed. Equation \eqref{time:prime} shows why no missing odd prime presents a further obstruction, even when the local dimensions are very small.
 
 \subsection{A bosonic input separating the tests}
 
@@ -89,7 +93,7 @@ Pull that vertex reduction back to $C_4$ and add a bosonic regular $C_4$ registe
 \end{equation*}
 Normalized cochains can be used in \eqref{den:lift} by choosing zero lifts on tuples containing the identity. The pullback also simply ignores the new free labels, so the same spatial lifts apply.
 
-Remove the weak classes by blocking, apply Lemma~\ref{den:parity} and use the even vertex primitive in Section~\ref{end:section}. The remaining scalar class is zero since $H^4(C_4,\mathbb{T})=0$. For completeness the cyclic resolution alternates $t-1$ and $1+t+t^2+t^3$ in $\mathbb{Z}[C_4]$, where $t$ generates $C_4$. Exactness follows because the kernel of the first map consists of constant coefficient vectors and the kernel of the second consists of vectors of sum zero. On trivial coefficients the even positive cohomology is therefore $\mathbb{T}/4\mathbb{T}=0$. Theorem~\ref{den:scalar} now proves $\mathsf{S}(U)$ directly. Theorem~\ref{nec:main} gives $\mathsf{Z}_{\mathrm{col}}$. This argument uses neither the comparison of fourth classes nor the general sufficiency implication.
+Remove the weak classes by blocking, apply Lemma~\ref{den:parity} and use the even vertex primitive in Section~\ref{end:section}. The remaining scalar class is zero since $H^4(C_4,\mathbb{T})=0$. See the cyclic resolution in Theorem~\ref{fp:full}. Theorem~\ref{den:scalar} now proves $\mathsf{S}(U)$ directly. Theorem~\ref{nec:main} gives $\mathsf{Z}_{\mathrm{col}}$. This argument uses neither the comparison of fourth classes nor the general sufficiency implication.
 \end{proof}
 
 The example uses a nonfaithful action, as allowed by \eqref{set:input}. A regular bosonic $C_4$ register at each cell makes the quotient action faithful without changing any of the conclusions. The separation concerns the timing of stabilization in the restriction test. The physical stabilization in both statements is exactly the one in Definition~\ref{set:stable}.

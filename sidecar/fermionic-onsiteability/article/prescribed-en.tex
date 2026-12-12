@@ -30,3 +30,17 @@ This even gate is supported within radius $a_0=r+Qk$ of $Qz$. Indeed, whenever t
 
 Color the physical centers by their two residues modulo $2a_0+1$ in the maximum metric. On multiples of $QN(2a_0+1)$ equal colors have disjoint windows also across the seams. The gates commute, with depth at most $(2a_0+1)^2$ and diameter at most $2a_0$. For their product $C$, the label equations give $C^{-1}A(h)C=\exp(2\pi\mathrm{i}c_m(h))R(h)$ on every sector. Lemma~\ref{nec:lift} finishes the proof. This argument uses only the prescribed lifts in \eqref{fp:certificate}, without extracting a density from a general action.
 \end{proof}
+
+\begin{theorem}[Full label coverage and cyclic quotient]\label{fp:full}
+Assume the three numbered conditions of Theorem~\ref{fp:main} with its fixed parameters and free coordinate. Suppose every $m$-periodic configuration occurs as $x_i$ with $P_i\ne0$. Then, up to a configuration-independent correction to $d$, the first two equations of \eqref{fp:certificate} have local solutions, and $[\delta b]$ is a well-defined constant cohomology class. If this class vanishes, $\mathsf{S}(U)$ holds. In particular, if $G$ is cyclic, no further assumption on the density is needed.
+\end{theorem}
+
+\begin{proof}
+The common parity implies $c_m(hp)=c_m(h)$ by evaluation on a nonzero sector. Thus $c_m$ descends to $G$. Given any periodic $x$, choose a nonzero sector with this label. Apply condition 3 first to a lift of $k$ and then, on the target sector, to a lift of $g$. The target contains the image of the initial sector, so it is nonzero. Comparing with the product lift and canceling the two honest representation laws gives
+\begin{equation*}
+       \delta c_m(g,k)+S_m\delta d(g,k;x)=0 .
+\end{equation*}
+This calculation needs no tensor product decomposition of the sectors. Full coverage gives the equation on every configuration. The constant correction in the proof of Theorem~\ref{den:scalar} now replaces $d$ by $d-\ell$ and $c_m$ by $c_m+m^2\ell$. The phase on each sector is unchanged. Theorem~\ref{den:class} gives the first two lifts and the strong class, independent of the correction by the free-coordinate contraction. Its vanishing is precisely the remaining equation of \eqref{fp:certificate} for some constant $v$. Apply Theorem~\ref{fp:main}.
+
+If $G=C_s$ with generator $t$, the cyclic resolution alternates $t-1$ and $1+t+\cdots+t^{s-1}$ on $\mathbb{Z}[C_s]$. Their kernels are respectively the constant coefficient vectors and the vectors of sum zero, which are the images of the other map. With trivial circle coefficients this gives $H^4(C_s,\mathbb{T})=\mathbb{T}/s\mathbb{T}=0$ by divisibility.
+\end{proof}

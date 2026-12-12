@@ -4,7 +4,7 @@
 
 \subsection{盘的宇称}\label{cmp:disk}
 
-在同一个充分大的盘和同一条定向区间 $I=[a,b]$ 上比较两套数据。区间及其补弧的长度均远大于下文用到的传播界。记 $s(g)$ 的盘限制为 $U_{g}$，记 $[V]X=VXV^{-1}$，$A_{g}=[U_{g}]$。盘上有乘法关系
+在同一个充分大的盘和同一条定向区间 $I=[a,b]$ 上比较两套数据。$I$ 及其补弧的长度均远大于下文用到的传播界。记 $s(g)$ 的盘限制为 $U_{g}$，记 $[V]X=VXV^{-1}$，$A_{g}=[U_{g}]$。盘上有乘法关系
 \begin{equation}\label{cmp:disklaw}
     U_{g}U_{h}=\Omega_{g,h}P^{\omega(g,h)}U_{gh}.
 \end{equation}
@@ -61,7 +61,7 @@
     Q_{g,h}Q_{gh,k}Q_{ghk,l}
     \bigl(N_{g,h}(Q_{k,l})A_{g}(Q_{h,kl})Q_{g,hkl}\bigr)^{-1}.
 \end{equation*}
-令 $n_{3}(g,h,k)=|F_{g,h,k}|$，在 $a$ 端取次数便得 $\delta n_{3}=0$。两端奇因子的换序至多带来标量符号。若 $n_{3}$ 作为上链为零，换序不产生符号，两端的乘积给出
+令 $n_{3}(g,h,k)=|F_{g,h,k}|$，在 $a$ 端取次数便得 $\delta n_{3}=0$。两端奇因子的换序至多带来标量符号。若作为上链有 $n_{3}=0$，换序不产生符号，两端的乘积给出
 \begin{equation}\label{cmp:scalar}
     w_{g,h,k,l}=L_{g,h,k,l}R_{g,h,k,l}^{-1}
     =e^{2\pi\mathrm{i}\nu_{4}(g,h,k,l)}\,1,
@@ -70,6 +70,8 @@
 事实上，两端的商支撑不交而乘积为恒等算符，因而都是标量。这就得到了文献~\cite[式~(57)]{CK}。将 $F$ 换成 $e^{2\pi\mathrm{i}\phi}F$，并将 $F^{b}$ 换成 $e^{-2\pi\mathrm{i}\phi}F^{b}$，会给 $\nu_{4}$ 加上 $\delta\phi$。
 
 在式 \eqref{cmp:pentagon} 中，我们按文献 \cite[式 (49)]{CK} 的全区间恒等式解读该文式 (57) 的上标。分子第二项用 $A_g(Q_{h,k})$ 作共轭算符，分母末项用 $A_g A_h(Q_{k,l})$ 作共轭算符。若把接连写出的上标直接解作作用在端点因子上的复合映射，就得不到上述消去。
+
+改变规范化截面不影响检验。设 $s'(g)=p^{\lambda(g)}s(g)$，相应的盘提升取为 $P_D^{\lambda(g)}U_D(g)$。于是 $\omega'=\omega+\delta\lambda$，缺陷不变，新增的共轭固定所有偶因子。因此原来的 $\Gamma$ 不变。一旦其两个因子均为偶，式 \eqref{cmp:delta} 与式 \eqref{cmp:pentagon} 中各次共轭所作用的算符也都为偶。原来的重定相仍然适用。这里使用整个盘的宇称，包括随后新增的真表示上新截面的作用。
 
 \begin{lemma}\label{cmp:closed}
 若 $n_{3}=0$，则 $\delta\nu_{4}=0$。
@@ -176,7 +178,7 @@
 \begin{equation}\label{cmp:nthree}
     n'_{3}=n_{3}+\delta\chi .
 \end{equation}
-即便因子重新分组产生符号，次数仍然相加。若 $\chi$ 作为上链为零，上述两次单端偶变换已说明，只要标量类有定义，两者就相等。
+即便因子重新分组产生符号，次数仍然相加。若作为上链有 $\chi=0$，上述两次单端偶变换已说明，只要标量类有定义，两者就相等。
 
 \subsection{端点的奇变换}\label{cmp:oddchange}
 

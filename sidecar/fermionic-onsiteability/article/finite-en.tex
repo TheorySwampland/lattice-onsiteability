@@ -1,0 +1,34 @@
+\subsection{A finite criterion from the gate rule}\label{fin:section}
+
+The disk witnesses quantify over unbounded regions. There is another formulation in which one never has to guess their widths. It also separates the role of the comparison argument from that of the construction.
+
+\begin{theorem}[Finite criterion]\label{fin:main}
+Assume the input promises of Section~\ref{set:system}. Passing all of the following tests in sequence is equivalent to $\mathsf{S}(U)$.
+\begin{enumerate}
+    \item Read the raw table $j(g,h)=I(H_{J_M}(g,h))$ in a single straight window as in Lemma~\ref{sq:transfer}. Require a solution $r\colon G\to F$ of
+    \begin{equation}\label{fin:index}
+        r_g r_h j(g,h)=r_{gh}.
+    \end{equation}
+    \item Using this solution, construct one periodic vertex reduction by Sections~\ref{sq:section} and~\ref{sew:section}. Require the strong class of the sum of the degrees in \eqref{sew:degrees} to vanish in $H^3(G,\mathbb{Z}_2)$.
+    \item Use one resulting degree correction and the even vertex gates of Section~\ref{end:section}. Require the strong class of the remaining scalar action to lie in $\operatorname{im}T_\omega$.
+\end{enumerate}
+At each step any one of the allowed periodic choices in the preceding construction suffices. These tests involve only finite data. For gate entries given as exact algebraic numbers, they yield a terminating decision procedure on the promised input class.
+\end{theorem}
+
+\begin{proof}
+For sufficiently large $M$ the number $j(g,h)$ is independent of $M$ by the straight-window calculation with the \emph{raw} gates. The identity entry can be taken empty, so $r_1=1$. For $g$ of order $m$ there is at most one possible value,
+\begin{equation}\label{fin:root}
+    r_g^m=\prod_{a=0}^{m-1}j(g^a,g)^{-1}.
+\end{equation}
+Check membership of the positive root in $F$ using prime exponents, then check each pair in \eqref{fin:index}. Once this works, the proof of Lemma~\ref{sq:tile} uses only the table and the input gates. Theorem~\ref{sew:reduction} therefore applies without a disk witness.
+
+If all tests pass, Lemma~\ref{den:parity} gives the degree gates. The construction after \eqref{end:parity} and the sufficient direction of Theorem~\ref{end:scalar} give the exact conjugator. This implication does not use endpoint comparison. Conversely, $\mathsf{S}(U)$ provides a witness by Theorem~\ref{nec:main} and hence the first test by Lemma~\ref{sq:transfer}. The witness transports through any of the specified periodic choices by Lemma~\ref{end:transport}. Comparison with Lemma~\ref{cut:parity} forces the second test for that choice. After any successful degree correction and even vertex removal, comparison with Lemma~\ref{cut:scalar} forces the last test. Thus failure at a later test cannot be remedied by trying another legal earlier choice. Equality of the individual output cochains for different choices is unnecessary.
+
+For finiteness, the thickness and propagation of the raw defect are bounded by sums of input light-cone radii. For the edge calculation, use the fixed-label bounds preceding \eqref{sew:vertexres} to select $M$. Alternatively increase multiples of $q$ until the strips, separated vertex neighborhoods and their required light cones fit, checking the stated local identities on matrix units for the finitely many nearby label assignments. The uniform margins of Theorem~\ref{idx:circuit} ensure termination. The identities involve only the gates in those windows, so they persist on every torus on which the windows embed. A vertex degree is read from the image of its local parity.
+
+All finite matrix choices in this construction can be made over the algebraic numbers. The support algebras are obtained by taking coefficients and closing their linear spans under products and adjoints until the dimensions stabilize. Full matrix units can be found by splitting projections with nonscalar self-adjoint elements in their corners, using the even part first when parity is prescribed. In a simple full matrix block, minimal projections in the even summands are rank one. Normalizing nonzero elements in the connecting corners produces the off-diagonal units. An implementer of a specified full matrix automorphism is obtained from the linear intertwining equations by normalizing a nonzero solution. Signed shifts and the regular registers also have algebraic implementations.
+
+For the spatial lifts, \eqref{den:anchor} has finitely many nonempty support orbits in any given window. Move their coefficients to one representative by finite differences. The relation between two differences is solved by the finite partial summation of Lemma~\ref{den:spatial}. The free-coordinate contraction also preserves finite windows. For phases, compute the nonconstant coefficients in \eqref{den:extract} from conjugates of single-cell matrix units. The constant $k$ in the proof of Theorem~\ref{den:scalar} is then known from $\delta d^0$ modulo divergences. Solve $\delta\ell=k$ directly on $G$. Existence follows from the promised exact laws on all sufficiently large volumes, even if their threshold is unknown.
+
+Finally, binary cohomology uses finite linear algebra. Enumerate binary two-cocycles in the last test. For each one, testing a constant phase coboundary means solving an integer matrix equation on a finite product of circles. Integer row and column operations in Smith normal form use multiplication and inverse on unit phases. Nonzero diagonal entries require roots and zero rows require equality to one. These are exact operations on algebraic numbers. There is no search over system sizes for a scalar trivialization, and no efficiency or decidability assertion for unspecified real gate entries.
+\end{proof}

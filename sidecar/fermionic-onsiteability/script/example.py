@@ -22,7 +22,50 @@ def check_bar_cycle():
         value += m * (a & 1) * ((b >> 1) ^ (b & 1)) * (c & 1) * (d >> 1)
     assert not any(boundary.values())
     assert value % 2 == 1
+    for mask in range(1 << 9):
+        def pair(a, b):
+            return 0 if not a or not b else (mask >> (3 * (a - 1) + b - 1)) & 1
+
+        assert sum(m * pair(a, b) * pair(c, d) for (a, b, c, d), m in chain.items()) % 2 == 0
     print("Bar example: integral boundary zero, phase 1/2 modulo one.")
+    print("Split extension: all 512 normalized binary two-cochains pair to zero after squaring.")
+
+
+def check_scalar_descent():
+    """Verify the local input-label identities of (9.3) on the small nonsplit example."""
+    G = range(4)
+
+    def chi(a, b):
+        return (a & 1) * (b >> 1)
+
+    def omega(a, b):
+        return a & b & 1
+
+    def lam(g, h):
+        return chi(g, h) ^ omega(g, h)
+
+    def triangle(g, a, b, c, t):
+        return chi(a ^ b, b ^ c) * (chi(g, c) ^ omega(g, t))
+
+    def edge(g, h, a, b):
+        return lam(g, h) * chi(a, a ^ b)
+
+    def corner(g, h, k, a):
+        return lam(g, h) * chi(k, a)
+
+    for g, h, a, b, c, t in product(G, repeat=6):
+        delta = (triangle(g, h ^ a, h ^ b, h ^ c, h ^ t)
+                 ^ triangle(g ^ h, a, b, c, t) ^ triangle(h, a, b, c, t))
+        assert delta == edge(g, h, a, b) ^ edge(g, h, b, c) ^ edge(g, h, a, c)
+    for g, h, k, a, b in product(G, repeat=5):
+        delta = (edge(g, h, k ^ a, k ^ b) ^ edge(g, h ^ k, a, b)
+                 ^ edge(g ^ h, k, a, b) ^ edge(h, k, a, b))
+        assert delta == corner(g, h, k, a) ^ corner(g, h, k, b)
+    for g, h, k, j, a in product(G, repeat=5):
+        delta = (corner(g, h, k, j ^ a) ^ corner(g, h, k ^ j, a)
+                 ^ corner(g, h ^ k, j, a) ^ corner(g ^ h, k, j, a) ^ corner(h, k, j, a))
+        assert delta == lam(g, h) * chi(k, j)
+    print("Nonsplit example: all 4096 triangle, 1024 edge and 1024 corner identities.")
 
 
 def verify_carry():
@@ -212,6 +255,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions to run the checks.")
     check_bar_cycle()
+    check_scalar_descent()
     verify_carry()
     check_wall(3)
     for length in (3, 4, 5):

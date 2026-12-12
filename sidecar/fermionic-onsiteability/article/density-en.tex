@@ -43,7 +43,7 @@ f_{T}(x)=\sum_{U\subseteq T}(-1)^{|T|-|U|}f(x^{U}).
 \end{equation}
 The term $f_{T}$ vanishes if any coordinate in $T$ equals $o$. Uniqueness follows by evaluating successively on $x^{U}$ in order of increasing $|U|$.
 
-Every nonempty finite $T$ has trivial translation stabilizer. For $n$ larger than four times the diameter of $S$ in the maximum norm, any coincidence of two translated nonempty supports modulo $n$ lifts to a translation in the plane. Indeed, align one pair of points and compare their displacements to all remaining points. These displacements are uniquely determined modulo $n$ within the diameter bound. In particular the projected supports still have trivial stabilizer. The coefficient of a fixed translated support in $S_{n}f$ is therefore the sum of all coefficients in its translation orbit, transported to that support. Configuration independence makes each nonempty coefficient zero. Then subtracting translates of each coefficient to move it to one representative expresses the orbit contribution as a finite sum of translation differences. Each difference telescopes along unit steps. This proves the assertion up to a constant. A divergence vanishes on a spatially uniform configuration, so the constant is unique. If $S_{n}f=0$, then $n^{2}c=0$ for all large $n$ and two consecutive squares are coprime. The converse follows by periodic telescoping.
+Every nonempty finite $T$ has trivial translation stabilizer. For $n$ larger than four times the diameter of $S$ in the maximum norm, any coincidence of two translated nonempty supports modulo $n$ lifts to a translation in the plane. Indeed, align one pair of points and compare their displacements to all remaining points. These displacements are uniquely determined modulo $n$ within the diameter bound. In particular the projected supports still have trivial stabilizer. The coefficient of a fixed translated support in $S_{n}f$ is therefore the sum of all coefficients in its translation orbit, transported to that support. Configuration independence makes each nonempty coefficient zero. Then subtracting translates of each coefficient to move it to one representative expresses the orbit contribution as a finite sum of translation differences. Each difference telescopes along unit steps. This proves the assertion up to a constant. A divergence vanishes on a spatially uniform configuration, so the constant is unique. If $S_{n}f=0$, then $n^{2}c=0$ for all large $n$ and hence $c=0$ because consecutive squares are coprime. The converse follows by periodic telescoping.
 
 Modulo constants, the expansion decomposes $\mathcal{M}_{B}$ as a translation module into a direct sum of finitely supported arrays on $\mathbb{Z}^{2}$, one array per orbit, with entries in the group of anchored functions on its representative. On such arrays $\nabla_{1}$ is injective and its cokernel consists of finitely supported arrays on the second axis, by summing along the first axis. A row of sum zero has a finitely supported primitive by partial summation. On this cokernel $\nabla_{2}$ is injective. Thus $\nabla_{1}a_{1}+\nabla_{2}a_{2}=0$ implies $a_{2}=\nabla_{1}b$ and then $a_{1}=-\nabla_{2}b$ for a unique $b$ in the array module. Applying this to $\mathcal{M}_{B}$ and lifting back to $\mathcal{F}_{B}$ gives \eqref{den:cycle}. The anchor need not be $G$-invariant. The map in \eqref{den:cycle} itself commutes with $G$ and uses no anchor.
 \end{proof}
@@ -68,7 +68,7 @@ Here $b\in C^{j+1}(G,\mathcal{F}_{B})$.
 \end{theorem}
 
 \begin{proof}
-First $H^{r}(G,\mathcal{F}_{B})=0$ for $r>0$. All values of any one cochain use a common finite nonempty window since $G$ is finite. On each orbit in this window's alphabet the action is free. Write a cochain as a function of the path vertices $y_{0}=x$, $y_{i}=g_{r+1-i}y_{i-1}$ for $1\leq i\leq r$. Every tuple in the orbit arises uniquely this way. The differential deletes one vertex at a time with alternating signs starting at $y_{0}$. Inserting a fixed orbit representative as the first vertex defines a contraction $H$ in positive degree, since all other deletions cancel in $\delta H+H\delta$. This also handles constant functions by choosing any nonempty window.
+First $H^{r}(G,\mathcal{F}_{B})=0$ for $r>0$. All values of any one cochain use a common finite nonempty window since $G$ is finite. The action of $G$ on this window's alphabet is free. Write a cochain as a function of the path vertices $y_{0}=x$, $y_{i}=g_{r+1-i}y_{i-1}$ for $1\leq i\leq r$. Every tuple in the orbit arises uniquely this way. The differential deletes one vertex at a time with alternating signs starting at $y_{0}$. Inserting a fixed orbit representative as the first vertex defines a contraction $H$ in positive degree, since all other deletions cancel in $\delta H+H\delta$. This also handles constant functions by choosing any nonempty window.
 
 Write $K=\ker\partial_{1}$. The short exact sequences
 \begin{align*}
@@ -86,11 +86,11 @@ H^{j}(G,\mathcal{D}_{B})
  \cong H^{j+1}(G,B^{2})\oplus H^{j+2}(G,B),\\
 H^{1}(G,\mathcal{Q}_{B})&\cong H^{2}(G,\mathcal{D}_{B}),
 \end{align*}
-where the splitting uses \eqref{den:cycle}. In particular no vanishing of ordinary invariants is needed. At the cochain level $\partial_{1}\delta a=0$, so \eqref{den:cycle} gives the unique pair $(\bar{b},c)$ for $\delta a$. Both entries are cocycles. A lift $b$ of $\bar{b}$ has constant coboundary $\kappa$. These are exactly the connecting maps, which proves independence of all lifts. Conversely, given $c,\kappa$, solve $\delta b=\kappa$ in $\mathcal{F}_{B}$ and $\delta a=\partial_{2}b+c$ in $\mathcal{F}_{B}^{2}$. The latter right hand side is closed since $\partial_{2}\kappa=0$. Take $\epsilon=\partial_{1}a$ for $j=1$, or solve $\delta d=\partial_{1}a$ for $j=2$. Every solution here can be taken on a finite window by the contraction above.
+where the splitting uses \eqref{den:cycle}. In particular no vanishing of ordinary invariants is needed. At the cochain level $\partial_{1}\delta a=0$, so \eqref{den:cycle} gives the unique pair $(\bar{b},c)$ for $\delta a$. Both entries are cocycles. A lift $b$ of $\bar{b}$ has constant coboundary $\delta b=\kappa$. These are exactly the connecting maps, which proves independence of all lifts. Conversely, given $c,\kappa$, solve $\delta b=\kappa$ in $\mathcal{F}_{B}$ and $\delta a=\partial_{2}b+c$ in $\mathcal{F}_{B}^{2}$. The latter right hand side is closed since $\partial_{2}\kappa=0$. Take $\epsilon=\partial_{1}a$ for $j=1$, or solve $\delta d=\partial_{1}a$ for $j=2$. Every solution here can be taken on a finite window by the contraction above.
 \end{proof}
 
 \begin{lemma}\label{den:block}
-A square blocking of side $N$ multiplies each weak class by $N$ and preserves the strong class. When $N$ is divisible by $|G|$ one can choose the blocked lifts with $\delta a=\partial_{2}b$ and $\delta b=\kappa$. If $[\kappa]=0$, there are finite-window solutions, in blocked coordinates,
+A square blocking of side $N$ multiplies each weak class by $N$ and preserves the strong class. When $|G|\mid N$ one can choose the blocked lifts with $\delta a=\partial_{2}b$ and $\delta b=\kappa$. If $[\kappa]=0$, there are finite-window solutions, in blocked coordinates,
 \begin{equation}\label{den:primitive}
 \epsilon=\delta z,\quad z=\partial_{1}\zeta
 \qquad\text{or}\qquad
@@ -100,13 +100,13 @@ in the first or second case respectively.
 \end{lemma}
 
 \begin{proof}
-The blocked alphabet $X^{\{0,\ldots,N-1\}^{2}}$ is free and has the same local function module with translations $t_{i}^{N}$. Write $N_{i}=\sum_{k=0}^{N-1}t_{i}^{k}$. Summing the original density in each block gives the following maps on spatial degrees $0,1,2$, respectively,
+The blocked alphabet $X^{\{0,\ldots,N-1\}^{2}}$ is a free $G$-set and has the same local function module with translations $t_{i}^{N}$. Write $N_{i}=\sum_{k=0}^{N-1}t_{i}^{k}$. Summing the original density in each block gives the following maps on spatial degrees $0,1,2$, respectively,
 \begin{equation*}
 N_{1}N_{2},\qquad
 \operatorname{diag}(N_{2},N_{1}),\qquad
 1.
 \end{equation*}
-They commute with the spatial maps into the blocked complex by $t_{i}^{N}-1=N_{i}\nabla_{i}$, and with $\delta$. In \eqref{den:lift} this replaces $c$ by $Nc$ and retains $b$ and $\kappa$. Positive-degree cohomology of $G$ with constant coefficients is killed by $|G|$. Indeed, view a constant-coefficient cochain as a function on paths in $G$ invariant under simultaneous right translation. Summing the vertex insertions over all first vertices preserves this invariance and gives a homotopy for multiplication by $|G|$. Hence when $|G|\mid N$, in blocked coordinates $c=\delta w$ for a constant pair $w$. Subtract $w$ from $a$.
+They commute with the spatial maps into the blocked complex by $t_{i}^{N}-1=N_{i}\nabla_{i}$, and with $\delta$. In \eqref{den:lift} this replaces $c$ by $Nc$ and retains $b$ and $\kappa$. Positive-degree cohomology of $G$ with constant coefficients is killed by $|G|$. Indeed, view a constant-coefficient cochain as a function on paths in $G$ invariant under simultaneous right translation. Summing the vertex insertions over all first vertices preserves this invariance and gives a homotopy for multiplication by $|G|$. Hence when $|G|\mid N$, in blocked coordinates $c=\delta w$ for a cochain $w$ with values in $B^{2}$. Subtract $w$ from $a$ to remove $c$.
 
 If $\kappa=\delta v$ for a constant cochain $v$, replace $b$ by $b-v$. Now $\delta b=0$. Solve $\delta\lambda=b$ and then $\delta\zeta=a-\partial_{2}\lambda$ by the finite-window contraction. Applying $\partial_{1}$ gives the first formula in \eqref{den:primitive} for $j=1$. For $j=2$, $d-\partial_{1}\zeta$ is closed and the same contraction gives its primitive $f$.
 \end{proof}
@@ -124,7 +124,7 @@ z_{u}=y_{u}\quad (u\ne u_{0}),
 \qquad
 z_{u_{0}}=z-\sum_{u\ne u_{0}}y_{u}.
 \end{equation*}
-Use $\zeta$ on edges joining neighboring roots. At cell $v$, put $t^{v}\zeta_{i}$ on the edge joining $v-e_{i}$ to $v$. In each cell join $u$ to the root with coefficient $y_{u}$. The incidence sum is $z_{u}$ at every vertex, including the root. Each added edge may be subdivided along a bounded path. Conversely, summing any such divergence over a cell cancels internal edges. Each remaining contribution is a difference of translates, so the aggregate is a coboundary in the blocked divergence module. Lemma~\ref{den:block} preserves its strong class.
+Use $\zeta$ on edges joining neighboring roots. Put $t^{v}\zeta_{i}$ on the edge joining $v-e_{i}$ to $v$. In each cell join each $u\ne u_{0}$ to the root with coefficient $y_{u}$. The incidence sum is $z_{u}$ at every vertex, including the root. Each added edge may be subdivided along a bounded path. Conversely, summing any such divergence over a cell cancels internal edges. Each remaining contribution is a difference of translates, so the aggregate is a coboundary in the blocked divergence module. Lemma~\ref{den:block} preserves its strong class.
 \end{proof}
 
 For an odd Majorana unitary $\gamma_{u}$ at each vertex, a coefficient $\eta_{uv}(x)$ on an edge is implemented by the controlled even gate $(\gamma_{u}\gamma_{v})^{\eta_{uv}(x)}$ with bosonic controls. At fixed labels the ordered product has vertex degrees $z_{u}$. Conjugating the action contributes $z_{u}(gx)+z_{u}(x)$ to each degree because the onsite reference preserves grading. The resulting degrees vanish. An order can be fixed by a periodic coloring of the enlarged gate supports, increasing the period by a fixed factor if necessary. Overlapping bilinears can produce signs. The degree calculation leaves these phases in the transformed action.
@@ -134,7 +134,7 @@ For an odd Majorana unitary $\gamma_{u}$ at each vertex, a coefficient $\eta_{uv
 Let $R_{n}$ be an honest even onsite action of $G_{f}$ with $R_{n}(p)=P_{n}$. Suppose the graded space of each cell is a direct sum of nonzero graded sectors indexed by $X$, and $R_{n}(h)$ takes the sector of the input configuration $x$ to that of $gx$ for $g=\bar{h}$. This allows a bosonic control register with arbitrary physical multiplicities. Let $A_{n}$ be another honest action with the same parity, such that $D_{n}(h)=R_{n}(h)^{\dagger}A_{n}(h)$ is scalar on each configuration sector. Assume conjugation by $D_{n}(h)$ has a fixed translation-periodic finite-range rule on the full algebra, with the period absorbed in the cell. All sufficiently large integer side lengths $n$ in these cells are used.
 
 \begin{theorem}\label{den:scalar}
-A single density $d\in C^{1}(G,\mathcal{F}_{\mathbb{T}})$ with $[d]\in Z^{1}(G,\mathcal{Q}_{\mathbb{T}})$ and characters $\chi_{n}$ of $G$ can be chosen so that every vector $\psi_{x}$ in sector $x$ satisfies
+One can choose a density $d\in C^{1}(G,\mathcal{F}_{\mathbb{T}})$ independent of $n$, with $[d]\in Z^{1}(G,\mathcal{Q}_{\mathbb{T}})$, and characters $\chi_{n}$ of $G$ such that every vector $\psi_{x}$ in sector $x$ satisfies
 \begin{equation}\label{den:exact}
 A_{n}(h)\psi_{x}
 =\chi_{n}(g)\exp\!\bigl(2\pi i\, S_{n}d(g;x)\bigr) R_{n}(h)\psi_{x}.
