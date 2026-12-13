@@ -37,14 +37,14 @@ Use this directory as a unit. All paths below are relative to this directory. No
 python3 -B script/check.py --manifest
 ```
 
-先对原件运行校验，再在副本中编译。TeX 需 XeLaTeX、latexmk 及带中文支持的完整 TeX Live。采用发行版的 Fandol、STIX Two、Libertinus、TikZ、ctex 与 amsthm，若已安装可选的定理包则自动使用。无需另取图像或文献库。独立环境中执行如下两行，使用共享编译锁的环境须在运行前把 `TEX_LOCK` 设为该锁文件。脚本逐份申请锁，不在脚本外再加锁。
+先对原件运行校验，再在副本中编译。TeX 需 XeLaTeX、latexmk 及带中文支持的完整 TeX Live。采用发行版的 Fandol、STIX Two、Libertinus、TikZ、ctex 与 amsthm，若已安装可选的定理包则自动使用。无需另取图像或文献库。执行如下两行。
 
 ```sh
 sh script/build
 python3 -B script/check.py --logs
 ```
 
-Build in a writable copy with XeLaTeX, latexmk and a full TeX Live including Chinese support. Each invocation processes the four documents serially. A single stem such as `paper-zh` selects one document. The script honors an externally supplied `TEX_LOCK` on systems using BSD lockf and otherwise supports a standalone build. The theorem layout falls back to amsthm on a standard installation. Differences in engine, package versions or PDF timestamps can change the PDF bytes and pagination. Use `--manifest` on the untouched copy and `--logs` after rebuilding. The latter compares numbering between languages and the local logs with the delivered PDFs in that copy.
+Build in a writable copy with XeLaTeX, latexmk and a full TeX Live including Chinese support. Each invocation processes the four documents serially. A single stem such as `paper-zh` selects one document. The theorem layout falls back to amsthm on a standard installation. Differences in engine, package versions or PDF timestamps can change the PDF bytes and pagination. Use `--manifest` on the untouched copy and `--logs` after rebuilding. The latter compares numbering between languages and the local logs with the delivered PDFs in that copy.
 
 [构建记录 · Build record](evidence/build.txt) · [文件校验值 · File digest](SHA256) · [固定 Lean 源码与独立复现说明 · Optional Lean replay](lean/README.md)
 

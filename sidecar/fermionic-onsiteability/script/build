@@ -13,11 +13,7 @@ for name in "$@"; do
         *) printf '%s\n' 'Expected paper-zh, paper-en, significance-zh or significance-en.' >&2
            exit 2 ;;
     esac
-    if [ -n "${TEX_LOCK:-}" ]; then
-        /usr/bin/lockf -k "$TEX_LOCK" /usr/bin/nice -n 12 latexmk -outdir=.aux -interaction=nonstopmode -halt-on-error -file-line-error "$name.tex"
-    else
-        latexmk -xelatex -outdir=.aux -interaction=nonstopmode -halt-on-error -file-line-error "$name.tex"
-    fi
+    latexmk -xelatex -outdir=.aux -interaction=nonstopmode -halt-on-error -file-line-error "$name.tex"
     test -s ".aux/$name.pdf"
     test -s ".aux/$name.log"
     if grep -E 'Overfull \\[hv]box|Missing character:|LaTeX Error:|LaTeX Font Warning:|undefined references|undefined citations|Citation .* undefined|Reference .* undefined|multiply defined' ".aux/$name.log"; then
