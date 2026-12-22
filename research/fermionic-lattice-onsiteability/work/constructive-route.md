@@ -4,7 +4,7 @@ Status: constructive derivation, 2026-11-15, pending independent review. This ro
 
 ## Source boundary
 
-The authoritative question is [Physics Atlas #96](../input/96-fermionic-lattice-onsiteability.md). The supplied [Chavda–Kobayashi source](../input/arxiv-2608.12455v3/source/draft.tex), Section 3, proves the one-dimensional construction only for a split extension. Its formula `eq:Wblock` (source line 469) is a controlled product of defect fusion operators; the construction relies on even fusion operators and trivial associators.
+The authoritative question is [Physics Atlas #96](../input/96-fermionic-lattice-onsiteability.md). The supplied [Chavda–Kobayashi source](../input/arxiv-2608.12455v3/README.md), Section 3, proves the one-dimensional construction only for a split extension. Its formula `eq:Wblock` (source line 469) is a controlled product of defect fusion operators; the construction relies on even fusion operators and trivial associators.
 
 The bosonic two-dimensional precursor also leaves completeness open: [Kawagoe–Shirley, arXiv:2507.07430v2, Section 7](https://arxiv.org/html/2507.07430v2#S7). Thus reducing the fermionic problem to the known bosonic restriction calculus alone would not complete the proof.
 
